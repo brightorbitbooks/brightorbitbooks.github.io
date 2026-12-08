@@ -291,6 +291,8 @@ Specifications:
 FAQ:
 Q: Do I need to know how to code?
 A: No. Installing means copying folders (one command, given in the README) and filling in a text file. Python is optional and only needed to run the script checker.
+Q: Can I try one of the skills before buying?
+A: Yes. The fact-check skill is free and open source on GitHub: https://github.com/brightorbitbooks/claude-code-fact-check-skill. It is the same fact-checker that ships in the pack, with a full example run.
 Q: What do I need to run it?
 A: Claude Code on Windows, macOS or Linux, with web search enabled for fact-checking and research. A Claude subscription or API access is required separately and isn't included.
 Q: Will this get my channel monetized or make me money?
