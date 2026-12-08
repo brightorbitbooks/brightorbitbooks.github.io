@@ -626,7 +626,7 @@
         ],
         [
           "Can I try one of the skills before buying?",
-          "Yes. The fact-check skill is free and open source on GitHub: https://github.com/brightorbitbooks/claude-code-fact-check-skill. It is the same fact-checker that ships in the pack, with a full example run."
+          "Yes. The fact-check skill is open source (MIT license) on GitHub: https://github.com/brightorbitbooks/claude-code-fact-check-skill. It is the same fact-checker that ships in the pack, with a full example run."
         ],
         [
           "What do I need to run it?",
