@@ -295,7 +295,9 @@ class Site:
             ver.append(f'<meta name="google-site-verification" content="{esc(self.s["google_site_verification"])}">')
         if self.s.get("bing_msvalidate"):
             ver.append(f'<meta name="msvalidate.01" content="{esc(self.s["bing_msvalidate"])}">')
-        page = self.base_tpl.substitute(
+        if self.s.get("pinterest_domain_verify"):
+            ver.append(f'<meta name="p:domain_verify" content="{esc(self.s["pinterest_domain_verify"])}">')
+        page =self.base_tpl.substitute(
             title=esc(title),
             description=esc(description),
             canonical=esc(canonical),
