@@ -262,7 +262,7 @@ Page: https://brightorbitbooks.github.io/products/faceless-explainer-skill-pack/
 Imprint: Bright Orbit
 Status: Available now
 Price: Solo license $29 / Team license $69
-Buy: https://chayster22.gumroad.com/l/iqomu
+Buy: https://gumroad.com/l/iqomu
 Discount: Founding-buyer code FOUNDING50 takes $5 off the Solo license for the first 50 buyers. Gumroad enforces the 50-use limit.
 
 Five Claude Code skills that take one video from topic to fact-checked script to a ready-to-paste upload kit, set up for your channel. You fill in one file, channel-profile.md, and every skill reads it first, so scripts, thumbnails and captions fit your niche, tone and platforms.
