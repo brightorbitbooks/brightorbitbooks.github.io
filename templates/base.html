@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+<meta name="robots" content="index, follow">
+<!-- Search engine verification. build.py fills these from data/products.json
+     (site.google_site_verification and site.bing_msvalidate). Empty values print nothing. -->
+$verification
+<meta property="og:site_name" content="Bright Orbit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="$og_type">
+<meta property="og:title" content="$og_title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$canonical">
+<meta property="og:image" content="$og_image">
+<meta property="og:image:alt" content="$og_image_alt">
+$og_extra
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}style.css">
+$jsonld
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="${root}"><img src="${root}images/logo.png" width="40" height="40" alt="Bright Orbit logo: a yellow planet with a white orbit ring on navy">Bright Orbit</a>
+  <nav class="nav" aria-label="Main">$nav</nav>
+ </div>
+ <div class="band"><div class="wrap">$band</div></div>
+</header>
+<main>
+ <div class="wrap">
+$body
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <p><strong>Bright Orbit</strong> publishes as Bright Orbit Puzzles (puzzle books), Bright Orbit Books (children's books) and Bright Orbit (creator tools). Our products are made with AI assistance; see <a href="${root}about/">About</a>.</p>
+  <p>Amazon, Kindle Direct Publishing, Gumroad, Claude and Claude Code are trademarks of their owners. Bright Orbit is not affiliated with or endorsed by them.</p>
+  <p>Page updated $updated. <a href="${root}llms.txt">llms.txt</a> &middot; <a href="${root}sitemap.xml">Sitemap</a></p>
+ </div>
+</footer>
+</body>
+</html>
