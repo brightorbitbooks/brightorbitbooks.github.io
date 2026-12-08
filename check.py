@@ -145,6 +145,8 @@ def main():
     for dp, _, fns in os.walk(OUT):
         for fn in fns:
             full = os.path.join(dp, fn)
+            if fn.startswith("google") and fn.endswith(".html") and dp == OUT:
+                continue  # Search Console verification file, not a page
             if fn.endswith(".html"):
                 html_files.append(full)
             elif fn.endswith((".txt", ".xml", ".css")):
