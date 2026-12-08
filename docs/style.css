@@ -88,6 +88,21 @@ th { background: var(--soft); }
 .intro-hero h1 { color: var(--yellow); margin-top: 0; }
 .intro-hero p { font-size: 1.08rem; margin: 0; max-width: 46em; }
 
+/* Printables */
+.actions { margin: 18px 0; }
+.btn.alt { background: #fff; }
+.btn.alt:hover { background: var(--soft); }
+.sheet { margin: 18px 0 8px; }
+.sheet img { display: block; width: 100%; max-width: 760px; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(11,37,69,.12); background: #fff; }
+.frombook { display: flex; gap: 18px; align-items: center; margin: 26px 0; padding: 16px 18px; border: 2px solid var(--navy); border-radius: 8px; background: #fffdf3; }
+.frombook img, .frombook .cover-placeholder { width: 110px; flex: none; border: 1px solid var(--line); }
+.frombook p { margin: 0 0 6px; }
+.frombook .big { font-size: 1.1rem; }
+.answer-grid tr.hot td { background: #fff3c4; font-weight: 700; }
+.card > a img { display: block; }
+@media (max-width: 720px) { .frombook { flex-direction: column; align-items: flex-start; } }
+@media print { .sheet img { box-shadow: none; border: 0; max-width: 100%; } }
+
 footer { background: var(--navy); color: #d8deea; font-size: .85rem; padding: 26px 0; }
 footer a { color: #fff; }
 footer p { margin: 0 0 8px; }

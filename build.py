@@ -24,6 +24,14 @@ from string import Template
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "products.json")
+PRINTABLES = os.path.join(HERE, "data", "printables.json")
+PRINTABLE_GROUPS = [
+    ("wordsearch", "Large print word search printables for seniors and adults"),
+    ("sudoku", "Large print sudoku printables: daily and hard"),
+    ("logic", "Mystery logic grid puzzles to print: cozy, no murder, answers included"),
+    ("cryptogram", "Cryptogram printables for adults"),
+    ("kids", "Science activities for kids 8-12"),
+]
 OUT_DEFAULT = os.path.join(HERE, "docs")
 
 STATUS_LABELS = {
@@ -46,6 +54,15 @@ esc = lambda s: html.escape(str(s), quote=True)
 def load():
     with open(DATA, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_printables():
+    """data/printables.json is written by the marketing printables generator (real puzzles from the books,
+    rendered to static/printables/). The site builds without it."""
+    if not os.path.exists(PRINTABLES):
+        return []
+    with open(PRINTABLES, encoding="utf-8") as f:
+        return json.load(f)["printables"]
 
 
 def save(data):
@@ -138,6 +155,7 @@ class Site:
         self.products = data["products"]
         self.by_slug = {p["slug"]: p for p in self.products}
         self.guides = data["guides"]
+        self.printables = load_printables()
         self.pages = []  # (path, title) for sitemap
         with open(os.path.join(HERE, "templates", "base.html"), encoding="utf-8") as f:
             self.base_tpl = Template(f.read())
@@ -279,7 +297,10 @@ class Site:
 
     # -- rendering
     def nav(self, root, current):
-        items = [("Products", "products/"), ("Guides", "guides/"), ("About", "about/")]
+        items = [("Products", "products/")]
+        if self.printables:
+            items.append(("Printables", "printables/"))
+        items += [("Guides", "guides/"), ("About", "about/")]
         out = []
         for name, path in items:
             cur = ' aria-current="page"' if current == path else ""
@@ -393,6 +414,11 @@ class Site:
             if q["slug"] != p["slug"] and q["brand"] == p["brand"] and q["kind"] == p["kind"]:
                 related.append(f'<li><a href="{root}{self.product_path(q["slug"])}">{esc(q["short_name"])}</a> ({esc(status_label(q))})</li>')
         related_html = f'<h2>Related</h2><ul>{"".join(related)}</ul>' if related else ""
+        samples = [x for x in self.printables if x["book"]["slug"] == p["slug"]]
+        if samples:
+            related_html = (f'<h2>Printable pages from this book</h2><p>Real puzzles from inside {esc(p["short_name"])}, '
+                            f'ready to print, each with its answer page.</p>'
+                            f'<div class="grid">{"".join(self.printable_card(x, root) for x in samples)}</div>') + related_html
         body = self.product_tpl.substitute(
             crumbs=self.crumbs_html(crumbs, root),
             cover=self.cover_html(p, root),
@@ -433,11 +459,21 @@ class Site:
             used.update(p["slug"] for p in items)
             sections.append(f'<h2>{esc(name)}</h2><div class="grid">{"".join(self.card(p, root) for p in items)}</div>')
         guides = "".join(f'<li><a href="{root}{self.guide_path(g["slug"])}">{esc(g["title"])}</a>: {esc(g["description"])}</li>' for g in self.guides)
+        printables = ""
+        if self.printables:
+            picks = [next(x for x in self.printables if x["category"] == cat) for cat, _ in PRINTABLE_GROUPS
+                     if any(x["category"] == cat for x in self.printables)]
+            printables = ('<h2>Printable puzzles</h2><p>Try a real puzzle from our books before you buy one: '
+                          'large print word searches, a Daily Large Print Sudoku series, hard sudoku, mystery logic grid puzzles, a cryptogram and a kids\' '
+                          f'science experiment, each with its answer. <a href="{root}printables/">See all printables</a>.</p>'
+                          f'<div class="grid">{"".join(self.printable_card(x, root) for x in picks)}</div>'
+                          + self.packs_section(root, "h3"))
         body = (
             '<div class="intro-hero"><h1>Bright Orbit</h1>'
             f'<p>{esc(self.s["description"])} Every product page lists the exact specifications, '
             'how the product was made, and where to buy it.</p></div>'
             + "".join(sections)
+            + printables
             + f'<h2>Guides</h2><ul>{guides}</ul>'
             + '<h2>About us</h2><p>Bright Orbit is a small independent publisher. Our products are made with AI assistance, '
               f'and our puzzles are generated and checked by software. <a href="{root}about/">Read how we make them</a>.</p>'
@@ -502,6 +538,165 @@ class Site:
             self.write(path, body, f'{g["title"]} | Bright Orbit', g["description"], 2,
                        [self.org(), self.crumbs_ld(gc), article], og_type="article", current="guides/")
 
+    # -- redirects for renamed products (data: "former_slugs" on a product)
+    def build_redirect(self, old_slug, p):
+        """Small noindex page at the old product URL that sends visitors (and pins) to the new one."""
+        new_url = page_url(self.base, self.product_path(p["slug"]))
+        img = image_rel(p)
+        og_image = (self.base + "/" + img) if img else self.base + "/images/og-default.png"
+        title = f'{p["short_name"]} | {p["brand"]}'
+        page = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                f'<title>{esc(title)}</title>'
+                '<meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={esc(new_url)}">'
+                f'<link rel="canonical" href="{esc(new_url)}">'
+                f'<meta name="description" content="{esc(p["title"])} has a new page address.">'
+                f'<meta property="og:title" content="{esc(title)}">'
+                f'<meta property="og:url" content="{esc(new_url)}">'
+                f'<meta property="og:image" content="{esc(og_image)}">'
+                '</head><body>'
+                f'<h1>{esc(p["title"])}</h1>'
+                f'<p>This page has moved. Go to <a href="{esc(new_url)}">{esc(p["title"])}</a>.</p>'
+                f'<script>location.replace({json.dumps(new_url)});</script>'
+                '</body></html>\n')
+        full = os.path.join(self.out, "products", old_slug, "index.html")
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="\n") as f:
+            f.write(page)
+
+    # -- Gumroad printable packs (data: "printable_packs" in products.json)
+    def pack_cards(self, root):
+        packs = self.data.get("printable_packs") or []
+        cards = "".join(
+            f'<div class="card"><a href="{esc(k["url"])}" rel="noopener"><img src="{root}{esc(k["image"])}" width="408" height="528" '
+            f'alt="{esc(k["image_alt"])}" loading="lazy"></a><div class="body">'
+            f'<h3><a href="{esc(k["url"])}" rel="noopener">{esc(k["name"])}</a></h3><p>{esc(k["summary"])}</p>'
+            f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p></div></div>' for k in packs)
+        return f'<div class="grid">{cards}</div>' if packs else ""
+
+    def packs_section(self, root, heading="h2"):
+        if not self.data.get("printable_packs"):
+            return ""
+        return (f'<{heading} id="packs">Printable puzzle packs on Gumroad</{heading}>'
+                '<p>Want a whole stack to print? Pack 1 has 90 large-print puzzles in six kinds, and the 6-puzzle sample has the first '
+                'six of them, one of each kind. Both are PDF downloads from Gumroad. They were made with AI and every puzzle was checked by computer.</p>'
+                + self.pack_cards(root))
+
+    # -- printables
+    def printable_path(self, slug, answers=False):
+        return f"printables/{slug}/" + ("answers/" if answers else "")
+
+    def printable_card(self, x, root):
+        href = root + self.printable_path(x["slug"])
+        book = self.by_slug[x["book"]["slug"]]
+        return (f'<div class="card"><a href="{href}"><img src="{root}printables/{esc(x["thumb"])}" width="408" height="528" '
+                f'alt="{esc(x["images"][0]["alt"])}" loading="lazy"></a><div class="body">'
+                f'<h3><a href="{href}">{esc(x["title"])}</a></h3>'
+                f'<p>From {esc(book["short_name"])}. Answer included.</p></div></div>')
+
+    def details_html(self, details):
+        out = []
+        for d in details:
+            out.append(f'<h2>{esc(d["h"])}</h2>')
+            if d.get("p"):
+                out.append("".join(f"<p>{esc(t)}</p>" for t in d["p"]))
+            if d.get("ul"):
+                out.append("<ul>" + "".join(f"<li>{esc(t)}</li>" for t in d["ul"]) + "</ul>")
+            if d.get("ol"):
+                out.append("<ol>" + "".join(f"<li>{esc(t)}</li>" for t in d["ol"]) + "</ol>")
+        return "".join(out)
+
+    def from_book_html(self, x, root):
+        p = self.by_slug[x["book"]["slug"]]
+        href = root + self.product_path(p["slug"])
+        thing = "activity" if x["category"] == "kids" else "puzzle"
+        return (f'<aside class="frombook" aria-label="The book this {thing} is from">{self.cover_html(p, root, cls="")}<div>'
+                f'<p class="big"><strong>This {thing} is from {esc(p["title"])}, <a href="{href}">see inside</a>.</strong></p>'
+                f'<p>It is {esc(x["book"]["what"])}. <span class="status{" live" if is_available(p) else ""}">{esc(status_label(p))}</span></p>'
+                '</div></aside>')
+
+    def images_html(self, images, root):
+        return "".join(f'<figure class="sheet"><img src="{root}printables/{esc(i["src"])}" width="{i["w"]}" height="{i["h"]}" '
+                       f'alt="{esc(i["alt"])}"></figure>' for i in images)
+
+    def build_printables(self):
+        if not self.printables:
+            return
+        root1 = self.rel(1)
+        crumbs = [("Home", ""), ("Printables", "printables/")]
+        groups = []
+        for cat, name in PRINTABLE_GROUPS:
+            items = [x for x in self.printables if x["category"] == cat]
+            if items:
+                groups.append(f'<h2>{esc(name)}</h2><div class="grid">{"".join(self.printable_card(x, root1) for x in items)}</div>')
+        body = (self.crumbs_html(crumbs, root1) + "<h1>Large Print Printable Puzzles for Seniors and Adults</h1>"
+                '<p class="lede">Real puzzles from our books, each on a US Letter page you can print at home, with the answer on its own page. '
+                'Every grid, clue and answer comes from the book itself and was checked by a solver program.</p>'
+                + "".join(groups)
+                + self.packs_section(root1)
+                + '<h2>How to print</h2><p>Open a puzzle, then use its <strong>Print the puzzle</strong> button to get the PDF. '
+                  'Print at 100% (actual size) on US Letter paper. The answer is on the last page of each PDF and on the puzzle\'s answer page.</p>')
+        coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "url": page_url(self.base, "printables/"),
+                "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
+        self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)",
+                   "Large print printable puzzles for seniors and adults, with answers: bird word searches, daily and hard sudoku, mystery logic grid puzzles, a cryptogram and a kids' science experiment.",
+                   1, [self.org(), self.crumbs_ld(crumbs), coll], current="printables/")
+        for x in self.printables:
+            self.build_printable(x)
+
+    def build_printable(self, x):
+        path = self.printable_path(x["slug"])
+        apath = self.printable_path(x["slug"], answers=True)
+        url = page_url(self.base, path)
+        root = self.rel(2)
+        crumbs = [("Home", ""), ("Printables", "printables/"), (x["title"], path)]
+        book = self.by_slug[x["book"]["slug"]]
+        pdf_href = f'{root}printables/{esc(x["pdf"])}'
+        intro = "".join(('<p class="lede">%s</p>' if i == 0 else "<p>%s</p>") % esc(t) for i, t in enumerate(x["intro"]))
+        siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
+        more = "".join(f'<li><a href="{root}{self.printable_path(y["slug"])}">{esc(y["title"])}</a></li>' for y in siblings)
+        more += f'<li><a href="{root}printables/">All printables</a></li>'
+        if self.data.get("printable_packs"):
+            more += f'<li><a href="{root}printables/#packs">Printable puzzle packs: 90 puzzles, or a 6-puzzle sample</a></li>'
+        body = (self.crumbs_html(crumbs, root) + '<article class="printable">'
+                f'<p class="kicker">{esc(x["kicker"])}</p><h1>{esc(x["h1"])}</h1>{intro}'
+                f'<p class="actions"><a class="btn" href="{pdf_href}">Print the puzzle (PDF, {x["pdf_pages"]} pages, {x["pdf_kb"]} KB)</a>'
+                f'<a class="btn alt" href="answers/">See the answer</a></p>'
+                + self.images_html(x["images"], root)
+                + '<p class="note">To print: open the PDF and print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
+                + self.from_book_html(x, root)
+                + self.details_html(x["details"])
+                + f'<h2>More printables</h2><ul class="more">{more}</ul></article>')
+        work = {"@type": "CreativeWork", "@id": url + "#printable", "name": x["title"], "description": x["description"], "url": url,
+                "image": self.base + "/printables/" + x["images"][0]["src"], "inLanguage": "en",
+                "publisher": {"@id": self.base + "/#organization"},
+                "isBasedOn": {"@id": page_url(self.base, self.product_path(book["slug"])) + "#book"},
+                "associatedMedia": {"@type": "MediaObject", "contentUrl": self.base + "/printables/" + x["pdf"], "encodingFormat": "application/pdf"}}
+        self.write(path, body, x.get("seo_title") or f'{x["title"]} | Printable | Bright Orbit', x["description"], 2,
+                   [self.org(), self.crumbs_ld(crumbs), work], og_image=self.base + "/printables/" + x["images"][0]["src"],
+                   og_image_alt=x["images"][0]["alt"], current="printables/")
+        # answer page (kept out of search results so it doesn't compete with the puzzle page)
+        a = x["answer"]
+        aroot = self.rel(3)
+        acrumbs = crumbs + [("Answer", apath)]
+        lead = f'<p class="lede"><strong>{esc(a["lead"])}</strong></p>' if a.get("lead") else ""
+        table = ""
+        if a.get("table"):
+            t = a["table"]
+            head = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["head"])
+            rows = "".join('<tr{}>{}</tr>'.format(' class="hot"' if r[0] in t["hot"] else "", "".join(f"<td>{esc(c)}</td>" for c in r)) for r in t["rows"])
+            table = f'<table class="answer-grid"><caption>Full solution</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+        abody = (self.crumbs_html(acrumbs, aroot) + '<article class="printable">'
+                 f'<p class="kicker">Answer</p><h1>{esc(a["h1"])}</h1>{lead}{table}'
+                 + self.images_html(a["images"], aroot)
+                 + self.details_html(a["details"])
+                 + f'<p class="actions"><a class="btn alt" href="../">Back to the puzzle</a><a class="btn" href="{aroot}printables/{esc(x["pdf"])}">Print the puzzle (PDF)</a></p>'
+                 + self.from_book_html(x, aroot) + '</article>')
+        self.write(apath, abody, f'Answer: {x["title"]} | Bright Orbit', a["description"], 3,
+                   [self.org(), self.crumbs_ld(acrumbs)], og_image=self.base + "/printables/" + a["images"][0]["src"],
+                   og_image_alt=a["images"][0]["alt"], current="printables/", noindex=True)
+
     def build_about(self):
         root = self.rel(1)
         crumbs = [("Home", ""), ("About", "about/")]
@@ -562,6 +757,15 @@ class Site:
              "Status words used on this site: 'Submitted to Amazon, in review' and 'Launching soon' mean the book is not yet on sale; 'Coming soon' means it is still being prepared. No product has customer reviews or ratings yet.",
              f"Last updated: {self.today}.", "", "## Products", ""]
         L += [self.product_line(p) for p in self.products]
+        if self.printables:
+            L += ["", "## Printables", "",
+                  f"Real puzzles from the books as printable US Letter pages, each with an answer page and a PDF. Index: {page_url(self.base, 'printables/')}", ""]
+            L += [f"- [{x['title']}]({page_url(self.base, self.printable_path(x['slug']))}): {x['description']}" for x in self.printables]
+        for k in self.data.get("printable_packs") or []:
+            if "free" in k["url"]:   # the sample's Gumroad address contains a word this site does not use; link via the page instead
+                L.append(f"- {k['name']} (Gumroad; linked from {page_url(self.base, 'printables/')}#packs): {k['summary']}")
+            else:
+                L.append(f"- [{k['name']}]({k['url']}): {k['summary']}")
         L += ["", "## Guides", ""]
         L += [f"- [{g['title']}]({page_url(self.base, self.guide_path(g['slug']))}): {g['description']}" for g in self.guides]
         L += ["", "## About", "",
@@ -627,6 +831,9 @@ class Site:
         self.build_products_index()
         for p in self.products:
             self.build_product(p)
+            for old in p.get("former_slugs", []):
+                self.build_redirect(old, p)
+        self.build_printables()
         self.build_guides()
         self.build_about()
         self.build_404()

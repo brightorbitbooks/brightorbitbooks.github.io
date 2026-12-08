@@ -1,0 +1,2147 @@
+{
+ "printables": [
+  {
+   "slug": "winter-birds-large-print-word-search",
+   "category": "wordsearch",
+   "book": {
+    "slug": "large-print-word-search-birds",
+    "what": "puzzle 12 of the 100 in the book"
+   },
+   "title": "Winter Birds Large Print Word Search",
+   "h1": "Winter Birds Large Print Word Search (Printable, with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Print the Winter Birds word search: a real 13 x 13 large print puzzle from our bird word search book, 12 words, Easy level, with an answer key.",
+   "intro": [
+    "Snowy owls, waxwings, redpolls and juncos: the birds that stay through the cold months. This is puzzle 12 from Large Print Word Search for Adults: Garden & Backyard Birds, reset on one US Letter page with big, bold letters.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "winter-birds-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Winter Birds word search: a 13 by 13 grid of large bold letters under the title Winter Birds, with the 12 bird words to find listed below in three columns."
+    }
+   ],
+   "thumb": "winter-birds-large-print-word-search-thumb.png",
+   "pdf": "winter-birds-large-print-word-search.pdf",
+   "pdf_kb": 161,
+   "pdf_pages": 2,
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "CHICKADEE",
+      "CROSSBILL",
+      "FLOCK",
+      "JUNCO",
+      "NUTHATCH",
+      "PINE SISKIN",
+      "REDPOLL",
+      "SNOWFALL",
+      "SNOWY OWL",
+      "SUET CAKE",
+      "TREE SPARROW",
+      "WAXWING"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Winter Birds Large Print Word Search",
+    "description": "Answer key for the Winter Birds large print word search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "winter-birds-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Winter Birds word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "CHICKADEE: starts in row 1, column 1, and reads down.",
+       "CROSSBILL: starts in row 3, column 11, and reads down.",
+       "FLOCK: starts in row 13, column 1, and reads across, left to right.",
+       "JUNCO: starts in row 12, column 5, and reads across, left to right.",
+       "NUTHATCH: starts in row 4, column 2, and reads down.",
+       "PINE SISKIN: starts in row 1, column 3, and reads diagonally down to the right.",
+       "REDPOLL: starts in row 3, column 6, and reads down.",
+       "SNOWFALL: starts in row 2, column 6, and reads across, left to right.",
+       "SNOWY OWL: starts in row 13, column 6, and reads across, left to right.",
+       "SUET CAKE: starts in row 3, column 3, and reads down.",
+       "TREE SPARROW: starts in row 3, column 9, and reads down.",
+       "WAXWING: starts in row 6, column 4, and reads down."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "puzzle": 12,
+    "grid": [
+     "CYPEFITKHFESN",
+     "HOAIKSNOWFALL",
+     "IKSNNRWHTKCWN",
+     "CNUHOEUTRDRNE",
+     "KUEGDDSKEIOOP",
+     "ATTWAPTIEASCO",
+     "DHCAHOUESNSES",
+     "EAAXLLTFPKBOI",
+     "ETKWELOKAIISW",
+     "ECEISCSCRILNL",
+     "IHLNWEKERILEE",
+     "EREGJUNCONIEH",
+     "FLOCKSNOWYOWL"
+    ],
+    "places": [
+     {
+      "word": "SNOWFALL",
+      "row": 2,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "WAXWING",
+      "row": 6,
+      "col": 4,
+      "dir": "S"
+     },
+     {
+      "word": "SNOWY OWL",
+      "row": 13,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "NUTHATCH",
+      "row": 4,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "FLOCK",
+      "row": 13,
+      "col": 1,
+      "dir": "E"
+     },
+     {
+      "word": "CHICKADEE",
+      "row": 1,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "PINE SISKIN",
+      "row": 1,
+      "col": 3,
+      "dir": "SE"
+     },
+     {
+      "word": "TREE SPARROW",
+      "row": 3,
+      "col": 9,
+      "dir": "S"
+     },
+     {
+      "word": "CROSSBILL",
+      "row": 3,
+      "col": 11,
+      "dir": "S"
+     },
+     {
+      "word": "SUET CAKE",
+      "row": 3,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "REDPOLL",
+      "row": 3,
+      "col": 6,
+      "dir": "S"
+     },
+     {
+      "word": "JUNCO",
+      "row": 12,
+      "col": 5,
+      "dir": "E"
+     }
+    ]
+   },
+   "seo_title": "Large Print Winter Word Search Printable: Winter Birds"
+  },
+  {
+   "slug": "backyard-feeders-large-print-word-search",
+   "category": "wordsearch",
+   "book": {
+    "slug": "large-print-word-search-birds",
+    "what": "puzzle 1 of the 100 in the book"
+   },
+   "title": "Backyard Feeders Large Print Word Search",
+   "h1": "Backyard Feeders Bird Word Search, Large Print (Printable, with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Print the Backyard Feeders word search: a real 13 x 13 large print puzzle from our bird word search book, 12 words, Easy level, with an answer key.",
+   "intro": [
+    "Cardinals, chickadees, goldfinches and the seed and suet that bring them to the feeder. This is puzzle 1 from Large Print Word Search for Adults: Garden & Backyard Birds, reset on one US Letter page with big, bold letters.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "backyard-feeders-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Backyard Feeders word search: a 13 by 13 grid of large bold letters under the title Backyard Feeders, with the 12 bird words to find listed below in three columns."
+    }
+   ],
+   "thumb": "backyard-feeders-large-print-word-search-thumb.png",
+   "pdf": "backyard-feeders-large-print-word-search.pdf",
+   "pdf_kb": 160,
+   "pdf_pages": 2,
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "CARDINAL",
+      "CHICKADEE",
+      "FEEDER",
+      "GOLDFINCH",
+      "HOUSE FINCH",
+      "JUNCO",
+      "MILLET",
+      "NUTHATCH",
+      "SONG SPARROW",
+      "SUET",
+      "SUNFLOWER SEED",
+      "THISTLE"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Backyard Feeders Large Print Word Search",
+    "description": "Answer key for the Backyard Feeders large print word search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "backyard-feeders-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Backyard Feeders word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "CARDINAL: starts in row 5, column 11, and reads down.",
+       "CHICKADEE: starts in row 3, column 7, and reads down.",
+       "FEEDER: starts in row 5, column 2, and reads down.",
+       "GOLDFINCH: starts in row 4, column 8, and reads down.",
+       "HOUSE FINCH: starts in row 2, column 3, and reads down.",
+       "JUNCO: starts in row 9, column 10, and reads down.",
+       "MILLET: starts in row 6, column 5, and reads down.",
+       "NUTHATCH: starts in row 4, column 12, and reads down.",
+       "SONG SPARROW: starts in row 1, column 6, and reads down.",
+       "SUET: starts in row 1, column 2, and reads across, left to right.",
+       "SUNFLOWER SEED: starts in row 1, column 13, and reads down.",
+       "THISTLE: starts in row 3, column 4, and reads down."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "puzzle": 1,
+    "grid": [
+     "ASUETSNAEWNOS",
+     "KSHIGOICRFCOU",
+     "EEOTGNCRSLATN",
+     "OUUHHGHGUKINF",
+     "PFSITSIODICUL",
+     "SEESMPCLLRATO",
+     "AEFTIAKDCRRHW",
+     "LDILLRAFRDDAE",
+     "SENELRDINJITR",
+     "ORCIEOENLUNCS",
+     "ESHTTWECENAHE",
+     "LUOSFNOHUCLME",
+     "EEUTWDRFIOOID"
+    ],
+    "places": [
+     {
+      "word": "THISTLE",
+      "row": 3,
+      "col": 4,
+      "dir": "S"
+     },
+     {
+      "word": "SUET",
+      "row": 1,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "SONG SPARROW",
+      "row": 1,
+      "col": 6,
+      "dir": "S"
+     },
+     {
+      "word": "NUTHATCH",
+      "row": 4,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "CARDINAL",
+      "row": 5,
+      "col": 11,
+      "dir": "S"
+     },
+     {
+      "word": "HOUSE FINCH",
+      "row": 2,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "JUNCO",
+      "row": 9,
+      "col": 10,
+      "dir": "S"
+     },
+     {
+      "word": "MILLET",
+      "row": 6,
+      "col": 5,
+      "dir": "S"
+     },
+     {
+      "word": "SUNFLOWER SEED",
+      "row": 1,
+      "col": 13,
+      "dir": "S"
+     },
+     {
+      "word": "CHICKADEE",
+      "row": 3,
+      "col": 7,
+      "dir": "S"
+     },
+     {
+      "word": "FEEDER",
+      "row": 5,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "GOLDFINCH",
+      "row": 4,
+      "col": 8,
+      "dir": "S"
+     }
+    ]
+   },
+   "seo_title": "Bird Word Search Printable: Backyard Feeders, Large Print"
+  },
+  {
+   "slug": "songbirds-large-print-word-search",
+   "category": "wordsearch",
+   "book": {
+    "slug": "large-print-word-search-birds",
+    "what": "puzzle 2 of the 100 in the book"
+   },
+   "title": "Songbirds Large Print Word Search",
+   "h1": "Songbirds Large Print Word Search (Printable, with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Print the Songbirds word search: a real 13 x 13 large print puzzle from our bird word search book, 12 words, Easy level, with an answer key.",
+   "intro": [
+    "Robins, wrens, warblers and the other songbirds you hear in the yard. This is puzzle 2 from Large Print Word Search for Adults: Garden & Backyard Birds, reset on one US Letter page with big, bold letters.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "songbirds-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Songbirds word search: a 13 by 13 grid of large bold letters under the title Songbirds, with the 12 bird words to find listed below in three columns."
+    }
+   ],
+   "thumb": "songbirds-large-print-word-search-thumb.png",
+   "pdf": "songbirds-large-print-word-search.pdf",
+   "pdf_kb": 160,
+   "pdf_pages": 2,
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BLUEBIRD",
+      "FINCH",
+      "LARK",
+      "MOCKINGBIRD",
+      "PIPIT",
+      "ROBIN",
+      "TANAGER",
+      "THRASHER",
+      "THRUSH",
+      "VIREO",
+      "WARBLER",
+      "WREN"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Songbirds Large Print Word Search",
+    "description": "Answer key for the Songbirds large print word search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "songbirds-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Songbirds word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BLUEBIRD: starts in row 1, column 2, and reads diagonally down to the right.",
+       "FINCH: starts in row 3, column 9, and reads across, left to right.",
+       "LARK: starts in row 12, column 2, and reads across, left to right.",
+       "MOCKINGBIRD: starts in row 1, column 3, and reads across, left to right.",
+       "PIPIT: starts in row 5, column 11, and reads down.",
+       "ROBIN: starts in row 10, column 3, and reads across, left to right.",
+       "TANAGER: starts in row 6, column 5, and reads diagonally down to the right.",
+       "THRASHER: starts in row 3, column 3, and reads diagonally down to the right.",
+       "THRUSH: starts in row 13, column 2, and reads across, left to right.",
+       "VIREO: starts in row 13, column 8, and reads across, left to right.",
+       "WARBLER: starts in row 11, column 2, and reads across, left to right.",
+       "WREN: starts in row 2, column 2, and reads down."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "puzzle": 2,
+    "grid": [
+     "RBMOCKINGBIRD",
+     "HWLSNEOMRKIAI",
+     "IRTUBDHWFINCH",
+     "RELHEETORSHHN",
+     "RNBERBWRUTPHE",
+     "PRALTAIAEEIKE",
+     "HHBSNASRVUPAE",
+     "NUIIIENHDFITE",
+     "KRRANNRAEETEB",
+     "IWROBINOGRWPO",
+     "BWARBLERREEGH",
+     "PLARKUNIRIRUI",
+     "CTHRUSHVIREOT"
+    ],
+    "places": [
+     {
+      "word": "BLUEBIRD",
+      "row": 1,
+      "col": 2,
+      "dir": "SE"
+     },
+     {
+      "word": "MOCKINGBIRD",
+      "row": 1,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "WARBLER",
+      "row": 11,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "FINCH",
+      "row": 3,
+      "col": 9,
+      "dir": "E"
+     },
+     {
+      "word": "ROBIN",
+      "row": 10,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "PIPIT",
+      "row": 5,
+      "col": 11,
+      "dir": "S"
+     },
+     {
+      "word": "THRUSH",
+      "row": 13,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "WREN",
+      "row": 2,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "THRASHER",
+      "row": 3,
+      "col": 3,
+      "dir": "SE"
+     },
+     {
+      "word": "LARK",
+      "row": 12,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "TANAGER",
+      "row": 6,
+      "col": 5,
+      "dir": "SE"
+     },
+     {
+      "word": "VIREO",
+      "row": 13,
+      "col": 8,
+      "dir": "E"
+     }
+    ]
+   },
+   "seo_title": "Large Print Word Search Printable: Songbirds, with Answers"
+  },
+  {
+   "slug": "daily-large-print-sudoku-1",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 2 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 1 (Easy)",
+   "h1": "Daily Large Print Sudoku No. 1: Easy, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 1: a printable easy sudoku with big numbers on a full US Letter page, 38 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 2 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Easy. Easy: you can finish it by looking for the one square where a number must go. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-1-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 1, easy level: a large 9 by 9 sudoku grid with 38 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-1-thumb.png",
+   "pdf": "daily-large-print-sudoku-1.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 108,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 1 (Easy)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 1, a printable easy large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-1-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 1: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 6 4 2 8 9 1 7 3 5",
+       "Row 2: 9 7 5 4 3 6 2 8 1",
+       "Row 3: 1 3 8 2 5 7 6 4 9",
+       "Row 4: 3 6 9 7 2 4 1 5 8",
+       "Row 5: 5 8 4 6 1 3 9 2 7",
+       "Row 6: 7 2 1 5 8 9 4 6 3",
+       "Row 7: 2 1 7 3 6 5 8 9 4",
+       "Row 8: 8 9 3 1 4 2 5 7 6",
+       "Row 9: 4 5 6 9 7 8 3 1 2"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 1,
+    "puzzle": 2,
+    "level": "Easy",
+    "givens": 38,
+    "grid": "6..89.735.....6.811.8257..9..9.2...85.......77...8.4..2..3658.489.1.....456.78..2",
+    "solution": "642891735975436281138257649369724158584613927721589463217365894893142576456978312"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 1 (Easy), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-2",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 3 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 2 (Easy)",
+   "h1": "Daily Large Print Sudoku No. 2: Easy, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 2: a printable easy sudoku with big numbers on a full US Letter page, 38 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 3 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Easy. Easy: you can finish it by looking for the one square where a number must go. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-2-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 2, easy level: a large 9 by 9 sudoku grid with 38 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-2-thumb.png",
+   "pdf": "daily-large-print-sudoku-2.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 108,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 2 (Easy)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 2, a printable easy large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-2-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 2: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 7 6 9 4 2 8 5 1 3",
+       "Row 2: 8 1 4 7 5 3 9 6 2",
+       "Row 3: 5 3 2 1 6 9 7 8 4",
+       "Row 4: 2 9 7 3 1 4 8 5 6",
+       "Row 5: 4 8 3 6 9 5 1 2 7",
+       "Row 6: 6 5 1 2 8 7 3 4 9",
+       "Row 7: 1 2 5 9 3 6 4 7 8",
+       "Row 8: 9 7 8 5 4 2 6 3 1",
+       "Row 9: 3 4 6 8 7 1 2 9 5"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 2,
+    "puzzle": 3,
+    "level": "Easy",
+    "givens": 38,
+    "grid": "769.2...3.14..3...5..16....2.731..56.8.6.5.2.65..873.9....36..8...5..63.3...7.295",
+    "solution": "769428513814753962532169784297314856483695127651287349125936478978542631346871295"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 2 (Easy), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-3",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 4 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 3 (Easy)",
+   "h1": "Daily Large Print Sudoku No. 3: Easy, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 3: a printable easy sudoku with big numbers on a full US Letter page, 38 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 4 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Easy. Easy: you can finish it by looking for the one square where a number must go. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-3-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 3, easy level: a large 9 by 9 sudoku grid with 38 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-3-thumb.png",
+   "pdf": "daily-large-print-sudoku-3.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 108,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 3 (Easy)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 3, a printable easy large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-3-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 3: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 5 4 6 3 8 7 2 9 1",
+       "Row 2: 9 2 1 6 4 5 8 3 7",
+       "Row 3: 7 8 3 2 9 1 5 4 6",
+       "Row 4: 6 1 5 7 3 2 9 8 4",
+       "Row 5: 4 7 9 1 5 8 3 6 2",
+       "Row 6: 2 3 8 9 6 4 7 1 5",
+       "Row 7: 8 5 7 4 1 3 6 2 9",
+       "Row 8: 3 6 4 5 2 9 1 7 8",
+       "Row 9: 1 9 2 8 7 6 4 5 3"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 3,
+    "puzzle": 4,
+    "level": "Easy",
+    "givens": 38,
+    "grid": "5..38...1..1.45.3...32..5.66.5..29.4..91.83..2.89..7.58.7..36...6.52.1..1...76..3",
+    "solution": "546387291921645837783291546615732984479158362238964715857413629364529178192876453"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 3 (Easy), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-4",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 101 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 4 (Medium)",
+   "h1": "Daily Large Print Sudoku No. 4: Medium, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 4: a printable medium sudoku with big numbers on a full US Letter page, 31 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 101 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Medium. Medium: one step needs a little more than spotting single squares, and no guessing is needed. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-4-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 4, medium level: a large 9 by 9 sudoku grid with 31 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-4-thumb.png",
+   "pdf": "daily-large-print-sudoku-4.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 107,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 4 (Medium)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 4, a printable medium large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-4-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 4: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 9 3 2 4 8 6 7 1 5",
+       "Row 2: 6 4 1 3 5 7 9 8 2",
+       "Row 3: 8 7 5 2 9 1 3 4 6",
+       "Row 4: 3 1 6 9 4 8 5 2 7",
+       "Row 5: 7 5 8 1 3 2 4 6 9",
+       "Row 6: 2 9 4 7 6 5 8 3 1",
+       "Row 7: 4 8 7 6 2 9 1 5 3",
+       "Row 8: 5 2 9 8 1 3 6 7 4",
+       "Row 9: 1 6 3 5 7 4 2 9 8"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 4,
+    "puzzle": 101,
+    "level": "Medium",
+    "givens": 31,
+    "grid": "9....6...6.135..8...5.913.63.....52.....3.....94.....14.762.1...2..136.4...5....8",
+    "solution": "932486715641357982875291346316948527758132469294765831487629153529813674163574298"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 4 (Medium), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-5",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 102 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 5 (Medium)",
+   "h1": "Daily Large Print Sudoku No. 5: Medium, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 5: a printable medium sudoku with big numbers on a full US Letter page, 30 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 102 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Medium. Medium: one step needs a little more than spotting single squares, and no guessing is needed. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-5-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 5, medium level: a large 9 by 9 sudoku grid with 30 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-5-thumb.png",
+   "pdf": "daily-large-print-sudoku-5.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 107,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 5 (Medium)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 5, a printable medium large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-5-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 5: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 4 9 2 5 7 6 1 8 3",
+       "Row 2: 6 5 1 2 3 8 7 9 4",
+       "Row 3: 3 8 7 1 9 4 2 6 5",
+       "Row 4: 8 1 9 4 5 7 3 2 6",
+       "Row 5: 2 3 5 9 6 1 4 7 8",
+       "Row 6: 7 4 6 8 2 3 5 1 9",
+       "Row 7: 1 7 3 6 8 5 9 4 2",
+       "Row 8: 5 2 8 7 4 9 6 3 1",
+       "Row 9: 9 6 4 3 1 2 8 5 7"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 5,
+    "puzzle": 102,
+    "level": "Medium",
+    "givens": 30,
+    "grid": "......1..6512.8..4..7..42...1...7..6.3.9.1.7.7..8...1...36..9..5..7.9631..4......",
+    "solution": "492576183651238794387194265819457326235961478746823519173685942528749631964312857"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 5 (Medium), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-6",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 103 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 6 (Medium)",
+   "h1": "Daily Large Print Sudoku No. 6: Medium, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 6: a printable medium sudoku with big numbers on a full US Letter page, 30 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 103 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Medium. Medium: one step needs a little more than spotting single squares, and no guessing is needed. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-6-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 6, medium level: a large 9 by 9 sudoku grid with 30 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-6-thumb.png",
+   "pdf": "daily-large-print-sudoku-6.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 107,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 6 (Medium)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 6, a printable medium large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-6-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 6: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 9 4 2 6 1 5 7 8 3",
+       "Row 2: 5 8 7 9 4 3 6 2 1",
+       "Row 3: 3 1 6 2 8 7 4 5 9",
+       "Row 4: 4 3 5 1 7 6 2 9 8",
+       "Row 5: 1 7 9 5 2 8 3 6 4",
+       "Row 6: 6 2 8 3 9 4 1 7 5",
+       "Row 7: 7 6 4 8 5 1 9 3 2",
+       "Row 8: 2 5 3 4 6 9 8 1 7",
+       "Row 9: 8 9 1 7 3 2 5 4 6"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 6,
+    "puzzle": 103,
+    "level": "Medium",
+    "givens": 30,
+    "grid": ".4........8.94.6..316.87.5...5.76.9...........2.39.1...6.85.932..3.69.1........4.",
+    "solution": "942615783587943621316287459435176298179528364628394175764851932253469817891732546"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 6 (Medium), with Answer"
+  },
+  {
+   "slug": "daily-large-print-sudoku-7",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-1",
+    "what": "puzzle 104 of the 200 in the book"
+   },
+   "title": "Daily Large Print Sudoku No. 7 (Medium)",
+   "h1": "Daily Large Print Sudoku No. 7: Medium, Printable with Answers",
+   "kicker": "Printable · daily large print sudoku",
+   "description": "Daily Large Print Sudoku No. 7: a printable medium sudoku with big numbers on a full US Letter page, 30 numbers given, with the answer on a separate page.",
+   "intro": [
+    "A calm 10-minute puzzle in big, bold numbers. This is puzzle 104 from Large Print Sudoku for Adults, Vol. 1 (Easy to Medium), printed on one US Letter page with a 7-inch grid.",
+    "Level: Medium. Medium: one step needs a little more than spotting single squares, and no guessing is needed. It has exactly one solution, checked by a solver program."
+   ],
+   "images": [
+    {
+     "src": "daily-large-print-sudoku-7-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Daily Large Print Sudoku No. 7, medium level: a large 9 by 9 sudoku grid with 30 given numbers in big bold type."
+    }
+   ],
+   "thumb": "daily-large-print-sudoku-7-thumb.png",
+   "pdf": "daily-large-print-sudoku-7.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 107,
+   "details": [
+    {
+     "h": "How to play",
+     "ul": [
+      "Every row needs the numbers 1 to 9, once each.",
+      "Every column needs the numbers 1 to 9, once each.",
+      "Every 3 x 3 box needs the numbers 1 to 9, once each.",
+      "Start where a row, column or box is nearly full."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Daily Large Print Sudoku No. 7 (Medium)",
+    "description": "The completed grid for Daily Large Print Sudoku No. 7, a printable medium large print sudoku.",
+    "images": [
+     {
+      "src": "daily-large-print-sudoku-7-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grid for Daily Large Print Sudoku No. 7: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "The solution, row by row",
+      "ul": [
+       "Row 1: 6 7 4 1 2 5 8 3 9",
+       "Row 2: 8 1 2 3 4 9 5 6 7",
+       "Row 3: 9 5 3 8 6 7 4 1 2",
+       "Row 4: 3 4 5 6 8 2 9 7 1",
+       "Row 5: 1 6 9 5 7 3 2 8 4",
+       "Row 6: 7 2 8 9 1 4 3 5 6",
+       "Row 7: 4 9 1 7 5 8 6 2 3",
+       "Row 8: 2 8 7 4 3 6 1 9 5",
+       "Row 9: 5 3 6 2 9 1 7 4 8"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "series": 7,
+    "puzzle": 104,
+    "level": "Medium",
+    "givens": 30,
+    "grid": "6...2.8.98..3.....9..867..2....8297...........2891....4..758..3.....6..55.6.9...8",
+    "solution": "674125839812349567953867412345682971169573284728914356491758623287436195536291748"
+   },
+   "seo_title": "Daily Large Print Sudoku Printable No. 7 (Medium), with Answer"
+  },
+  {
+   "slug": "cozy-logic-mystery-case-2",
+   "category": "logic",
+   "book": {
+    "slug": "saltmarsh-point-mysteries",
+    "what": "case 2 of the 60 in the book"
+   },
+   "title": "Saltmarsh Point Case 2: The Vanishing Trophy",
+   "h1": "Saltmarsh Point Case 2: The Vanishing Trophy (Mystery Logic Puzzle, Printable with Answers)",
+   "kicker": "Printable · cozy logic mystery",
+   "description": "Print Saltmarsh Point Case 2: The Vanishing Trophy: a cozy logic-grid mystery with no murder, 7 clues, easy level, a blank grid and the full answer with step-by-step reasoning.",
+   "intro": [
+    "A small mystery at a seaside inn, and you hold the notebook. This is case 2 (Easy) from The Saltmarsh Point Mysteries, a book of 60 logic-grid whodunits with no murders, only cozy mischief.",
+    "We reset it in large print for this printable: page 1 has the story and clues, page 2 a blank logic grid, and the last page the answer with the book's step-by-step reasoning. (The book itself is standard print, 6 x 9 inches.)"
+   ],
+   "images": [
+    {
+     "src": "cozy-logic-mystery-case-2-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable page for Saltmarsh Point Case 2, The Vanishing Trophy: the story and 7 numbered clues in large type."
+    },
+    {
+     "src": "cozy-logic-mystery-case-2-p2.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Page 2 of Case 2: a blank logic grid with rows and columns for guests, places, items, and the question 'Who was in the Wine Cellar, and what did they have with them?' with lines to write the answer."
+    }
+   ],
+   "thumb": "cozy-logic-mystery-case-2-thumb.png",
+   "pdf": "cozy-logic-mystery-case-2.pdf",
+   "pdf_pages": 3,
+   "pdf_kb": 94,
+   "details": [
+    {
+     "h": "The case",
+     "p": [
+      "A brass band was rehearsing on the green below the Saltmarsh Inn, whether anyone liked it or not. The silver regatta cup disappeared from the mantelpiece. Maren found its empty presentation box stuffed out of sight in the Wine Cellar.",
+      "The guests in the frame are Nell Garrow, the inn's housekeeper; Rosalind Moss, a travel writer; Captain Silas Ruddock, a retired ferry captain; and Odette Crane, a retired bird-watcher. Maren's notes from her rounds record where each guest was and what each had with them."
+     ]
+    },
+    {
+     "h": "Clues",
+     "ol": [
+      "Neither Nell nor Odette had the boat hook.",
+      "Silas had either the sketchbook or the tide table.",
+      "The guest in the Kitchen was either Odette or Silas.",
+      "Neither the guest in the Garden nor the guest on the Widow's Walk had the boat hook.",
+      "The guest in the Garden did not have the umbrella.",
+      "Silas was on the Widow's Walk.",
+      "Neither Nell nor Rosalind had the tide table."
+     ]
+    },
+    {
+     "h": "The question",
+     "p": [
+      "Who was in the Wine Cellar, and what did they have with them?"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Saltmarsh Point Case 2: The Vanishing Trophy",
+    "description": "The answer to Saltmarsh Point Case 2: The Vanishing Trophy, with the full solution grid and the step-by-step reasoning from the book.",
+    "images": [
+     {
+      "src": "cozy-logic-mystery-case-2-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for Case 2: the answer sentence, the full grid of who was where, and the numbered solving steps."
+     }
+    ],
+    "lead": "Rosalind was in the Wine Cellar and had the boat hook.",
+    "table": {
+     "head": [
+      "Guest",
+      "Place",
+      "Item"
+     ],
+     "rows": [
+      [
+       "Nell",
+       "Garden",
+       "sketchbook"
+      ],
+      [
+       "Odette",
+       "Kitchen",
+       "umbrella"
+      ],
+      [
+       "Rosalind",
+       "Wine Cellar",
+       "boat hook"
+      ],
+      [
+       "Silas",
+       "Widow's Walk",
+       "tide table"
+      ]
+     ],
+     "hot": [
+      "Rosalind"
+     ]
+    },
+    "details": [
+     {
+      "h": "How to crack it",
+      "ol": [
+       "Start by marking the direct clues (1, 4, 5, 6 and 7) in the grid. Clue 2 leaves Silas only two options, so Silas did not have the boat hook or the umbrella. Clue 3 leaves the guest in the Kitchen only two options, so the guest in the Kitchen was not Nell or Rosalind.",
+       "Only one option is left: Odette was in the Kitchen.",
+       "Only one option is left: Rosalind had the boat hook.",
+       "Only one option is left: Rosalind was in the Wine Cellar.",
+       "Only one option is left: Nell was in the Garden.",
+       "Only one option is left: Nell had the sketchbook.",
+       "Only one option is left: Silas had the tide table.",
+       "Only one option is left: Odette had the umbrella.",
+       "As Odette was in the Kitchen, carry across what is known: the guest in the Kitchen had the umbrella and did not have the tide table."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "case": 2,
+    "tier": "Easy",
+    "answer": "Rosalind was in the Wine Cellar and had the boat hook.",
+    "table": [
+     [
+      "Nell",
+      "Garden",
+      "sketchbook"
+     ],
+     [
+      "Odette",
+      "Kitchen",
+      "umbrella"
+     ],
+     [
+      "Rosalind",
+      "Wine Cellar",
+      "boat hook"
+     ],
+     [
+      "Silas",
+      "Widow's Walk",
+      "tide table"
+     ]
+    ],
+    "verified": "unique solution by independent brute force; matches cases.json sol and verification.json ok"
+   },
+   "seo_title": "Saltmarsh Point Case 2: Printable Logic Grid Puzzle (Answers)"
+  },
+  {
+   "slug": "cozy-logic-mystery-case-17",
+   "category": "logic",
+   "book": {
+    "slug": "saltmarsh-point-mysteries",
+    "what": "case 17 of the 60 in the book"
+   },
+   "title": "Saltmarsh Point Case 17: The Uncorked Bottles",
+   "h1": "Saltmarsh Point Case 17: The Uncorked Bottles (Mystery Logic Puzzle, Printable with Answers)",
+   "kicker": "Printable · cozy logic mystery",
+   "description": "Print Saltmarsh Point Case 17: The Uncorked Bottles: a cozy logic-grid mystery with no murder, 9 clues, medium level, a blank grid and the full answer with step-by-step reasoning.",
+   "intro": [
+    "A small mystery at a seaside inn, and you hold the notebook. This is case 17 (Medium) from The Saltmarsh Point Mysteries, a book of 60 logic-grid whodunits with no murders, only cozy mischief.",
+    "We reset it in large print for this printable: page 1 has the story and clues, page 2 a blank logic grid, and the last page the answer with the book's step-by-step reasoning. (The book itself is standard print, 6 x 9 inches.)"
+   ],
+   "images": [
+    {
+     "src": "cozy-logic-mystery-case-17-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable page for Saltmarsh Point Case 17, The Uncorked Bottles: the story and 9 numbered clues in large type."
+    },
+    {
+     "src": "cozy-logic-mystery-case-17-p2.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Page 2 of Case 17: a blank logic grid with rows and columns for guests, places, items, times, and the question 'Who was in the Attic, what did they have with them, and when did Maren spot them?' with lines to write the answer."
+    }
+   ],
+   "thumb": "cozy-logic-mystery-case-17-thumb.png",
+   "pdf": "cozy-logic-mystery-case-17.pdf",
+   "pdf_pages": 4,
+   "pdf_kb": 110,
+   "details": [
+    {
+     "h": "The case",
+     "p": [
+      "It was the week of the Saltmarsh Point regatta, and every room at the Saltmarsh Inn was full. Every bottle in the inn's collection of old messages-in-bottles had been uncorked and the letters read. The corks were lined up in a neat row in the Attic.",
+      "The guests in the frame are Captain Silas Ruddock, a retired ferry captain; Mabel Kettering, a retired schoolteacher; Oswin Thackery, a secondhand bookseller; and Bertie Sallow, the inn's cook. Maren's notes from her rounds record where each guest was, what each had with them and the time she spotted them."
+     ]
+    },
+    {
+     "h": "Clues",
+     "ol": [
+      "Silas either was in the Snug Bar or was spotted at 8:00, but not both.",
+      "Neither the guest in the Snug Bar nor the guest spotted at 8:00 had the harmonica.",
+      "Oswin was spotted earlier than the guest in the Attic.",
+      "The guest with the compass was spotted later than Mabel.",
+      "The guest in the Parlour did not have the sea chart.",
+      "Bertie had either the hand bell or the sea chart.",
+      "The guest in the Snug Bar was spotted at 8:45.",
+      "Mabel either had the compass or was spotted at 8:00, but not both.",
+      "Oswin either was spotted at 8:45 or was on the Sun Porch, but not both."
+     ]
+    },
+    {
+     "h": "The question",
+     "p": [
+      "Who was in the Attic, what did they have with them, and when did Maren spot them?"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Saltmarsh Point Case 17: The Uncorked Bottles",
+    "description": "The answer to Saltmarsh Point Case 17: The Uncorked Bottles, with the full solution grid and the step-by-step reasoning from the book.",
+    "images": [
+     {
+      "src": "cozy-logic-mystery-case-17-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for Case 17: the answer sentence, the full grid of who was where, and the numbered solving steps."
+     },
+     {
+      "src": "cozy-logic-mystery-case-17-answers-2.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page 2 for Case 17: the rest of the numbered solving steps."
+     }
+    ],
+    "lead": "Bertie was in the Attic, had the sea chart and was spotted at 8:30.",
+    "table": {
+     "head": [
+      "Guest",
+      "Place",
+      "Item",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Bertie",
+       "Attic",
+       "sea chart",
+       "8:30"
+      ],
+      [
+       "Mabel",
+       "Parlour",
+       "hand bell",
+       "8:00"
+      ],
+      [
+       "Oswin",
+       "Sun Porch",
+       "harmonica",
+       "8:15"
+      ],
+      [
+       "Silas",
+       "Snug Bar",
+       "compass",
+       "8:45"
+      ]
+     ],
+     "hot": [
+      "Bertie"
+     ]
+    },
+    "details": [
+     {
+      "h": "How to crack it",
+      "ol": [
+       "Start by marking the direct clues (2, 5 and 7) in the grid. Clues 1, 3, 4 and 8 each describe two different people, so cross off each pairing too. Clue 6 leaves Bertie only two options, so Bertie did not have the compass or the harmonica.",
+       "Clue 3: since the guest in the Attic can be no later than 8:30, Oswin was not spotted at 8:30 or 8:45; the guest in the Attic was not spotted at 8:00.",
+       "Clue 4: Mabel was not spotted at 8:45.",
+       "Clue 8: since Mabel did not have the compass, Mabel was spotted at 8:00.",
+       "This gives: Oswin was spotted at 8:15.",
+       "Clue 1: since Silas was not spotted at 8:00, Silas was in the Snug Bar.",
+       "This gives: Bertie was in the Attic and was spotted at 8:30; Silas had the compass and was spotted at 8:45; Oswin had the harmonica.",
+       "Clue 9: since Oswin was not spotted at 8:45, Oswin was on the Sun Porch.",
+       "Routine ticking and crossing completes the grid."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "case": 17,
+    "tier": "Medium",
+    "answer": "Bertie was in the Attic, had the sea chart and was spotted at 8:30.",
+    "table": [
+     [
+      "Bertie",
+      "Attic",
+      "sea chart",
+      "8:30"
+     ],
+     [
+      "Mabel",
+      "Parlour",
+      "hand bell",
+      "8:00"
+     ],
+     [
+      "Oswin",
+      "Sun Porch",
+      "harmonica",
+      "8:15"
+     ],
+     [
+      "Silas",
+      "Snug Bar",
+      "compass",
+      "8:45"
+     ]
+    ],
+    "verified": "unique solution by independent brute force; matches cases.json sol and verification.json ok"
+   },
+   "seo_title": "Saltmarsh Point Case 17: Printable Logic Grid Puzzle (Answers)"
+  },
+  {
+   "slug": "land-ice-vs-sea-ice-experiment-for-kids",
+   "category": "kids",
+   "book": {
+    "slug": "what-if-science-activity-book",
+    "what": "the Mini Experiment from chapter 12"
+   },
+   "title": "Land Ice vs. Sea Ice: Easy Ice Experiment for Kids",
+   "h1": "Land Ice vs. Sea Ice: Easy Ice Experiment for Kids 8-12 (Printable, with Answers)",
+   "kicker": "Printable · science activity for kids",
+   "description": "A printable kitchen-table science experiment for kids 8 to 12: why melting land ice raises sea level and floating sea ice does not. Cups, ice and water, with the answer.",
+   "intro": [
+    "A good indoor activity for a cold or rainy afternoon. Two cups, some ice cubes and a bottle cap show why melting ice on land raises sea level, while floating sea ice barely changes it.",
+    "This is the Mini Experiment from Chapter 12 of the What If? Science Activity Book (What if all the ice on Earth melted?). Do it with a grown-up: no fire, no chemicals and no sharp tools."
+   ],
+   "images": [
+    {
+     "src": "land-ice-vs-sea-ice-experiment-for-kids-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable activity page Land Ice vs. Sea Ice: a safety note, a list of what you need, four numbered steps, a question with answer lines and a box to draw what happened."
+    }
+   ],
+   "thumb": "land-ice-vs-sea-ice-experiment-for-kids-thumb.png",
+   "pdf": "land-ice-vs-sea-ice-experiment-for-kids.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 91,
+   "details": [
+    {
+     "h": "You need",
+     "ul": [
+      "2 clear cups",
+      "Ice cubes",
+      "Water",
+      "A small upside-down plastic lid or bottle cap (the 'land')",
+      "A marker or tape"
+     ]
+    },
+    {
+     "h": "Steps",
+     "ol": [
+      "Cup A (sea ice): Add water and 3 ice cubes. Mark the water level.",
+      "Cup B (land ice): Place the upside-down lid in the cup. Add water until it almost reaches the top of the lid. Stack 3 ice cubes on the lid. Mark the water level.",
+      "Wait until all the ice melts.",
+      "Compare the new water levels to your marks."
+     ]
+    },
+    {
+     "h": "What did you notice?",
+     "p": [
+      "Which cup's water level went up more? Why?"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Land Ice vs. Sea Ice",
+    "description": "Why it works: the answer to the Land Ice vs. Sea Ice mini experiment from the What If? Science Activity Book.",
+    "images": [
+     {
+      "src": "land-ice-vs-sea-ice-experiment-for-kids-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for Land Ice vs. Sea Ice, explaining why the water rose in the land-ice cup and barely changed in the sea-ice cup."
+     }
+    ],
+    "details": [
+     {
+      "h": "Why it works",
+      "p": [
+       "Cup A barely changed, because floating ice already pushes aside its own weight of water. Cup B rose, because ice sitting on 'land' added new water when it melted. That is why melting land ice raises sea level."
+      ]
+     },
+     {
+      "h": "The big idea, from chapter 12",
+      "p": [
+       "Earth has huge amounts of ice: glaciers in the mountains and giant ice sheets covering Greenland and Antarctica. Glaciers and ice caps hold about 69% of the world's fresh water.",
+       "Here is a surprise: melting sea ice, the ice already floating in the ocean, does not raise sea level. Floating ice already pushes aside its own weight of water, just like an ice cube in a glass. It is the ice on land that matters, because melting it adds new water to the ocean."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "chapter": 12,
+    "title": "Land Ice vs. Sea Ice",
+    "why": "Cup A barely changed, because floating ice already pushes aside its own weight of water. Cup B rose, because ice sitting on 'land' added new water when it melted. That is why melting land ice raises sea level."
+   },
+   "seo_title": "Land Ice vs. Sea Ice Experiment for Kids 8-12 (Printable)"
+  },
+  {
+   "slug": "lovebirds-bird-sayings-large-print-word-search",
+   "category": "wordsearch",
+   "book": {
+    "slug": "large-print-word-search-birds",
+    "what": "puzzle 64 of the 100 in the book"
+   },
+   "title": "Bird Sayings Large Print Word Search",
+   "h1": "Bird Sayings Large Print Word Search: Lovebirds and More (Printable, with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Print the Bird Sayings word search: a real 13 x 13 large print puzzle from our bird word search book, 15 words, Challenging level, with an answer key.",
+   "intro": [
+    "Lovebirds, nest egg, early bird, night owl: 15 everyday sayings that come from birds, a sweet pick for Valentine's Day. This is puzzle 64 from Large Print Word Search for Adults: Garden & Backyard Birds, reset on one US Letter page with big, bold letters.",
+    "Level: Challenging. All eight directions, mixed evenly. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "lovebirds-bird-sayings-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Bird Sayings word search: a 13 by 13 grid of large bold letters under the title Bird Sayings, with the 15 bird words to find listed below in three columns."
+    }
+   ],
+   "thumb": "lovebirds-bird-sayings-large-print-word-search-thumb.png",
+   "pdf": "lovebirds-bird-sayings-large-print-word-search.pdf",
+   "pdf_kb": 164,
+   "pdf_pages": 2,
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BIRD'S EYE",
+      "BIRDBRAIN",
+      "CROW'S FEET",
+      "CUCKOO",
+      "EARLY BIRD",
+      "EMPTY NEST",
+      "LAME DUCK",
+      "LOVEBIRDS",
+      "NEST EGG",
+      "NIGHT OWL",
+      "PECKING ORDER",
+      "RULE THE ROOST",
+      "SITTING DUCK",
+      "SWAN SONG",
+      "WILD GOOSE"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Bird Sayings Large Print Word Search",
+    "description": "Answer key for the Bird Sayings large print word search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "lovebirds-bird-sayings-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Bird Sayings word search: the same 13 by 13 grid with all 15 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BIRDBRAIN: starts in row 2, column 10, and reads backwards, right to left.",
+       "BIRD'S EYE: starts in row 1, column 2, and reads across, left to right.",
+       "CROW'S FEET: starts in row 3, column 12, and reads backwards, right to left.",
+       "CUCKOO: starts in row 5, column 2, and reads across, left to right.",
+       "EARLY BIRD: starts in row 9, column 5, and reads across, left to right.",
+       "EMPTY NEST: starts in row 6, column 13, and reads backwards, right to left.",
+       "LAME DUCK: starts in row 6, column 2, and reads down.",
+       "LOVEBIRDS: starts in row 13, column 3, and reads across, left to right.",
+       "NEST EGG: starts in row 4, column 2, and reads across, left to right.",
+       "NIGHT OWL: starts in row 10, column 12, and reads backwards, right to left.",
+       "PECKING ORDER: starts in row 1, column 1, and reads down.",
+       "RULE THE ROOST: starts in row 12, column 1, and reads diagonally up to the right.",
+       "SITTING DUCK: starts in row 8, column 3, and reads across, left to right.",
+       "SWAN SONG: starts in row 11, column 10, and reads backwards, right to left.",
+       "WILD GOOSE: starts in row 12, column 11, and reads backwards, right to left."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "puzzle": 64,
+    "grid": [
+     "PBIRDSEYEISTP",
+     "ENIARBDRIBSTL",
+     "COBTEEFSWORCE",
+     "KNESTEGGOEEEG",
+     "ICUCKOOROWDLL",
+     "NLSCTSENYTPME",
+     "GAONFHOSCYHGH",
+     "OMSITTINGDUCK",
+     "RESEEARLYBIRD",
+     "DDLDLWOTHGINH",
+     "EUGNOSNAWSLSI",
+     "RCESOOGDLIWGY",
+     "SKLOVEBIRDSSC"
+    ],
+    "places": [
+     {
+      "word": "RULE THE ROOST",
+      "row": 12,
+      "col": 1,
+      "dir": "NE"
+     },
+     {
+      "word": "NEST EGG",
+      "row": 4,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "LOVEBIRDS",
+      "row": 13,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "CROW'S FEET",
+      "row": 3,
+      "col": 12,
+      "dir": "W"
+     },
+     {
+      "word": "LAME DUCK",
+      "row": 6,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "SITTING DUCK",
+      "row": 8,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "BIRDBRAIN",
+      "row": 2,
+      "col": 10,
+      "dir": "W"
+     },
+     {
+      "word": "PECKING ORDER",
+      "row": 1,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "CUCKOO",
+      "row": 5,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "SWAN SONG",
+      "row": 11,
+      "col": 10,
+      "dir": "W"
+     },
+     {
+      "word": "EARLY BIRD",
+      "row": 9,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "EMPTY NEST",
+      "row": 6,
+      "col": 13,
+      "dir": "W"
+     },
+     {
+      "word": "NIGHT OWL",
+      "row": 10,
+      "col": 12,
+      "dir": "W"
+     },
+     {
+      "word": "WILD GOOSE",
+      "row": 12,
+      "col": 11,
+      "dir": "W"
+     },
+     {
+      "word": "BIRD'S EYE",
+      "row": 1,
+      "col": 2,
+      "dir": "E"
+     }
+    ]
+   },
+   "seo_title": "Lovebirds Word Search Printable: Bird Sayings, Large Print"
+  },
+  {
+   "slug": "cozy-logic-mystery-case-5",
+   "category": "logic",
+   "book": {
+    "slug": "saltmarsh-point-mysteries",
+    "what": "case 5 of the 60 in the book"
+   },
+   "title": "Saltmarsh Point Case 5: The Uninvited Crab",
+   "h1": "Saltmarsh Point Case 5: The Uninvited Crab (Mystery Logic Puzzle, Printable with Answers)",
+   "kicker": "Printable · cozy logic mystery",
+   "description": "Print Saltmarsh Point Case 5: The Uninvited Crab: a cozy logic-grid mystery with no murder, 5 clues, easy level, a blank grid and the full answer with step-by-step reasoning.",
+   "intro": [
+    "A small mystery at a seaside inn, and you hold the notebook. This is case 5 (Easy) from The Saltmarsh Point Mysteries, a book of 60 logic-grid whodunits with no murders, only cozy mischief.",
+    "We reset it in large print for this printable: page 1 has the story and clues, page 2 a blank logic grid, and the last page the answer with the book's step-by-step reasoning. (The book itself is standard print, 6 x 9 inches.)"
+   ],
+   "images": [
+    {
+     "src": "cozy-logic-mystery-case-5-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable page for Saltmarsh Point Case 5, The Uninvited Crab: the story and 5 numbered clues in large type."
+    },
+    {
+     "src": "cozy-logic-mystery-case-5-p2.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Page 2 of Case 5: a blank logic grid with rows and columns for guests, places, items, and the question 'Who was on the Sun Porch, and what did they have with them?' with lines to write the answer."
+    }
+   ],
+   "thumb": "cozy-logic-mystery-case-5-thumb.png",
+   "pdf": "cozy-logic-mystery-case-5.pdf",
+   "pdf_pages": 3,
+   "pdf_kb": 94,
+   "details": [
+    {
+     "h": "The case",
+     "p": [
+      "Maren Holloway was in the middle of stocktaking at the Saltmarsh Inn when the trouble began. A large and very cross crab was discovered in the bath of the honeymoon suite. Wet seaweed traced its journey back to an empty bucket left on the Sun Porch.",
+      "The guests in the frame are Ines Calloway, a marine biologist; Marigold Fenn, a beekeeper; Bertie Sallow, the inn's cook; and Felix Marchbank, an antiques dealer. Maren's notes from her rounds record where each guest was and what each had with them."
+     ]
+    },
+    {
+     "h": "Clues",
+     "ol": [
+      "Ines was in the Snug Bar.",
+      "The guest in the Boathouse had either the knitting bag or the umbrella.",
+      "Bertie was either in the Snug Bar or on the Sun Porch.",
+      "The guest in the Snug Bar had either the boat hook or the umbrella.",
+      "Felix had the boat hook."
+     ]
+    },
+    {
+     "h": "The question",
+     "p": [
+      "Who was on the Sun Porch, and what did they have with them?"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Saltmarsh Point Case 5: The Uninvited Crab",
+    "description": "The answer to Saltmarsh Point Case 5: The Uninvited Crab, with the full solution grid and the step-by-step reasoning from the book.",
+    "images": [
+     {
+      "src": "cozy-logic-mystery-case-5-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for Case 5: the answer sentence, the full grid of who was where, and the numbered solving steps."
+     }
+    ],
+    "lead": "Bertie was on the Sun Porch and had the compass.",
+    "table": {
+     "head": [
+      "Guest",
+      "Place",
+      "Item"
+     ],
+     "rows": [
+      [
+       "Bertie",
+       "Sun Porch",
+       "compass"
+      ],
+      [
+       "Felix",
+       "Widow's Walk",
+       "boat hook"
+      ],
+      [
+       "Ines",
+       "Snug Bar",
+       "umbrella"
+      ],
+      [
+       "Marigold",
+       "Boathouse",
+       "knitting bag"
+      ]
+     ],
+     "hot": [
+      "Bertie"
+     ]
+    },
+    "details": [
+     {
+      "h": "How to crack it",
+      "ol": [
+       "Start by marking the direct clues (1 and 5) in the grid. Clue 2 leaves the guest in the Boathouse only two options, so the guest in the Boathouse did not have the boat hook or the compass. Clue 3 leaves Bertie only two options, so Bertie was not in the Boathouse or on the Widow's Walk. Clue 4 leaves the guest in the Snug Bar only two options, so the guest in the Snug Bar did not have the compass or the knitting bag.",
+       "Only one option is left: Bertie was on the Sun Porch.",
+       "Only one option is left: Felix was on the Widow's Walk.",
+       "Only one option is left: Marigold was in the Boathouse.",
+       "Only one option is left: Ines had the umbrella.",
+       "Only one option is left: Marigold had the knitting bag.",
+       "Only one option is left: Bertie had the compass."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "case": 5,
+    "tier": "Easy",
+    "answer": "Bertie was on the Sun Porch and had the compass.",
+    "table": [
+     [
+      "Bertie",
+      "Sun Porch",
+      "compass"
+     ],
+     [
+      "Felix",
+      "Widow's Walk",
+      "boat hook"
+     ],
+     [
+      "Ines",
+      "Snug Bar",
+      "umbrella"
+     ],
+     [
+      "Marigold",
+      "Boathouse",
+      "knitting bag"
+     ]
+    ],
+    "verified": "unique solution by independent brute force; matches cases.json sol and verification.json ok"
+   },
+   "seo_title": "Saltmarsh Point Case 5: Printable Logic Grid Puzzle (Answers)"
+  },
+  {
+   "slug": "heart-cryptogram-large-print",
+   "category": "cryptogram",
+   "book": {
+    "slug": "large-print-variety-puzzles-vol-1",
+    "what": "puzzle 102 of the 120 in the book"
+   },
+   "title": "Heart Cryptogram: Decode the Saying",
+   "h1": "Heart Cryptogram Printable for Adults: Decode the Saying (with Answers)",
+   "kicker": "Printable · large print cryptogram",
+   "description": "A printable large print cryptogram for adults: decode a well-known saying about the heart. One hint letter, a letter key to fill in, and the answer on page 2.",
+   "intro": [
+    "A short code-cracking puzzle for Valentine's week or any quiet evening. Six words of a well-known saying about the heart are written in a letter-swap code: each letter stands for a different letter, the same all the way through.",
+    "This is puzzle 102 from Large Print Variety Puzzles for Adults, reset on one US Letter page with big letters and room to write. Start with the hint, then look for short words and repeated letters."
+   ],
+   "images": [
+    {
+     "src": "heart-cryptogram-large-print-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable heart cryptogram: six code words in large bold letters with a line above each letter, the hint U = D filled in, and an A to Z letter key below."
+    }
+   ],
+   "thumb": "heart-cryptogram-large-print-thumb.png",
+   "pdf": "heart-cryptogram-large-print.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 123,
+   "details": [
+    {
+     "h": "How to solve it",
+     "ul": [
+      "Each code letter always stands for the same real letter, and no letter stands for itself.",
+      "Fill in the hint everywhere it appears first.",
+      "Three-letter words are often THE or AND.",
+      "Use the key table so you never use a real letter twice."
+     ]
+    },
+    {
+     "h": "The code",
+     "p": [
+      "HARPVLP CHEPR ZXP XPHDZ YDGJ WGVUPD."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Heart Cryptogram",
+    "description": "The answer to the large print heart cryptogram, with the decoded saying and the letter key.",
+    "images": [
+     {
+      "src": "heart-cryptogram-large-print-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for the heart cryptogram: the decoded saying written in above the code letters, and the filled-in letter key."
+     }
+    ],
+    "lead": "ABSENCE MAKES THE HEART GROW FONDER.",
+    "details": [
+     {
+      "h": "The letter key (code = real)",
+      "ul": [
+       "H = A",
+       "A = B",
+       "L = C",
+       "U = D",
+       "P = E",
+       "W = F",
+       "Y = G",
+       "X = H",
+       "E = K",
+       "C = M",
+       "V = N",
+       "G = O",
+       "D = R",
+       "R = S",
+       "Z = T",
+       "J = W"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "puzzle": 102,
+    "cipher": "HARPVLP CHEPR ZXP XPHDZ YDGJ WGVUPD.",
+    "plain": "ABSENCE MAKES THE HEART GROW FONDER.",
+    "hints": [
+     {
+      "cipher": "U",
+      "plain": "D"
+     }
+    ]
+   },
+   "seo_title": "Cryptogram Printable Puzzle for Adults: Heart Saying (Answer)"
+  },
+  {
+   "slug": "hard-sudoku-printable-large-print",
+   "category": "sudoku",
+   "book": {
+    "slug": "large-print-sudoku-for-adults-vol-2",
+    "what": "puzzles 199 and 200, the last two of the 200 in the book"
+   },
+   "title": "Hard Large Print Sudoku: 2 Expert Puzzles",
+   "h1": "Hard Large Print Sudoku Printable (with Answers)",
+   "kicker": "Printable · hard large print sudoku",
+   "description": "Two hard sudoku printables in large print: the last two Expert puzzles from our Hard to Expert large print sudoku book, one per US Letter page, with answers.",
+   "intro": [
+    "For experienced solvers who want a real challenge in big, clear numbers. These are puzzles 199 and 200, the last two Expert puzzles in Large Print Sudoku for Adults, one per US Letter page with a 7-inch grid.",
+    "Each has exactly one solution, checked by a solver program, and can be finished by logic alone with no guessing. Both need an X-wing and an XY-wing at least once."
+   ],
+   "images": [
+    {
+     "src": "hard-sudoku-printable-large-print-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable hard sudoku, Expert puzzle 200: a large 9 by 9 grid with 29 given numbers in big bold type."
+    },
+    {
+     "src": "hard-sudoku-printable-large-print-p2.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable hard sudoku, Expert puzzle 199: a large 9 by 9 grid with 30 given numbers in big bold type."
+    }
+   ],
+   "thumb": "hard-sudoku-printable-large-print-thumb.png",
+   "pdf": "hard-sudoku-printable-large-print.pdf",
+   "pdf_pages": 3,
+   "pdf_kb": 138,
+   "details": [
+    {
+     "h": "What makes them hard",
+     "ul": [
+      "Fewer numbers given: 29 in puzzle 200 and 30 in puzzle 199.",
+      "Single-square spotting stalls part way; you need pairs, an X-wing and an XY-wing.",
+      "No guessing is ever needed."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answers: Hard Large Print Sudoku",
+    "description": "The completed grids for the two hard large print sudoku printables, Expert puzzles 200 and 199.",
+    "images": [
+     {
+      "src": "hard-sudoku-printable-large-print-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Solved grids for both hard sudoku puzzles: the given numbers in black and the filled-in numbers in blue."
+     }
+    ],
+    "details": [
+     {
+      "h": "Expert puzzle 200, row by row",
+      "ul": [
+       "Row 1: 6 1 5 7 3 9 8 4 2",
+       "Row 2: 7 3 8 4 2 6 9 1 5",
+       "Row 3: 4 9 2 1 5 8 6 3 7",
+       "Row 4: 3 4 1 2 8 5 7 6 9",
+       "Row 5: 9 2 7 6 1 3 5 8 4",
+       "Row 6: 5 8 6 9 4 7 1 2 3",
+       "Row 7: 2 7 4 5 6 1 3 9 8",
+       "Row 8: 8 6 9 3 7 4 2 5 1",
+       "Row 9: 1 5 3 8 9 2 4 7 6"
+      ]
+     },
+     {
+      "h": "Expert puzzle 199, row by row",
+      "ul": [
+       "Row 1: 8 1 3 9 2 4 7 6 5",
+       "Row 2: 5 4 7 6 8 3 9 1 2",
+       "Row 3: 6 9 2 5 1 7 4 3 8",
+       "Row 4: 1 5 6 7 9 8 3 2 4",
+       "Row 5: 7 2 4 1 3 6 8 5 9",
+       "Row 6: 3 8 9 4 5 2 1 7 6",
+       "Row 7: 4 7 1 8 6 5 2 9 3",
+       "Row 8: 2 6 8 3 7 9 5 4 1",
+       "Row 9: 9 3 5 2 4 1 6 8 7"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "book": "07",
+    "puzzles": [
+     {
+      "puzzle": 200,
+      "level": "Expert",
+      "givens": 29,
+      "grid": ".1......2..8.26.1.4.2....3.34...5..9..7.1.5..5..9...23.7....3.8.6.37.2..1......7.",
+      "solution": "615739842738426915492158637341285769927613584586947123274561398869374251153892476"
+     },
+     {
+      "puzzle": 199,
+      "level": "Expert",
+      "givens": 30,
+      "grid": "8...2....5.7.839..6....74..1..7..3..72.....59..9..2..6..18....3..837.5.1....4...7",
+      "solution": "813924765547683912692517438156798324724136859389452176471865293268379541935241687"
+     }
+    ]
+   },
+   "seo_title": "Hard Sudoku Printable in Large Print (with Answers)"
+  },
+  {
+   "slug": "logic-grid-puzzle-printable-for-adults",
+   "category": "logic",
+   "book": {
+    "slug": "saltmarsh-point-mysteries",
+    "what": "case 11 of the 60 in the book"
+   },
+   "title": "Logic Grid Puzzle for Adults: Saltmarsh Point Case 11",
+   "h1": "Logic Grid Puzzle Printable for Adults: Saltmarsh Point Case 11, with Answers",
+   "kicker": "Printable · cozy logic mystery",
+   "description": "Print Saltmarsh Point Case 11: The Initialled Piano: a cozy logic-grid mystery with no murder, 6 clues, easy level, a blank grid and the full answer with step-by-step reasoning.",
+   "intro": [
+    "A small mystery at a seaside inn, and you hold the notebook. This is case 11 (Easy) from The Saltmarsh Point Mysteries, a book of 60 logic-grid whodunits with no murders, only cozy mischief.",
+    "We reset it in large print for this printable: page 1 has the story and clues, page 2 a blank logic grid, and the last page the answer with the book's step-by-step reasoning. (The book itself is standard print, 6 x 9 inches.)"
+   ],
+   "images": [
+    {
+     "src": "logic-grid-puzzle-printable-for-adults-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable page for Saltmarsh Point Case 11, The Initialled Piano: the story and 6 numbered clues in large type."
+    },
+    {
+     "src": "logic-grid-puzzle-printable-for-adults-p2.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Page 2 of Case 11: a blank logic grid with rows and columns for guests, places, items, and the question 'Who had the harmonica, and where were they?' with lines to write the answer."
+    }
+   ],
+   "thumb": "logic-grid-puzzle-printable-for-adults-thumb.png",
+   "pdf": "logic-grid-puzzle-printable-for-adults.pdf",
+   "pdf_pages": 3,
+   "pdf_kb": 93,
+   "details": [
+    {
+     "h": "The case",
+     "p": [
+      "Rain had been hammering the Saltmarsh Inn since breakfast, and nobody had ventured further than the porch. Someone carved a set of initials into the lid of the parlour piano. Flecks caught in the grooves could only have come from the harmonica.",
+      "The guests in the frame are Priya Seddon, an architect; Felix Marchbank, an antiques dealer; Nell Garrow, the inn's housekeeper; and Wren Tallis, a watercolour painter. Maren's notes from her rounds record where each guest was and what each had with them."
+     ]
+    },
+    {
+     "h": "Clues",
+     "ol": [
+      "Priya was either in the Snug Bar or on the Widow's Walk.",
+      "The guest on the Jetty did not have the sketchbook.",
+      "The guest on the Widow's Walk had the umbrella.",
+      "Nell had the umbrella.",
+      "Neither Wren nor Priya had the crab net.",
+      "The guest on the Jetty was either Priya or Wren."
+     ]
+    },
+    {
+     "h": "The question",
+     "p": [
+      "Who had the harmonica, and where were they?"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Saltmarsh Point Case 11: The Initialled Piano",
+    "description": "The answer to Saltmarsh Point Case 11: The Initialled Piano, with the full solution grid and the step-by-step reasoning from the book.",
+    "images": [
+     {
+      "src": "logic-grid-puzzle-printable-for-adults-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for Case 11: the answer sentence, the full grid of who was where, and the numbered solving steps."
+     }
+    ],
+    "lead": "Wren was on the Jetty and had the harmonica.",
+    "table": {
+     "head": [
+      "Guest",
+      "Place",
+      "Item"
+     ],
+     "rows": [
+      [
+       "Felix",
+       "Conservatory",
+       "crab net"
+      ],
+      [
+       "Nell",
+       "Widow's Walk",
+       "umbrella"
+      ],
+      [
+       "Priya",
+       "Snug Bar",
+       "sketchbook"
+      ],
+      [
+       "Wren",
+       "Jetty",
+       "harmonica"
+      ]
+     ],
+     "hot": [
+      "Wren"
+     ]
+    },
+    "details": [
+     {
+      "h": "How to crack it",
+      "ol": [
+       "Start by marking the direct clues (2, 3, 4 and 5) in the grid. Clue 1 leaves Priya only two options, so Priya was not in the Conservatory or on the Jetty. Clue 6 leaves the guest on the Jetty only two options, so the guest on the Jetty was not Felix or Nell.",
+       "Only one option is left: Wren was on the Jetty.",
+       "Only one option is left: Felix had the crab net.",
+       "Only one option is left: Wren had the harmonica.",
+       "As Nell had the umbrella, carry across what is known: Nell was on the Widow's Walk and was not in the Conservatory or the Snug Bar.",
+       "Only one option is left: Priya was in the Snug Bar.",
+       "Only one option is left: Felix was in the Conservatory.",
+       "As Felix was in the Conservatory, carry across what is known: the guest in the Conservatory had the crab net.",
+       "Only one option is left: Priya had the sketchbook."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "case": 11,
+    "tier": "Easy",
+    "answer": "Wren was on the Jetty and had the harmonica.",
+    "table": [
+     [
+      "Felix",
+      "Conservatory",
+      "crab net"
+     ],
+     [
+      "Nell",
+      "Widow's Walk",
+      "umbrella"
+     ],
+     [
+      "Priya",
+      "Snug Bar",
+      "sketchbook"
+     ],
+     [
+      "Wren",
+      "Jetty",
+      "harmonica"
+     ]
+    ],
+    "verified": "unique solution by independent brute force; matches cases.json sol and verification.json ok"
+   },
+   "seo_title": "Logic Grid Puzzles Printable for Adults (with Answers)"
+  }
+ ]
+}

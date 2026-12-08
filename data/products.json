@@ -497,14 +497,17 @@
       "guide": "how-large-is-large-print"
     },
     {
-      "slug": "lighthouse-inn-mysteries",
+      "slug": "saltmarsh-point-mysteries",
+      "former_slugs": [
+        "lighthouse-inn-mysteries"
+      ],
       "folder": "products/05-lighthouse-inn-logic-mysteries",
       "kind": "book",
       "brand": "Bright Orbit Puzzles",
       "status": "coming_soon",
-      "title": "The Lighthouse Inn Mysteries",
+      "title": "The Saltmarsh Point Mysteries",
       "subtitle": "60 Logic-Grid Whodunit Puzzles for Adults, Easy to Fiendish, Every Case Proven to Have One Solution, with Step-by-Step Answers",
-      "short_name": "The Lighthouse Inn Mysteries (logic-grid puzzles)",
+      "short_name": "The Saltmarsh Point Mysteries (logic-grid puzzles)",
       "series": "",
       "volume": null,
       "lines": [
@@ -560,7 +563,7 @@
       "book_format": "Paperback",
       "cover_source": "products/05-lighthouse-inn-logic-mysteries/cover.html",
       "trim_width_in": 6,
-      "image_alt": "Front cover of The Lighthouse Inn Mysteries: the title 'LIGHTHOUSE INN' in heavy slab letters above a lighthouse at night, a band reading '60 LOGIC PUZZLES' and a small logic grid with tick and cross marks.",
+      "image_alt": "Front cover of The Saltmarsh Point Mysteries, Book One: the title in heavy slab letters, a yellow band reading '60 LOGIC PUZZLES', a small logic grid with tick and cross marks, and a striped light tower beside a cottage on a headland at dusk.",
       "guide": ""
     },
     {
@@ -765,6 +768,24 @@
           "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
         }
       ]
+    }
+  ],
+  "printable_packs": [
+    {
+      "name": "Large Print Printable Puzzles for Adults, Pack 1",
+      "url": "https://chayster22.gumroad.com/l/large-print-printable-puzzles-1",
+      "image": "images/printable-pack-1.png",
+      "image_alt": "A real page from Pack 1: Puzzle 2, an Easy large-print sudoku with a level note, a time line and the page number of its answer.",
+      "summary": "90 large-print puzzles to print at home, 15 each of word search, sudoku, word scramble, maze, number search and cryptogram. Every word and number is 18 point or larger, all answers are at the back, and you get US Letter and A4 PDFs. Home and Group licenses.",
+      "button": "Pack 1 on Gumroad"
+    },
+    {
+      "name": "6-puzzle sample of Pack 1",
+      "url": "https://chayster22.gumroad.com/l/large-print-puzzles-free-sample",
+      "image": "images/printable-pack-sample.png",
+      "image_alt": "A real page from the 6-puzzle sample: Puzzle 1, a large-print word search called Cozy Evening with 14 words to find.",
+      "summary": "The first 6 puzzles of Pack 1, one of each kind, with answers and how-to-play pages, as US Letter and A4 PDFs. Pay what you want on Gumroad.",
+      "button": "6-puzzle sample on Gumroad"
     }
   ]
 }
