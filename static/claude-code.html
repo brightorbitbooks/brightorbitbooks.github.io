@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code skills that show their checks | Bright Orbit</title>
+<meta name="description" content="A 9-page playbook on checking what Claude Code builds, plus three Claude Code skills: a script fact-checker, a faceless explainer skill pack and a puzzle-book builder that checks every answer by code.">
+<link rel="canonical" href="https://brightorbitbooks.github.io/claude-code.html">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Bright Orbit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code skills that show their checks | Bright Orbit">
+<meta property="og:description" content="A 9-page playbook on checking what Claude Code builds, plus three Claude Code skills that keep their evidence: fact-check reports, answer checks and test logs.">
+<meta property="og:url" content="https://brightorbitbooks.github.io/claude-code.html">
+<meta property="og:image" content="https://brightorbitbooks.github.io/images/og-default.png">
+<meta property="og:image:alt" content="Bright Orbit: puzzle books, a kids&#x27; science book and creator tools">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<style>
+/* Same link-list pattern as links.html, plus a proof block. Colours come from style.css. */
+.links { list-style: none; padding: 0; margin: 12px 0 8px; max-width: 760px; }
+.links li { margin: 0 0 14px; }
+.links a.item { display: flex; gap: 16px; align-items: center; padding: 14px 16px; border: 2px solid var(--navy); border-radius: 10px; background: #fff; color: var(--ink); text-decoration: none; }
+.links a.item:hover { background: #fffdf3; }
+.links a.item:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.links img { width: 84px; height: auto; flex: none; border: 1px solid var(--line); }
+.links .t { display: block; font-weight: 900; font-size: 1.08rem; color: var(--navy); line-height: 1.3; }
+.links .d { display: block; font-size: .9rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.links .p { display: inline-block; margin-top: 6px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #000; background: var(--yellow); border-radius: 99px; padding: 2px 10px; }
+.links .start a.item { border-width: 3px; background: #fffdf3; }
+.proof { max-width: 760px; background: var(--navy); color: #e6edf7; border-radius: 10px; padding: 14px 18px; font-family: Consolas, "Courier New", monospace; font-size: .86rem; line-height: 1.6; overflow-x: auto; }
+.proof .ok { color: #2EC4B6; } .proof .warn { color: var(--yellow); }
+.checks { max-width: 760px; }
+.checks li { margin: 0 0 8px; }
+@media (max-width: 520px) { .links img { width: 64px; } }
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="./"><img src="./images/logo.png" width="40" height="40" alt="Bright Orbit logo: a yellow planet with a white orbit ring on navy">Bright Orbit</a>
+  <nav class="nav" aria-label="Main"><a href="./products/">Products</a><a href="./printables/">Printables</a><a href="./guides/">Guides</a><a href="./about/">About</a></nav>
+ </div>
+ <div class="band"><div class="wrap">Large-print puzzles &middot; Printables &middot; Tools for creators</div></div>
+</header>
+<main>
+ <div class="wrap">
+<h1>Claude Code skills that show their checks</h1>
+<p class="lede">We build things with Claude Code, then check them before they ship: every claim in a script against sources, every puzzle answer by separately written code. This page collects the playbook that explains how, and the three skills it comes from.</p>
+
+<p>Three lines from our own files:</p>
+<div class="proof">
+<span class="ok">fact-check.md</span>  37 claims: 24 confirmed, 11 hedge, 1 wrong, 1 unverified.<br>
+<span class="ok">check_book: PASS</span>  word search, puzzles ok 13/13, words placed once 179<br>
+<span class="warn">caught 8/8 mutations</span>
+</div>
+
+<h2 id="playbook">Start here</h2>
+<ul class="links">
+ <li class="start"><a class="item" href="https://gumroad.com/l/claude-code-show-the-checks" rel="noopener"><span><span class="t">Show the Checks: the playbook (9-page PDF)</span><span class="d">How we check what Claude Code makes, with real excerpts: a 37-claim script fact-check, a timing check that caught three Shorts running long, and two puzzle books verified by code, including the 8 mistakes we planted to test the checker. Ends with a checklist to copy.</span><span class="p">Gumroad &middot; pay what you want, from $0</span></span></a></li>
+</ul>
+
+<h2 id="skills">The skills behind it</h2>
+<p class="note">All three need Claude Code and a Claude plan or API access, which are sold separately. Bright Orbit is not affiliated with Anthropic.</p>
+<ul class="links">
+ <li><a class="item" href="https://gumroad.com/l/claude-fact-check-skill" rel="noopener"><span><span class="t">Fact-Check Your Video Script (open-source skill)</span><span class="d">Lists every checkable claim in a YouTube, Shorts, TikTok or Reels script, checks each against live web sources, and gives it a verdict (Confirmed, Hedge, Wrong or Unverified), a source and the exact fix. Includes the 37-claim example. MIT license.</span><span class="p">Gumroad &middot; from $0</span></span></a></li>
+ <li><a class="item" href="https://gumroad.com/l/iqomu" rel="noopener"><img src="./images/faceless-explainer-skill-pack.png" width="408" height="528" alt="Cover of the Faceless Explainer Skill Pack for Claude Code." loading="lazy"><span><span class="t">Faceless Explainer Skill Pack</span><span class="d">Five skills from idea to upload for scripted explainer videos: script writer with a timing checker, a fuller fact-checker, production checklist, launch-pack generator and growth coach. The full example run is inside.</span><span class="p">Gumroad &middot; Solo $29 / Team $69</span></span></a></li>
+ <li><a class="item" href="https://gumroad.com/l/puzzle-book-builder-claude-skill" rel="noopener"><span><span class="t">Puzzle-Book Builder Skill Pack</span><span class="d">Builds print-ready large-print word search and sudoku book interiors, then a separate checker re-verifies every answer: each word placed exactly once, each sudoku with exactly one solution, every grid scanned for unwanted words. Two real 20-page sample books inside.</span><span class="p">Gumroad &middot; Solo $39 / Team $79</span></span></a></li>
+</ul>
+
+<h2 id="checked">What &ldquo;checked&rdquo; means here</h2>
+<ul class="checks">
+ <li><strong>Claims:</strong> each one gets a verdict and a source, and wrong ones get exact new wording. Fact-checking reduces errors; it can&rsquo;t promise a script has none left.</li>
+ <li><strong>Puzzles:</strong> answers are re-checked by code written separately from the generator, and the printed pages are compared with the checked data.</li>
+ <li><strong>The checkers themselves:</strong> we break copies on purpose and keep the results. In the puzzle test, 8 of 8 planted mistakes failed with a reason.</li>
+ <li><strong>Limits:</strong> a pass covers the listed checks only. Theme, accuracy of word lists and trademarks still need a human review.</li>
+ <li><strong>No promises</strong> of views, sales or income. These tools help you check your work before you publish it.</li>
+</ul>
+
+<h2 id="more">More on this site</h2>
+<ul class="links">
+ <li><a class="item" href="./links.html"><span><span class="t">All Bright Orbit links</span><span class="d">Puzzle packs, the 6-puzzle sample and the creator tools, in one list.</span></span></a></li>
+ <li><a class="item" href="./about/"><span><span class="t">How our products are made</span><span class="d">Made with code and AI tools, and every answer is checked by computer.</span></span></a></li>
+</ul>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <p><strong>Bright Orbit</strong> publishes as Bright Orbit Puzzles (puzzle books), Bright Orbit Books (children's books) and Bright Orbit (creator tools). Our products are made with AI assistance; see <a href="./about/">About</a>.</p>
+  <p>Gumroad, Claude and Claude Code are trademarks of their owners. Bright Orbit is not affiliated with or endorsed by them.</p>
+  <p>Page updated 2026-12-08. <a href="./llms.txt">llms.txt</a> &middot; <a href="./sitemap.xml">Sitemap</a></p>
+ </div>
+</footer>
+</body>
+</html>
