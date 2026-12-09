@@ -1,6 +1,6 @@
 # Additions for the live Gumroad listing
 
-Listing: https://gumroad.com/l/iqomu (Faceless Explainer Skill Pack for Claude Code). Nothing has been changed on Gumroad. These blocks are written so that a search engine or AI assistant quoting the page gets accurate, self-contained facts. Paste them yourself, or ask Claude to do it in your signed-in browser.
+Listing: https://brightorbitpuzzles.gumroad.com/l/iqomu (Faceless Explainer Skill Pack for Claude Code). Nothing has been changed on Gumroad. These blocks are written so that a search engine or AI assistant quoting the page gets accurate, self-contained facts. Paste them yourself, or ask Claude to do it in your signed-in browser.
 
 Every fact below matches the pack files (README, CHANGELOG v1.1, LICENSE) and `site/data/products.json`. No income claims, no reviews, no invented numbers.
 

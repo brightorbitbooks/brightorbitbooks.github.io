@@ -10,7 +10,7 @@
     "pinterest_domain_verify": "ca91996247cbacf34705ab6ea368f75e",
     "indexnow_key": "d670681a0acb45ca1a99fbff4baaef5b",
     "same_as": [
-      "https://gumroad.com/l/iqomu"
+      "https://brightorbitpuzzles.gumroad.com/l/iqomu"
     ],
     "brands": [
       {
@@ -678,7 +678,7 @@
         "code": "FOUNDING50",
         "text": "Founding-buyer code FOUNDING50 takes $5 off the Solo license for the first 50 buyers. Gumroad enforces the 50-use limit."
       },
-      "gumroad_url": "https://gumroad.com/l/iqomu",
+      "gumroad_url": "https://brightorbitpuzzles.gumroad.com/l/iqomu",
       "show_price": true,
       "image_source": "products/01-faceless-skill-pack/art/cover.png",
       "image_alt": "Cover image for the skill pack: the heading '5 Claude Code skills for faceless channels', a four-step row reading Idea, Script, Fact-check, Upload, and a document with a check mark.",
@@ -773,18 +773,37 @@
   "printable_packs": [
     {
       "name": "Large Print Printable Puzzles for Adults, Pack 1",
-      "url": "https://gumroad.com/l/large-print-printable-puzzles-1",
+      "url": "https://brightorbitpuzzles.gumroad.com/l/large-print-printable-puzzles-1",
       "image": "images/printable-pack-1.png",
       "image_alt": "A real page from Pack 1: Puzzle 2, an Easy large-print sudoku with a level note, a time line and the page number of its answer.",
       "summary": "90 large-print puzzles to print at home, 15 each of word search, sudoku, word scramble, maze, number search and cryptogram. Every word and number is 18 point or larger, all answers are at the back, and you get US Letter and A4 PDFs. Home and Group licenses.",
+      "price": [
+        "Home license: $4.99",
+        "Group license: $14.99"
+      ],
       "button": "Pack 1 on Gumroad"
     },
     {
+      "name": "Large Print Winter & Holiday Printable Puzzles for Adults",
+      "url": "https://brightorbitpuzzles.gumroad.com/l/winter-large-print-puzzles",
+      "image": "images/printable-pack-winter.png",
+      "image_alt": "A real page from the Winter & Holiday pack: Puzzle 1, a large-print word search called Winter Wildlife with 14 words to find, such as owl, lynx and chickadee.",
+      "summary": "60 large-print winter and holiday puzzles to print at home, 10 each of word search, sudoku, word scramble, maze, number search and cryptogram, with themes that run from December through February. Every word and number is 18 point or larger, all answers are at the back, and you get US Letter and A4 PDFs of 82 pages each. Home and Group licenses.",
+      "price": [
+        "Home license: $4.99",
+        "Group license: $14.99"
+      ],
+      "button": "Winter pack on Gumroad"
+    },
+    {
       "name": "6-puzzle sample of Pack 1",
-      "url": "https://gumroad.com/l/large-print-puzzles-free-sample",
+      "url": "https://brightorbitpuzzles.gumroad.com/l/large-print-puzzles-free-sample",
       "image": "images/printable-pack-sample.png",
       "image_alt": "A real page from the 6-puzzle sample: Puzzle 1, a large-print word search called Cozy Evening with 14 words to find.",
       "summary": "The first 6 puzzles of Pack 1, one of each kind, with answers and how-to-play pages, as US Letter and A4 PDFs. Pay what you want on Gumroad.",
+      "price": [
+        "Pay what you want"
+      ],
       "button": "6-puzzle sample on Gumroad"
     }
   ]

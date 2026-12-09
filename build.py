@@ -572,15 +572,17 @@ class Site:
             f'<div class="card"><a href="{esc(k["url"])}" rel="noopener"><img src="{root}{esc(k["image"])}" width="408" height="528" '
             f'alt="{esc(k["image_alt"])}" loading="lazy"></a><div class="body">'
             f'<h3><a href="{esc(k["url"])}" rel="noopener">{esc(k["name"])}</a></h3><p>{esc(k["summary"])}</p>'
-            f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p></div></div>' for k in packs)
+            + (f'<p class="price">{"<br>".join(esc(t) for t in k["price"])}</p>' if k.get("price") else "")
+            + f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p></div></div>' for k in packs)
         return f'<div class="grid">{cards}</div>' if packs else ""
 
     def packs_section(self, root, heading="h2"):
         if not self.data.get("printable_packs"):
             return ""
         return (f'<{heading} id="packs">Printable puzzle packs on Gumroad</{heading}>'
-                '<p>Want a whole stack to print? Pack 1 has 90 large-print puzzles in six kinds, and the 6-puzzle sample has the first '
-                'six of them, one of each kind. Both are PDF downloads from Gumroad. They were made with AI and every puzzle was checked by computer.</p>'
+                '<p>Want a whole stack to print? Pack 1 has 90 large-print puzzles in six kinds, the Winter &amp; Holiday pack has 60 winter and '
+                'holiday puzzles in the same six kinds, and the 6-puzzle sample has the first six puzzles of Pack 1, one of each kind. '
+                'All three are PDF downloads from Gumroad. They were made with AI and every puzzle was checked by computer.</p>'
                 + self.pack_cards(root))
 
     # -- printables
@@ -660,7 +662,7 @@ class Site:
         more = "".join(f'<li><a href="{root}{self.printable_path(y["slug"])}">{esc(y["title"])}</a></li>' for y in siblings)
         more += f'<li><a href="{root}printables/">All printables</a></li>'
         if self.data.get("printable_packs"):
-            more += f'<li><a href="{root}printables/#packs">Printable puzzle packs: 90 puzzles, or a 6-puzzle sample</a></li>'
+            more += f'<li><a href="{root}printables/#packs">Printable puzzle packs: 90 puzzles, 60 winter and holiday puzzles, or a 6-puzzle sample</a></li>'
         body = (self.crumbs_html(crumbs, root) + '<article class="printable">'
                 f'<p class="kicker">{esc(x["kicker"])}</p><h1>{esc(x["h1"])}</h1>{intro}'
                 f'<p class="actions"><a class="btn" href="{pdf_href}">Print the puzzle (PDF, {x["pdf_pages"]} pages, {x["pdf_kb"]} KB)</a>'
