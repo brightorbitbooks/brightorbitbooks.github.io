@@ -300,7 +300,7 @@ class Site:
         items = [("Products", "products/")]
         if self.printables:
             items.append(("Printables", "printables/"))
-        items += [("Guides", "guides/"), ("About", "about/")]
+        items += [("Activity Directors", "activity-directors/"), ("Guides", "guides/"), ("About", "about/")]
         out = []
         for name, path in items:
             cur = ' aria-current="page"' if current == path else ""
@@ -636,7 +636,9 @@ class Site:
                 + "".join(groups)
                 + self.packs_section(root1)
                 + '<h2>How to print</h2><p>Open a puzzle, then use its <strong>Print the puzzle</strong> button to get the PDF. '
-                  'Print at 100% (actual size) on US Letter paper. The answer is on the last page of each PDF and on the puzzle\'s answer page.</p>')
+                  'Print at 100% (actual size) on US Letter paper. The answer is on the last page of each PDF and on the puzzle\'s answer page.</p>'
+                + f'<h2>Printing for a group?</h2><p>Activity directors, caregivers and group leaders: see <a href="{root1}activity-directors/">Large-print puzzles for activity directors</a> '
+                  'for the Group license on our printable packs and step-by-step tips for printing a set of puzzles for a group.</p>')
         coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "url": page_url(self.base, "printables/"),
                 "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
         self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)",
@@ -696,6 +698,25 @@ class Site:
         self.write(apath, abody, f'Answer: {x["title"]} | Bright Orbit', a["description"], 3,
                    [self.org(), self.crumbs_ld(acrumbs)], og_image=self.base + "/printables/" + a["images"][0]["src"],
                    og_image_alt=a["images"][0]["alt"], current="printables/", noindex=True)
+
+    AD_TITLE = "Large-Print Puzzles for Activity Directors and Group Leaders"
+    AD_DESC = ("Large-print printable puzzles for activity directors, caregivers and group leaders working with adults 50+: "
+               "what the Home and Group licenses allow, prices, and how to print puzzles for a group.")
+
+    def build_activity_directors(self):
+        path = "activity-directors/"
+        root = self.rel(1)
+        crumbs = [("Home", ""), ("Activity Directors", path)]
+        with open(os.path.join(HERE, "content", "activity-directors.html"), encoding="utf-8") as f:
+            content = f.read().replace("@@root@@", root)
+        url = page_url(self.base, path)
+        body = (self.crumbs_html(crumbs, root) + '<article><p class="kicker">For activity directors, caregivers and group leaders</p>'
+                f'<h1>{esc(self.AD_TITLE)}</h1>{content}</article>')
+        page = {"@type": "WebPage", "@id": url + "#webpage", "name": self.AD_TITLE, "description": self.AD_DESC, "url": url,
+                "inLanguage": "en", "dateModified": self.today, "publisher": {"@id": self.base + "/#organization"},
+                "audience": {"@type": "Audience", "audienceType": "Activity directors, caregivers and group leaders for adults 50 and over"}}
+        self.write(path, body, f"{self.AD_TITLE} | Bright Orbit", self.AD_DESC, 1,
+                   [self.org(), self.crumbs_ld(crumbs), page], current=path)
 
     def build_about(self):
         root = self.rel(1)
@@ -766,6 +787,9 @@ class Site:
                 L.append(f"- {k['name']} (Gumroad; linked from {page_url(self.base, 'printables/')}#packs): {k['summary']}")
             else:
                 L.append(f"- [{k['name']}]({k['url']}): {k['summary']}")
+        L += ["", "## For activity directors and group leaders", "",
+              f"- [{self.AD_TITLE}]({page_url(self.base, 'activity-directors/')}): {self.AD_DESC} "
+              "Pack 1 and the Winter & Holiday pack each cost $4.99 (Home license) or $14.99 (Group license: unlimited printed copies for one group at one location)."]
         L += ["", "## Guides", ""]
         L += [f"- [{g['title']}]({page_url(self.base, self.guide_path(g['slug']))}): {g['description']}" for g in self.guides]
         L += ["", "## About", "",
@@ -835,6 +859,7 @@ class Site:
                 self.build_redirect(old, p)
         self.build_printables()
         self.build_guides()
+        self.build_activity_directors()
         self.build_about()
         self.build_404()
         self.build_sitemap()

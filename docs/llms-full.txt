@@ -2,7 +2,7 @@
 
 > Bright Orbit publishes large-print puzzle books for adults (Bright Orbit Puzzles), a science activity book for kids aged 8 to 12 (Bright Orbit Books) and a Claude Code skill pack for faceless explainer channels.
 
-Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-08.
+Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-09.
 
 ## Large Print Sudoku for Adults
 
