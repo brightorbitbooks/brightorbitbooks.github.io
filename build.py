@@ -640,11 +640,13 @@ class Site:
                 + '<h2>How to print</h2><p>Open a puzzle, then use its <strong>Print the puzzle</strong> button to get the PDF. '
                   'Print at 100% (actual size) on US Letter paper. The answer is on the last page of each PDF and on the puzzle\'s answer page.</p>'
                 + f'<h2>Printing for a group?</h2><p>Activity directors, caregivers and group leaders: see <a href="{root1}activity-directors/">Large-print puzzles for activity directors</a> '
-                  'for the Group license on our printable packs and step-by-step tips for printing a set of puzzles for a group.</p>')
-        coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "url": page_url(self.base, "printables/"),
+                  'for a 15-minute puzzle hour plan, the Group license on our printable packs and step-by-step tips for printing a set of puzzles for a group.</p>')
+        hub_desc = ("Large print printable puzzles for seniors and adults, with answers: bird word searches, daily and hard sudoku, "
+                    "mystery logic grid puzzles, a cryptogram and a kids' science experiment.")
+        coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "description": hub_desc,
+                "url": page_url(self.base, "printables/"),
                 "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
-        self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)",
-                   "Large print printable puzzles for seniors and adults, with answers: bird word searches, daily and hard sudoku, mystery logic grid puzzles, a cryptogram and a kids' science experiment.",
+        self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)", hub_desc,
                    1, [self.org(), self.crumbs_ld(crumbs), coll], current="printables/")
         for x in self.printables:
             self.build_printable(x)
@@ -660,6 +662,12 @@ class Site:
         intro = "".join(('<p class="lede">%s</p>' if i == 0 else "<p>%s</p>") % esc(t) for i, t in enumerate(x["intro"]))
         siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
         more = "".join(f'<li><a href="{root}{self.printable_path(y["slug"])}">{esc(y["title"])}</a></li>' for y in siblings)
+        # one page of each other adult puzzle kind, so every puzzle page links across kinds (kids' pages stay separate)
+        if x["category"] != "kids":
+            for cat, _ in PRINTABLE_GROUPS:
+                other = next((y for y in self.printables if y["category"] == cat), None)
+                if cat not in ("kids", x["category"]) and other:
+                    more += f'<li><a href="{root}{self.printable_path(other["slug"])}">{esc(other["title"])}</a></li>'
         more += f'<li><a href="{root}printables/">All printables</a></li>'
         if self.data.get("printable_packs"):
             more += f'<li><a href="{root}printables/#packs">Printable puzzle packs: 90 puzzles, 60 winter and holiday puzzles, or a 6-puzzle sample</a></li>'
@@ -671,7 +679,11 @@ class Site:
                 + '<p class="note">To print: open the PDF and print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
                 + self.from_book_html(x, root)
                 + self.details_html(x["details"])
-                + f'<h2>More printables</h2><ul class="more">{more}</ul></article>')
+                + f'<h2>More printables</h2><ul class="more">{more}</ul>'
+                + ('' if x["category"] == "kids" else
+                   f'<p>Running puzzle time for a group? See <a href="{root}activity-directors/">Large-print puzzles for activity directors</a> '
+                   'for printing tips and a 15-minute session plan.</p>')
+                + '</article>')
         work = {"@type": "CreativeWork", "@id": url + "#printable", "name": x["title"], "description": x["description"], "url": url,
                 "image": self.base + "/printables/" + x["images"][0]["src"], "inLanguage": "en",
                 "publisher": {"@id": self.base + "/#organization"},
@@ -702,8 +714,8 @@ class Site:
                    og_image_alt=a["images"][0]["alt"], current="printables/", noindex=True)
 
     AD_TITLE = "Large-Print Puzzles for Activity Directors and Group Leaders"
-    AD_DESC = ("Large-print printable puzzles for activity directors, caregivers and group leaders working with adults 50+: "
-               "what the Home and Group licenses allow, prices, and how to print puzzles for a group.")
+    AD_DESC = ("Large-print puzzles for activity directors and group leaders: a 15-minute puzzle hour plan, "
+               "the Home and Group licenses explained, prices, and printing tips.")
 
     def build_activity_directors(self):
         path = "activity-directors/"
