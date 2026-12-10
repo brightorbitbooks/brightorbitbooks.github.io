@@ -1,0 +1,7 @@
+﻿Pages: 57  internal links checked: 1508  JSON-LD blocks parsed: 53
+Owner-name terms checked: 0
+Visit counter: ON (GoatCounter 'brightorbitpuzzles'): tag found on 56 of 57 pages (redirect pages excluded)
+Unlisted pages kept out of listings: 5 (+ claude-code.html)
+Play on screen: 17 of 17 playable printables checked against data/printables.json (cryptogram 1, logic 4, sudoku 8, wordsearch 4)
+WARN  Owner-name check skipped: set OWNER_NAMES or .private/owner-names.txt
+RESULT: PASS

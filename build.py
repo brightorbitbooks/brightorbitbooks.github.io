@@ -45,6 +45,11 @@ PRINTABLE_GROUPS = [
     ("kids", "Science activities for kids 8-12"),
 ]
 OUT_DEFAULT = os.path.join(HERE, "docs")
+# Short names for the hub filter buttons and card badges
+KIND_LABELS = {"wordsearch": "Word search", "sudoku": "Sudoku", "logic": "Logic mystery",
+               "cryptogram": "Cryptogram", "kids": "Kids' science"}
+# Kinds that get a play-on-screen version (static/play.js), built from the same data as the printable
+PLAYABLE = ("wordsearch", "sudoku", "cryptogram", "logic")
 
 STATUS_LABELS = {
     "in_review": "Submitted to Amazon, in review",
@@ -187,6 +192,65 @@ def jsonld_block(graph):
     doc = {"@context": "https://schema.org", "@graph": graph}
     text = json.dumps(doc, indent=1, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{text}\n</script>'
+
+
+def json_script(id_, obj):
+    """Data for the page's own scripts (not shown, not schema.org)."""
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="{id_}">{text}</script>'
+
+
+def detail(x, heading, key):
+    """The list or paragraphs under one heading of a printable's "details"."""
+    for d in x["details"]:
+        if d["h"] == heading:
+            return d.get(key) or []
+    return []
+
+
+def printable_level(x):
+    """Difficulty, only where the puzzle data records one (sudoku level, logic tier)."""
+    d = x.get("data") or {}
+    if x["category"] == "sudoku":
+        levels = {p["level"] for p in d.get("puzzles", [d])}
+        return levels.pop() if len(levels) == 1 else ""
+    if x["category"] == "logic":
+        return d.get("tier", "")
+    return ""
+
+
+def play_data(x):
+    """What static/play.js needs to play this printable on screen, taken from the same data as the
+    printable page (data/printables.json). None for kinds that are not playable. check.py verifies it."""
+    d = x.get("data") or {}
+    kind = x["category"]
+    if kind == "wordsearch":
+        listed_words = detail(x, "Words to find", "ul")
+        by_word = {p["word"]: p for p in d["places"]}
+        if sorted(listed_words) != sorted(by_word):
+            raise SystemExit(f"{x['slug']}: 'Words to find' does not match data.places")
+        return {"kind": kind, "grid": d["grid"],
+                "words": [{"word": w, "row": by_word[w]["row"], "col": by_word[w]["col"], "dir": by_word[w]["dir"]}
+                          for w in listed_words]}
+    if kind == "sudoku":
+        puzzles = d["puzzles"] if "puzzles" in d else [d]
+        return {"kind": kind, "puzzles": [{"label": f'Puzzle {p["puzzle"]}', "level": p["level"],
+                                          "grid": p["grid"], "solution": p["solution"]} for p in puzzles]}
+    if kind == "cryptogram":
+        return {"kind": kind, "cipher": d["cipher"], "plain": d["plain"], "hints": d.get("hints", [])}
+    if kind == "logic":
+        head = x["answer"]["table"]["head"]
+        rows = d["table"]
+        hot = [r for r in rows if r[0] in x["answer"]["table"]["hot"]]
+        question = " ".join(detail(x, "The question", "p"))
+        if len(hot) != 1:
+            raise SystemExit(f"{x['slug']}: expected one answer row")
+        given = [i for i, v in enumerate(hot[0]) if i > 0 and v in question]
+        if len(given) != 1:
+            raise SystemExit(f"{x['slug']}: cannot tell which fact the question gives")
+        return {"kind": kind, "head": head, "rows": rows, "hot": rows.index(hot[0]), "answer": d["answer"],
+                "question": question, "given": given[0], "clues": detail(x, "Clues", "ol")}
+    return None
 
 
 class Site:
@@ -372,8 +436,11 @@ class Site:
         return "".join(out)
 
     def write(self, path, body, title, description, depth, graph, og_type="website", og_image=None,
-              og_image_alt=None, og_extra="", current="", noindex=False, absolute_root=False):
+              og_image_alt=None, og_extra="", current="", noindex=False, absolute_root=False, play=False):
         root = (self.base + "/") if absolute_root else self.rel(depth)
+        scripts = f'<script src="{root}site.js" defer></script>'
+        if play:
+            scripts += f'\n<script src="{root}play.js" defer></script>'
         canonical = page_url(self.base, path)
         ver = []
         if self.s.get("google_site_verification"):
@@ -401,6 +468,7 @@ class Site:
             follow=self.follow_html(),
             trademarks=self.trademarks_html(body),
             updated=self.today,
+            scripts=scripts,
         )
         if noindex:
             page = page.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">')
@@ -422,11 +490,13 @@ class Site:
         return f'<div class="cover-placeholder" role="img" aria-label="Cover not yet available">{esc(p["title"])}<span>COVER COMING SOON</span></div>'
 
     def card(self, p, root):
+        """Product card: the whole card is one link (the title), with one clear button-style label."""
         href = root + self.product_path(p["slug"])
-        return (f'<div class="card">{self.cover_html(p, root, cls="")}<div class="body">'
-                f'<h3><a href="{href}">{esc(p["short_name"])}</a></h3>'
+        label = "See the pack" if p["kind"] == "digital" else "See the book"
+        return (f'<div class="card linkcard">{self.cover_html(p, root, cls="")}<div class="body">'
+                f'<h3><a class="cardlink" href="{href}">{esc(p["short_name"])}</a></h3>'
                 f'<p><span class="status{" live" if is_available(p) else ""}">{esc(status_label(p))}</span></p>'
-                f'<p>{esc(p["summary"])}</p></div></div>')
+                f'<p>{esc(p["summary"])}</p><p class="cardbtn"><span class="btn" aria-hidden="true">{label}</span></p></div></div>')
 
     def buy_html(self, p):
         parts = []
@@ -533,12 +603,23 @@ class Site:
                      if any(x["category"] == cat for x in self.printables)]
             printables = ('<h2>Printable puzzle pages</h2><p>Try a real puzzle from our books before you buy one: '
                           'large print word searches, a Daily Large Print Sudoku series, hard sudoku, mystery logic grid puzzles '
-                          f'and a cryptogram, each with its answer. <a href="{root}printables/">See all printables</a>.</p>'
+                          'and a cryptogram, each with its answer. Play them on screen or print them. '
+                          f'<a href="{root}printables/">See all printables</a>.</p>'
                           f'<div class="grid">{"".join(self.printable_card(x, root) for x in picks)}</div>')
+        cta = (f'<a class="btn big" href="{root}printables/">Play or print a puzzle</a>' if self.printables else "")
+        if self.data.get("printable_packs"):
+            cta += '<a class="btn big ghost" href="#packs">See the printable packs</a>'
+        # decorative 3 x 3 sudoku box (a real, valid box: 1 to 9 once each)
+        art = "".join(('<span class="hl">%s</span>' if d in "58" else "<span>%s</span>") % d for d in "618357294")
         body = (
-            '<div class="intro-hero"><h1>Bright Orbit Puzzles: large-print puzzles for adults</h1>'
+            '<div class="intro-hero"><div class="hero-text">'
+            '<p class="hero-kicker">Large print &middot; Play on screen or print &middot; Checked by computer</p>'
+            '<h1>Bright Orbit Puzzles: large-print puzzles for adults</h1>'
             f'<p>{esc(self.s["description"])} Every product page lists the exact specifications, '
-            'how the product was made, and where to buy it.</p></div>'
+            'how the product was made, and where to buy it.</p>'
+            f'<p class="hero-cta">{cta}</p></div>'
+            f'<div class="hero-art" aria-hidden="true">{art}</div></div>'
+            + self.today_html(root)
             + self.packs_section(root)
             + printables
             + "".join(sections)
@@ -646,12 +727,13 @@ class Site:
     # -- Gumroad printable packs (data: "printable_packs" in products.json)
     def pack_cards(self, root):
         packs = self.data.get("printable_packs") or []
+        # one link per card (the button); the whole card is its tap area
         cards = "".join(
-            f'<div class="card"><a href="{esc(k["url"])}" rel="noopener"><img src="{root}{esc(k["image"])}" width="408" height="528" '
-            f'alt="{esc(k["image_alt"])}" loading="lazy"></a><div class="body">'
-            f'<h3><a href="{esc(k["url"])}" rel="noopener">{esc(k["name"])}</a></h3><p>{esc(k["summary"])}</p>'
+            f'<div class="card linkcard"><img src="{root}{esc(k["image"])}" width="408" height="528" '
+            f'alt="{esc(k["image_alt"])}" loading="lazy"><div class="body">'
+            f'<h3>{esc(k["name"])}</h3><p>{esc(k["summary"])}</p>'
             + (f'<p class="price">{"<br>".join(esc(t) for t in k["price"])}</p>' if k.get("price") else "")
-            + f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p></div></div>' for k in packs)
+            + f'<p class="cardbtn"><a class="btn cardlink" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p></div></div>' for k in packs)
         return f'<div class="grid">{cards}</div>' if packs else ""
 
     def packs_section(self, root, heading="h2"):
@@ -670,21 +752,61 @@ class Site:
     def printable_card(self, x, root):
         href = root + self.printable_path(x["slug"])
         book = self.by_slug[x["book"]["slug"]]
-        return (f'<div class="card"><a href="{href}"><img src="{root}printables/{esc(x["thumb"])}" width="408" height="528" '
-                f'alt="{esc(x["images"][0]["alt"])}" loading="lazy"></a><div class="body">'
-                f'<h3><a href="{href}">{esc(x["title"])}</a></h3>'
-                f'<p>From {esc(book["short_name"])}. Answer included.</p></div></div>')
+        level = printable_level(x)
+        playable = x["category"] in PLAYABLE
+        badges = (f'<span class="badge">{esc(KIND_LABELS[x["category"]])}</span>'
+                  + (f'<span class="badge lvl">{esc(level)}</span>' if level else "")
+                  + ('<span class="badge play">Play on screen</span>' if playable else ""))
+        return (f'<div class="card linkcard pcard" data-card data-kind="{esc(x["category"])}" data-level="{esc(level.lower())}">'
+                f'<img src="{root}printables/{esc(x["thumb"])}" width="408" height="528" '
+                f'alt="{esc(x["images"][0]["alt"])}" loading="lazy"><div class="body">'
+                f'<p class="badges">{badges}</p>'
+                f'<h3><a class="cardlink" href="{href}">{esc(x["title"])}</a></h3>'
+                f'<p>From {esc(book["short_name"])}. Answer included.</p>'
+                f'<p class="cardbtn"><span class="btn" aria-hidden="true">{"Play or print" if playable else "Open and print"}</span></p>'
+                '</div></div>')
 
-    def details_html(self, details):
+    def today_html(self, root, heading="h2"):
+        """'Today's puzzle': the page shows a fixed pick; site.js swaps in the pick for today's date
+        (chosen in the visitor's browser from this list, so the static page never goes stale)."""
+        picks = [x for x in self.printables if x["category"] in PLAYABLE]
+        if not picks:
+            return ""
+        # interleave the kinds so consecutive days get different kinds of puzzle
+        by_kind = [[x for x in picks if x["category"] == cat] for cat, _ in PRINTABLE_GROUPS]
+        order = []
+        while any(by_kind):
+            for lst in by_kind:
+                if lst:
+                    order.append(lst.pop(0))
+        data = [{"title": x["title"], "href": root + self.printable_path(x["slug"]) + "#play",
+                 "thumb": root + "printables/" + x["thumb"], "alt": x["images"][0]["alt"],
+                 "kind": KIND_LABELS[x["category"]], "level": printable_level(x)} for x in order]
+        x = order[0]
+        first = data[0]
+        kicker = first["kind"] + (" &middot; " + esc(first["level"]) if first["level"] else "")
+        return (f'<section class="today" id="today" aria-labelledby="today-h">'
+                f'<a class="today-img" href="{esc(first["href"])}" tabindex="-1" aria-hidden="true">'
+                f'<img src="{esc(first["thumb"])}" width="408" height="528" alt="{esc(first["alt"])}" loading="lazy" data-today-img></a>'
+                f'<div class="today-body"><{heading} id="today-h" data-today-h>A puzzle to play on screen</{heading}>'
+                f'<p class="kicker" data-today-kicker>{kicker}</p>'
+                f'<p class="today-title" data-today-title>{esc(x["title"])}</p>'
+                '<p>Play it right here on your phone, tablet or computer, or print it on paper. The answer is one tap away.</p>'
+                f'<p><a class="btn big" href="{esc(first["href"])}" data-today-link>Play this puzzle</a></p></div>'
+                + json_script("today-data", data) + '</section>')
+
+    def details_html(self, details, level=2, mark_clues=False):
         out = []
         for d in details:
-            out.append(f'<h2>{esc(d["h"])}</h2>')
+            out.append(f'<h{level}>{esc(d["h"])}</h{level}>')
             if d.get("p"):
                 out.append("".join(f"<p>{esc(t)}</p>" for t in d["p"]))
             if d.get("ul"):
                 out.append("<ul>" + "".join(f"<li>{esc(t)}</li>" for t in d["ul"]) + "</ul>")
             if d.get("ol"):
-                out.append("<ol>" + "".join(f"<li>{esc(t)}</li>" for t in d["ol"]) + "</ol>")
+                # on logic pages play.js turns each clue into a tick-off button
+                attrs = ' class="clues" id="clues"' if (mark_clues and d["h"] == "Clues") else ""
+                out.append(f"<ol{attrs}>" + "".join(f"<li>{esc(t)}</li>" for t in d["ol"]) + "</ol>")
         return "".join(out)
 
     def from_book_html(self, x, root):
@@ -696,9 +818,18 @@ class Site:
                 f'<p>It is {esc(x["book"]["what"])}. <span class="status{" live" if is_available(p) else ""}">{esc(status_label(p))}</span></p>'
                 '</div></aside>')
 
-    def images_html(self, images, root):
-        return "".join(f'<figure class="sheet"><img src="{root}printables/{esc(i["src"])}" width="{i["w"]}" height="{i["h"]}" '
-                       f'alt="{esc(i["alt"])}"></figure>' for i in images)
+    def images_html(self, images, root, lazy=False, cls="sheet"):
+        lz = ' loading="lazy"' if lazy else ""
+        return "".join(f'<figure class="{cls}"><img src="{root}printables/{esc(i["src"])}" width="{i["w"]}" height="{i["h"]}" '
+                       f'alt="{esc(i["alt"])}"{lz}></figure>' for i in images)
+
+    def answer_table_html(self, a):
+        if not a.get("table"):
+            return ""
+        t = a["table"]
+        head = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["head"])
+        rows = "".join('<tr{}>{}</tr>'.format(' class="hot"' if r[0] in t["hot"] else "", "".join(f"<td>{esc(c)}</td>" for c in r)) for r in t["rows"])
+        return f'<table class="answer-grid"><caption>Full solution</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
     def build_printables(self):
         if not self.printables:
@@ -709,13 +840,17 @@ class Site:
         for cat, name in PRINTABLE_GROUPS:
             items = [x for x in self.printables if x["category"] == cat]
             if items:
-                groups.append(f'<h2>{esc(name)}</h2><div class="grid">{"".join(self.printable_card(x, root1) for x in items)}</div>')
+                groups.append(f'<section class="pgroup" data-kind="{cat}" aria-label="{esc(KIND_LABELS[cat])} printables"><h2>{esc(name)}</h2>'
+                              f'<div class="grid">{"".join(self.printable_card(x, root1) for x in items)}</div></section>')
         body = (self.crumbs_html(crumbs, root1) + "<h1>Large Print Printable Puzzles for Seniors and Adults</h1>"
-                '<p class="lede">Real puzzles from our books, each on a US Letter page you can print at home, with the answer on its own page. '
-                'Every grid, clue and answer comes from the book itself and was checked by a solver program.</p>'
+                + self.today_html(root1)
+                + '<p class="lede">Real puzzles from our books, each on a US Letter page you can print at home, with the answer on its own page. '
+                'Every grid, clue and answer comes from the book itself and was checked by a solver program. '
+                'You can also play each puzzle right on the screen.</p>'
+                + '<div class="filters" id="filters" data-target=".pgroup"></div>'
                 + "".join(groups)
                 + self.packs_section(root1)
-                + '<h2>How to print</h2><p>Open a puzzle, then use its <strong>Print the puzzle</strong> button to get the PDF. '
+                + '<h2>How to print</h2><p>Open a puzzle, then use its <strong>Print this puzzle</strong> button to get the PDF. '
                   'Print at 100% (actual size) on US Letter paper. The answer is on the last page of each PDF and on the puzzle\'s answer page.</p>'
                 + f'<h2>Printing for a group?</h2><p>Activity directors, caregivers and group leaders: see <a href="{root1}activity-directors/">Large-print puzzles for activity directors</a> '
                   'for a 15-minute puzzle hour plan, the Group license on our printable packs and step-by-step tips for printing a set of puzzles for a group.</p>')
@@ -737,7 +872,6 @@ class Site:
         crumbs = [("Home", ""), ("Printables", "printables/"), (x["title"], path)]
         book = self.by_slug[x["book"]["slug"]]
         pdf_href = f'{root}printables/{esc(x["pdf"])}'
-        intro = "".join(('<p class="lede">%s</p>' if i == 0 else "<p>%s</p>") % esc(t) for i, t in enumerate(x["intro"]))
         siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
         more = "".join(f'<li><a href="{root}{self.printable_path(y["slug"])}">{esc(y["title"])}</a></li>' for y in siblings)
         # one page of each other adult puzzle kind, so every puzzle page links across kinds (kids' pages stay separate)
@@ -749,14 +883,39 @@ class Site:
         more += f'<li><a href="{root}printables/">All printables</a></li>'
         if self.data.get("printable_packs"):
             more += f'<li><a href="{root}printables/#packs">Printable puzzle packs: 90 puzzles, 60 winter and holiday puzzles, or a 6-puzzle sample</a></li>'
+        a = x["answer"]
+        pd = play_data(x)
+        intro_first = f'<p class="lede">{esc(x["intro"][0])}</p>'
+        intro_rest = "".join(f"<p>{esc(t)}</p>" for t in x["intro"][1:])
+        thing = "activity" if x["category"] == "kids" else "puzzle"
+        actions = (f'<p class="actions"><a class="btn" href="{pdf_href}">Print this {thing} (PDF, {x["pdf_pages"]} pages, {x["pdf_kb"]} KB)</a>'
+                   f'<a class="btn alt" href="answers/">See the answer</a></p>')
+        play = ""
+        if pd:
+            # empty without JavaScript; static/play.js builds the on-screen version here from #puzzle-data
+            play = (f'<div id="play" class="play" data-kind="{x["category"]}" data-slug="{esc(x["slug"])}" '
+                    f'data-pdf="{pdf_href}" data-hub="{root}printables/"></div>' + json_script("puzzle-data", pd))
+        # "Show the answer": a native disclosure, works with JavaScript off; its images load only when opened
+        reveal = (f'<details class="reveal" id="answer"><summary>Show the answer</summary><div class="reveal-body">'
+                  + (f'<p class="lede"><strong>{esc(a["lead"])}</strong></p>' if a.get("lead") else "")
+                  + self.answer_table_html(a)
+                  + self.images_html(a["images"], root, lazy=True, cls="sheet answer-sheet")
+                  + self.details_html(a["details"], level=3)
+                  + '<p><a href="answers/">Open the answer on its own page</a></p></div></details>')
+        # the sheet now sits below the on-screen puzzle, so phones fetch it only when it scrolls near
+        sheet = (self.images_html(x["images"], root, lazy=x["category"] in PLAYABLE)
+                 + f'<p class="note">To print: open the PDF and print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>')
+        if x["category"] == "logic":
+            # the case, the clues and the question come first, so the on-screen version sits right under them
+            main = (intro_first + intro_rest + actions + self.details_html(x["details"], mark_clues=True)
+                    + play + sheet + reveal + self.from_book_html(x, root))
+        else:
+            # the on-screen puzzle comes first (empty without JavaScript, so the page then reads as before)
+            main = (play + intro_first + actions + intro_rest + sheet + reveal
+                    + self.from_book_html(x, root) + self.details_html(x["details"]))
         body = (self.crumbs_html(crumbs, root) + '<article class="printable">'
-                f'<p class="kicker">{esc(x["kicker"])}</p><h1>{esc(x["h1"])}</h1>{intro}'
-                f'<p class="actions"><a class="btn" href="{pdf_href}">Print the puzzle (PDF, {x["pdf_pages"]} pages, {x["pdf_kb"]} KB)</a>'
-                f'<a class="btn alt" href="answers/">See the answer</a></p>'
-                + self.images_html(x["images"], root)
-                + '<p class="note">To print: open the PDF and print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
-                + self.from_book_html(x, root)
-                + self.details_html(x["details"])
+                f'<p class="kicker">{esc(x["kicker"])}</p><h1>{esc(x["h1"])}</h1>'
+                + main
                 + f'<h2>More printables</h2><ul class="more">{more}</ul>'
                 + ('' if x["category"] == "kids" else
                    f'<p>Running puzzle time for a group? See <a href="{root}activity-directors/">Large-print puzzles for activity directors</a> '
@@ -769,23 +928,18 @@ class Site:
                 "associatedMedia": {"@type": "MediaObject", "contentUrl": self.base + "/printables/" + x["pdf"], "encodingFormat": "application/pdf"}}
         self.write(path, body, x.get("seo_title") or f'{x["title"]} | Printable | Bright Orbit', x["description"], 2,
                    [self.org(), self.crumbs_ld(crumbs), work], og_image=self.base + "/printables/" + x["images"][0]["src"],
-                   og_image_alt=x["images"][0]["alt"], current="printables/", noindex=x not in self.printables)
+                   og_image_alt=x["images"][0]["alt"], current="printables/", noindex=x not in self.printables,
+                   play=bool(pd))
         # answer page (kept out of search results so it doesn't compete with the puzzle page)
-        a = x["answer"]
         aroot = self.rel(3)
         acrumbs = crumbs + [("Answer", apath)]
         lead = f'<p class="lede"><strong>{esc(a["lead"])}</strong></p>' if a.get("lead") else ""
-        table = ""
-        if a.get("table"):
-            t = a["table"]
-            head = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["head"])
-            rows = "".join('<tr{}>{}</tr>'.format(' class="hot"' if r[0] in t["hot"] else "", "".join(f"<td>{esc(c)}</td>" for c in r)) for r in t["rows"])
-            table = f'<table class="answer-grid"><caption>Full solution</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+        table = self.answer_table_html(a)
         abody = (self.crumbs_html(acrumbs, aroot) + '<article class="printable">'
                  f'<p class="kicker">Answer</p><h1>{esc(a["h1"])}</h1>{lead}{table}'
                  + self.images_html(a["images"], aroot)
                  + self.details_html(a["details"])
-                 + f'<p class="actions"><a class="btn alt" href="../">Back to the puzzle</a><a class="btn" href="{aroot}printables/{esc(x["pdf"])}">Print the puzzle (PDF)</a></p>'
+                 + f'<p class="actions"><a class="btn alt" href="../">Back to the puzzle</a><a class="btn" href="{aroot}printables/{esc(x["pdf"])}">Print this puzzle (PDF)</a></p>'
                  + self.from_book_html(x, aroot) + '</article>')
         self.write(apath, abody, f'Answer: {x["title"]} | Bright Orbit', a["description"], 3,
                    [self.org(), self.crumbs_ld(acrumbs)], og_image=self.base + "/printables/" + a["images"][0]["src"],
@@ -932,11 +1086,13 @@ class Site:
 
     # -- static pages (static/*.html are copied as they are, then these markers are filled in)
     VISITS_OFF = ('<li id="visits">The site has no sign-up forms, no cookies, no visit counter, no analytics and no advertising '
-                  'trackers.</li>')
+                  'trackers. Playing a puzzle on screen sends nothing anywhere.</li>')
     VISITS_ON = ('<li>The site has no sign-up forms, no cookies and no advertising trackers.</li>'
                  '<li id="visits">We count visits with GoatCounter, a visit counter that sets no cookies. For each page view it '
                  'records the page address, the site you came from, and your browser type, screen size and country. It also '
-                 'counts clicks on our links to Gumroad and Amazon, so we can see which pages lead to the shops. Your IP address '
+                 'counts clicks on our links to Gumroad and Amazon, so we can see which pages lead to the shops, and, when you play '
+                 'a puzzle on screen, one "played" and one "solved" count for that puzzle page, with nothing about you or your '
+                 'answers. Your IP address '
                  'is used only to tell visits apart and find the country; GoatCounter does not store it. We see totals, not '
                  'people. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted.</li>')
 

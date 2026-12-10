@@ -1,0 +1,124 @@
+
+winter-birds-large-print-word-search (wordsearch)
+  PASS A. grid equals data/printables.json
+  PASS B. grid equals the book's puzzle 12 (products/04 puzzles.json)
+  PASS B. all 12 words and their places equal the book's answer key
+  PASS C. every word occurs exactly once in the grid, at its recorded start and direction
+  PASS A. every word's place matches the answer page's 'Where each word is' list
+  PASS C. no blocked word from the house checker's 40-word list hidden in the grid
+
+backyard-feeders-large-print-word-search (wordsearch)
+  PASS A. grid equals data/printables.json
+  PASS B. grid equals the book's puzzle 1 (products/04 puzzles.json)
+  PASS B. all 12 words and their places equal the book's answer key
+  PASS C. every word occurs exactly once in the grid, at its recorded start and direction
+  PASS A. every word's place matches the answer page's 'Where each word is' list
+  PASS C. no blocked word from the house checker's 40-word list hidden in the grid
+
+songbirds-large-print-word-search (wordsearch)
+  PASS A. grid equals data/printables.json
+  PASS B. grid equals the book's puzzle 2 (products/04 puzzles.json)
+  PASS B. all 12 words and their places equal the book's answer key
+  PASS C. every word occurs exactly once in the grid, at its recorded start and direction
+  PASS A. every word's place matches the answer page's 'Where each word is' list
+  PASS C. no blocked word from the house checker's 40-word list hidden in the grid
+
+daily-large-print-sudoku-1 (sudoku)
+  PASS A. Puzzle 2 equals data/printables.json
+  PASS B. Puzzle 2 is in the book's source (06-large-print-sudoku), same solution and level (book number 2)
+  PASS C. Puzzle 2: the solver finds exactly 1 solution, equal to the stored one (38 numbers given)
+
+daily-large-print-sudoku-2 (sudoku)
+  PASS A. Puzzle 3 equals data/printables.json
+  PASS B. Puzzle 3 is in the book's source (06-large-print-sudoku), same solution and level (book number 3)
+  PASS C. Puzzle 3: the solver finds exactly 1 solution, equal to the stored one (38 numbers given)
+
+daily-large-print-sudoku-3 (sudoku)
+  PASS A. Puzzle 4 equals data/printables.json
+  PASS B. Puzzle 4 is in the book's source (06-large-print-sudoku), same solution and level (book number 4)
+  PASS C. Puzzle 4: the solver finds exactly 1 solution, equal to the stored one (38 numbers given)
+
+daily-large-print-sudoku-4 (sudoku)
+  PASS A. Puzzle 101 equals data/printables.json
+  PASS B. Puzzle 101 is in the book's source (06-large-print-sudoku), same solution and level (book number 101)
+  PASS C. Puzzle 101: the solver finds exactly 1 solution, equal to the stored one (31 numbers given)
+
+daily-large-print-sudoku-5 (sudoku)
+  PASS A. Puzzle 102 equals data/printables.json
+  PASS B. Puzzle 102 is in the book's source (06-large-print-sudoku), same solution and level (book number 102)
+  PASS C. Puzzle 102: the solver finds exactly 1 solution, equal to the stored one (30 numbers given)
+
+daily-large-print-sudoku-6 (sudoku)
+  PASS A. Puzzle 103 equals data/printables.json
+  PASS B. Puzzle 103 is in the book's source (06-large-print-sudoku), same solution and level (book number 103)
+  PASS C. Puzzle 103: the solver finds exactly 1 solution, equal to the stored one (30 numbers given)
+
+daily-large-print-sudoku-7 (sudoku)
+  PASS A. Puzzle 104 equals data/printables.json
+  PASS B. Puzzle 104 is in the book's source (06-large-print-sudoku), same solution and level (book number 104)
+  PASS C. Puzzle 104: the solver finds exactly 1 solution, equal to the stored one (30 numbers given)
+
+cozy-logic-mystery-case-2 (logic)
+  PASS A. answer table equals data/printables.json and the answer page
+  PASS B. the 7 clues are word for word the book's case 2 clues (cases.json)
+  PASS B. the book's stored solution gives the same table
+  PASS C. brute force over all 576 possible grids: 1 fits every clue, and it is the answer table
+  PASS A. the answer the player must pick (Rosalind, Wine Cellar, boat hook) is the answer sentence; the question gives 'Wine Cellar'
+
+cozy-logic-mystery-case-17 (logic)
+  PASS A. answer table equals data/printables.json and the answer page
+  PASS B. the 9 clues are word for word the book's case 17 clues (cases.json)
+  PASS B. the book's stored solution gives the same table
+  PASS C. brute force over all 13824 possible grids: 1 fits every clue, and it is the answer table
+  PASS A. the answer the player must pick (Bertie, Attic, sea chart, 8:30) is the answer sentence; the question gives 'Attic'
+
+land-ice-vs-sea-ice-experiment-for-kids (kids): no play-on-screen version (not a puzzle kind); skipped
+
+lovebirds-bird-sayings-large-print-word-search (wordsearch)
+  PASS A. grid equals data/printables.json
+  PASS B. grid equals the book's puzzle 64 (products/04 puzzles.json)
+  PASS B. all 15 words and their places equal the book's answer key
+  PASS C. every word occurs exactly once in the grid, at its recorded start and direction
+  PASS A. every word's place matches the answer page's 'Where each word is' list
+  PASS C. no blocked word from the house checker's 40-word list hidden in the grid
+
+cozy-logic-mystery-case-5 (logic)
+  PASS A. answer table equals data/printables.json and the answer page
+  PASS B. the 5 clues are word for word the book's case 5 clues (cases.json)
+  PASS B. the book's stored solution gives the same table
+  PASS C. brute force over all 576 possible grids: 1 fits every clue, and it is the answer table
+  PASS A. the answer the player must pick (Bertie, Sun Porch, compass) is the answer sentence; the question gives 'Sun Porch'
+
+heart-cryptogram-large-print (cryptogram)
+  PASS A. code and saying equal data/printables.json
+  PASS B. the same code and saying are in the book's source (products/08 puzzles.json), puzzle number 102
+  PASS C. one code letter per real letter, none for itself; decodes to "ABSENCE MAKES THE HEART GROW FONDER." = the answer page
+  PASS C. the given hint (U=D) is right
+
+hard-sudoku-printable-large-print (sudoku)
+  PASS A. Puzzle 200 equals data/printables.json
+  PASS B. Puzzle 200 is in the book's source (07-large-print-sudoku-vol2-hard-expert), same solution and level (book number 200)
+  PASS C. Puzzle 200: the solver finds exactly 1 solution, equal to the stored one (29 numbers given)
+  PASS A. Puzzle 199 equals data/printables.json
+  PASS B. Puzzle 199 is in the book's source (07-large-print-sudoku-vol2-hard-expert), same solution and level (book number 199)
+  PASS C. Puzzle 199: the solver finds exactly 1 solution, equal to the stored one (30 numbers given)
+
+logic-grid-puzzle-printable-for-adults (logic)
+  PASS A. answer table equals data/printables.json and the answer page
+  PASS B. the 6 clues are word for word the book's case 11 clues (cases.json)
+  PASS B. the book's stored solution gives the same table
+  PASS C. brute force over all 576 possible grids: 1 fits every clue, and it is the answer table
+  PASS A. the answer the player must pick (Wren, Jetty, harmonica) is the answer sentence; the question gives 'harmonica'
+
+Break it on purpose (check.py must catch each one)
+  PASS cryptogram: the real page data passes check 8
+  PASS cryptogram: a broken copy is caught: test: cryptogram differs from printables.json
+  PASS logic: the real page data passes check 8
+  PASS logic: a broken copy is caught: test: logic answer row ['Silas', "Widow's Walk", 'tide table'] does not match the highlighted row and answer s
+  PASS sudoku: the real page data passes check 8
+  PASS sudoku: a broken copy is caught: test: Puzzle 2 differs from printables.json
+  PASS wordsearch: the real page data passes check 8
+  PASS wordsearch: a broken copy is caught: test: word search grid differs from printables.json or is not square A-Z
+
+Playable pages checked: 17. Checks passed: 83. Failed: 0.
+RESULT: PASS

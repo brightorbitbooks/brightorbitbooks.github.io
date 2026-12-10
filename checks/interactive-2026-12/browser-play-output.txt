@@ -1,0 +1,115 @@
+Browser: Edg/158.0.4370.61 (headless), site: http://127.0.0.1:8765/
+
+Word search, phone: lovebirds-bird-sayings-large-print-word-search
+  PASS a wrong line is refused: "That is not one of the words. Try again: tap the first letter of a word."
+  PASS Show me one word gives a hint
+  PASS progress kept after reload (7 of 7 words)
+  PASS all 15 words ticked off in the list
+  PASS "all found" message shown: "All 15 words found. Well done!"
+  PASS events sent once each: played-lovebirds-bird-sayings-large-print-word-search, solved-lovebirds-bird-sayings-large-print-word-search
+  PASS events carry only path, title and event=true (no personal data)
+
+Word search, desktop: winter-birds-large-print-word-search
+  PASS CHICKADEE found with the keyboard alone: "Found CHICKADEE! 1 of 12 found."
+  PASS the focused letter shows a visible focus ring (solid 3px)
+  PASS a wrong line is refused: "That is not one of the words. Try again: tap the first letter of a word."
+  PASS Show me one word gives a hint
+  PASS progress kept after reload (6 of 6 words)
+  PASS all 12 words ticked off in the list
+  PASS "all found" message shown: "All 12 words found. Well done!"
+  PASS events sent once each: played-winter-birds-large-print-word-search, solved-winter-birds-large-print-word-search
+  PASS events carry only path, title and event=true (no personal data)
+
+Sudoku, phone: daily-large-print-sudoku-1
+  PASS Check my grid marks the one wrong number: "1 square needs another look. They are marked in red with a wavy line."
+  PASS Show one hint fills the chosen square with the right number
+  PASS the grid on screen equals the solution
+  PASS solved message shown: "Solved! Every row, column and box is complete."
+  PASS events sent once each: played-daily-large-print-sudoku-1, solved-daily-large-print-sudoku-1
+  PASS events carry only path, title and event=true (no personal data)
+
+Sudoku, desktop: daily-large-print-sudoku-4
+  PASS Check my grid marks the one wrong number: "1 square needs another look. They are marked in red with a wavy line."
+  PASS Show one hint fills the chosen square with the right number
+  PASS the grid on screen equals the solution
+  PASS solved message shown: "Solved! Every row, column and box is complete."
+  PASS events sent once each: played-daily-large-print-sudoku-4, solved-daily-large-print-sudoku-4
+  PASS events carry only path, title and event=true (no personal data)
+
+Cryptogram, phone: heart-cryptogram-large-print
+  PASS typing once fills every box with code letter H
+  PASS Check my letters finds the wrong letter: "1 code letter needs another look. Those boxes are marked in red."
+  PASS the boxes spell the saying
+  PASS solved message shown: "Solved! The saying is: ABSENCE MAKES THE HEART GROW FONDER."
+  PASS events sent once each: played-heart-cryptogram-large-print, solved-heart-cryptogram-large-print
+  PASS events carry only path, title and event=true (no personal data)
+
+Cryptogram, desktop: heart-cryptogram-large-print
+  PASS typing once fills every box with code letter H
+  PASS Check my letters finds the wrong letter: "1 code letter needs another look. Those boxes are marked in red."
+  PASS the boxes spell the saying
+  PASS solved message shown: "Solved! The saying is: ABSENCE MAKES THE HEART GROW FONDER."
+  PASS events sent once each: played-heart-cryptogram-large-print, solved-heart-cryptogram-large-print
+  PASS events carry only path, title and event=true (no personal data)
+
+Logic mystery, phone: cozy-logic-mystery-case-17
+  PASS all 9 clues ticked off (9)
+  PASS grid squares cycle to a tick and a cross
+  PASS a wrong answer is refused: "Not quite yet. Look at the clues again, or use Show the answer below."
+  PASS picked Bertie with the keyboard
+  PASS right answer accepted: "Right! Bertie was in the Attic, had the sea chart and was spotted at 8:30."
+  PASS events sent once each: played-cozy-logic-mystery-case-17, solved-cozy-logic-mystery-case-17
+  PASS events carry only path, title and event=true (no personal data)
+
+Logic mystery, desktop: cozy-logic-mystery-case-2
+  PASS all 7 clues ticked off (7)
+  PASS grid squares cycle to a tick and a cross
+  PASS a wrong answer is refused: "Not quite yet. Look at the clues again, or use Show the answer below."
+  PASS picked Rosalind with the keyboard
+  PASS right answer accepted: "Right! Rosalind was in the Wine Cellar and had the boat hook."
+  PASS events sent once each: played-cozy-logic-mystery-case-2, solved-cozy-logic-mystery-case-2
+  PASS events carry only path, title and event=true (no personal data)
+
+Home and printables hub
+  PASS home (phone): Today's puzzle filled in from the date
+  PASS home (desktop): Today's puzzle filled in from the date
+  today's pick: Daily Large Print Sudoku No. 2 (Easy) -> ../printables/daily-large-print-sudoku-2/#play
+  filter buttons: All puzzles | Word search | Sudoku | Logic mystery | Cryptogram | Any level | Easy | Medium | Expert
+  PASS Sudoku filter shows the 8 sudoku cards (8)
+  PASS Sudoku + Expert shows 1 card (1)
+  PASS All puzzles + Any level shows all 17 cards (17)
+  PASS text size Largest is remembered on the next page
+  PASS Largest = 25 px root text
+  PASS Normal size restored
+  PASS smallest body paragraph text on the puzzle page is 18.05 px (>= 18)
+  controls under 44 x 44 px on the phone sudoku page (inline text links excluded): DIV.su-cell x81 (e.g. 35x35)
+
+JavaScript off
+  PASS daily-large-print-sudoku-1: no on-screen controls without JavaScript
+  PASS daily-large-print-sudoku-1: printable sheet, Print this puzzle link and Show the answer are all there
+  PASS lovebirds-bird-sayings-large-print-word-search: no on-screen controls without JavaScript
+  PASS lovebirds-bird-sayings-large-print-word-search: printable sheet, Print this puzzle link and Show the answer are all there
+  PASS cozy-logic-mystery-case-17: no on-screen controls without JavaScript
+  PASS cozy-logic-mystery-case-17: printable sheet, Print this puzzle link and Show the answer are all there
+
+Print (Chromium print engine, US Letter; phone viewport, page not scrolled, so the lazy sheet picture has not loaded yet)
+  PASS daily-large-print-sudoku-1: prints 1 page(s), only the puzzle sheet(s) (expected 1)
+  PASS daily-large-print-sudoku-1: the sheet picture is in the printout (1 image(s), PDF 139 KB), with the page not scrolled
+  PASS lovebirds-bird-sayings-large-print-word-search: prints 1 page(s), only the puzzle sheet(s) (expected 1)
+  PASS lovebirds-bird-sayings-large-print-word-search: the sheet picture is in the printout (1 image(s), PDF 151 KB), with the page not scrolled
+  PASS cozy-logic-mystery-case-17: prints 2 page(s), only the puzzle sheet(s) (expected 2)
+  PASS cozy-logic-mystery-case-17: the sheet picture is in the printout (2 image(s), PDF 235 KB), with the page not scrolled
+  PASS heart-cryptogram-large-print: prints 1 page(s), only the puzzle sheet(s) (expected 1)
+  PASS heart-cryptogram-large-print: the sheet picture is in the printout (1 image(s), PDF 115 KB), with the page not scrolled
+  PASS prefers-reduced-motion: smooth scrolling off
+  PASS no script errors or failed loads on any page (0)
+
+Page weight (phone, first load, uncompressed local server; GitHub Pages also gzips HTML, CSS and JS)
+  /printables/  after: first screen 172.5 KB, whole page scrolled 1053.0 KB (24 files)  |  before: first screen 204.6 KB, whole page scrolled 1021.2 KB (24 files)
+     requests to other hosts: gc.zgo.at (blocked in test)
+  /printables/daily-large-print-sudoku-1/  after: first screen 284.8 KB, whole page scrolled 284.8 KB (7 files)  |  before: first screen 228.3 KB, whole page scrolled 228.3 KB (5 files)
+     requests to other hosts: gc.zgo.at (blocked in test)
+  /  after: first screen 110.1 KB, whole page scrolled 925.9 KB (17 files)  |  before: first screen 189.4 KB, whole page scrolled 856.0 KB (15 files)
+     requests to other hosts: gc.zgo.at (blocked in test)
+
+RESULT: PASS  (79 checks passed)

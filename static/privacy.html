@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
+<script>try{var s=localStorage.getItem("bo-text-size");if(s==="1"||s==="2")document.documentElement.setAttribute("data-size",s)}catch(e){}</script>
 <style>
 /* Plain reading page. Uses the site's colours from style.css. */
 .policy { max-width: 760px; }
@@ -32,7 +33,7 @@
   <a class="brand" href="./"><img src="./images/logo.png" width="40" height="40" alt="Bright Orbit logo: a yellow planet with a white orbit ring on navy">Bright Orbit</a>
   <nav class="nav" aria-label="Main"><a href="./products/">Products</a><a href="./printables/">Printables</a><a href="./activity-directors/">Activity Directors</a><a href="./guides/">Guides</a><a href="./about/">About</a></nav>
  </div>
- <div class="band"><div class="wrap">Large-print puzzles for adults &middot; Printable puzzle packs &middot; Puzzles for activity directors</div></div>
+ <div class="band"><div class="wrap"><span class="band-text">Large-print puzzles for adults &middot; Printable puzzle packs &middot; Puzzles for activity directors</span></div></div>
 </header>
 <main>
  <div class="wrap policy">
@@ -63,6 +64,7 @@
 <h2 id="website">This website</h2>
 <ul>
  <!--@@visit-counting@@-->
+ <li id="on-your-device">Two things are kept in your own browser, on your own device, and never sent to us: the text size you pick with the <strong>Text size</strong> buttons, and your progress on any puzzle you play on screen (the letters, numbers, found words and ticks you have entered), so you can come back to it. This uses your browser's local storage, not cookies. To remove it, use <strong>Start again</strong> on the puzzle, or clear this site's data in your browser's settings.</li>
  <li>It is hosted on GitHub Pages. GitHub may log technical data such as IP addresses to run and secure its service; see GitHub's privacy statement.</li>
  <li>Purchases happen on Gumroad and Amazon, not on this site. They handle your payment and details under their own privacy policies.</li>
  <li>If you interact with our posts on Facebook, Instagram or Threads, that activity is held by Meta under Meta's privacy policy, not by us.</li>
@@ -89,5 +91,6 @@
   <p>Page updated 2026-12-09. <a href="./llms.txt">llms.txt</a> &middot; <a href="./sitemap.xml">Sitemap</a></p>
  </div>
 </footer>
+<script src="./site.js" defer></script>
 </body>
 </html>
