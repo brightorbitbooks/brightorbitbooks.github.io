@@ -2,28 +2,53 @@
   "site": {
     "name": "Bright Orbit",
     "base_url": "https://brightorbitbooks.github.io",
-    "tagline": "Large-print puzzle books, a kids' science activity book and tools for explainer creators",
-    "description": "Bright Orbit publishes large-print puzzle books for adults (Bright Orbit Puzzles), a science activity book for kids aged 8 to 12 (Bright Orbit Books) and a Claude Code skill pack for faceless explainer channels.",
+    "tagline": "Large-print puzzles for adults and for activity directors",
+    "description": "Bright Orbit Puzzles makes large-print puzzles for adults 50 and over and for activity directors: printable puzzle packs, printable puzzle pages with answers, and large-print puzzle books.",
     "language": "en",
     "google_site_verification": "",
     "bing_msvalidate": "",
     "pinterest_domain_verify": "ca91996247cbacf34705ab6ea368f75e",
     "indexnow_key": "d670681a0acb45ca1a99fbff4baaef5b",
+    "goatcounter": "",
+    "social": [
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@brightorbitpuzzles"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/profile.php?id=61597171899195"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/brightorbitpuzzles/"
+      },
+      {
+        "name": "Threads",
+        "url": "https://www.threads.com/@brightorbitpuzzles"
+      },
+      {
+        "name": "Pinterest",
+        "url": "https://www.pinterest.com/brightorbitpuzzles/"
+      }
+    ],
     "same_as": [
-      "https://brightorbitpuzzles.gumroad.com/l/iqomu"
+      "https://brightorbitpuzzles.gumroad.com/"
     ],
     "brands": [
       {
         "name": "Bright Orbit Puzzles",
-        "about": "Large-print puzzle books for adults and logic puzzle books."
+        "about": "Large-print puzzles for adults: printable packs, printable pages and puzzle books."
       },
       {
         "name": "Bright Orbit Books",
-        "about": "Children's activity books."
+        "about": "Children's activity books.",
+        "listed": false
       },
       {
         "name": "Bright Orbit",
-        "about": "The umbrella brand, and the publisher of the Faceless Explainer Skill Pack on Gumroad."
+        "about": "The umbrella brand, and the publisher of the Faceless Explainer Skill Pack on Gumroad.",
+        "listed": false
       }
     ]
   },
@@ -130,6 +155,7 @@
     },
     {
       "slug": "what-if-science-activity-book",
+      "listed": false,
       "folder": "products/03-kids-whatif-activity-book",
       "kind": "book",
       "brand": "Bright Orbit Books",
@@ -254,7 +280,7 @@
         "100 bird-themed puzzles, one per page, with 12 to 16 words in each",
         "A 13 x 13 grid in 24pt bold letters and a 20pt word list with tick boxes",
         "A different theme on every page: Backyard Feeders, Owls, Hummingbirds, Birds of the Shoreline, Nests & Eggs, Bird Songs, Woodpeckers, Swans, Geese & Cranes, and many more",
-        "Five levels from Easy to Hard. The first 20 puzzles have no backwards words; later puzzles use all eight directions",
+        "Five levels from Easy to Hard. The first 20 puzzles have no backwards words. From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
         "Solutions at the back with every word circled, also printed at 18pt or larger",
         "Every puzzle was checked by computer, so each word is in its grid exactly once"
       ],
@@ -299,7 +325,7 @@
         ],
         [
           "How hard are the puzzles?",
-          "There are five levels. The first 20 puzzles have no backwards words; later puzzles use all eight directions, including backwards and diagonal."
+          "There are five levels. The first 20 puzzles have no backwards words. From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them."
         ],
         [
           "Which birds are in it?",
@@ -504,7 +530,7 @@
       "folder": "products/05-lighthouse-inn-logic-mysteries",
       "kind": "book",
       "brand": "Bright Orbit Puzzles",
-      "status": "coming_soon",
+      "status": "launching_soon",
       "title": "The Saltmarsh Point Mysteries",
       "subtitle": "60 Logic-Grid Whodunit Puzzles for Adults, Easy to Fiendish, Every Case Proven to Have One Solution, with Step-by-Step Answers",
       "short_name": "The Saltmarsh Point Mysteries (logic-grid puzzles)",
@@ -542,7 +568,7 @@
       "faq": [
         [
           "When will it be available?",
-          "There is no date yet. The book is still being finished and checked."
+          "It is not on sale yet. This page will show an Amazon link once the book is live."
         ],
         [
           "Is it a large-print book?",
@@ -568,6 +594,7 @@
     },
     {
       "slug": "faceless-explainer-skill-pack",
+      "listed": false,
       "folder": "products/01-faceless-skill-pack",
       "kind": "digital",
       "brand": "Bright Orbit",
@@ -715,6 +742,7 @@
     },
     {
       "slug": "fact-checking-checklist-explainer-videos",
+      "listed": false,
       "title": "A fact-checking checklist for faceless explainer videos",
       "description": "A ten-step checklist for checking every claim in an explainer script before you record, with source types by niche, a verdict scale and the platform disclosure rules to know.",
       "file": "content/guides/fact-checking-checklist-explainer-videos.html",
@@ -743,6 +771,7 @@
     },
     {
       "slug": "science-activity-books-ages-8-12",
+      "listed": false,
       "title": "Science activity books for ages 8 to 12: what to check before you buy",
       "description": "Six things to check in a kids' science activity book, from sourced facts and an answer key to safe experiments, with examples of well-sourced science facts.",
       "file": "content/guides/science-activity-books-ages-8-12.html",

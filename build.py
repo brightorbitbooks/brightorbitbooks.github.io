@@ -11,6 +11,18 @@ Usage
 
 Re-running after adding an Amazon URL updates every page, the JSON-LD (adds Product + Offer),
 the Buy buttons, sitemap.xml, llms.txt and llms-full.txt.
+
+What the site lists (one flag per item, data kept):
+  py build.py --set <product-slug> listed=false   page still builds at the same address, marked noindex, and is
+                                                left out of the menu, home page, products page, related links,
+                                                sitemap and llms.txt. listed=true puts it back.
+  Guides take the same flag in data/products.json ("listed": false). A printable page is listed only when the
+  book it comes from is listed.
+
+Visit counting (GoatCounter, no cookies). Off until a site code is set:
+  py build.py --set goatcounter=<code>          turn it on (same as: --set site goatcounter=<code>), then build
+  py build.py --set goatcounter=                turn it off again
+  py build.py --set goatcounter=test1 --no-save --out <folder>   try it in another folder without saving
 """
 import argparse
 import datetime as dt
@@ -41,12 +53,16 @@ STATUS_LABELS = {
     "live": "Available now",
 }
 SECTION_ORDER = [
-    ("Available now", lambda p: p["kind"] == "digital" or p.get("amazon_url")),
+    ("Available now on Amazon and Gumroad", lambda p: p["kind"] == "digital" or p.get("amazon_url")),
     ("Books coming soon to Amazon", lambda p: p["kind"] == "book" and p["status"] in ("in_review", "launching_soon") and not p.get("amazon_url")),
     ("In preparation", lambda p: p["status"] == "coming_soon" and not p.get("amazon_url")),
 ]
 
 esc = lambda s: html.escape(str(s), quote=True)
+
+BAND = "Large-print puzzles for adults &middot; Printable puzzle packs &middot; Puzzles for activity directors"
+DEFAULT_OG_ALT = "Bright Orbit Puzzles: large-print puzzles for adults, to print at home or for a group"
+TRADEMARKS = ["Amazon", "Kindle Direct Publishing", "Gumroad"]
 
 
 # ----------------------------------------------------------------------------- data
@@ -77,9 +93,28 @@ def coerce(v):
     return v
 
 
+GOATCOUNTER_CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,49}$")
+
+
+def goatcounter_code(value):
+    """Accept a bare site code ('brightorbit'), 'brightorbit.goatcounter.com' or the full
+    'https://brightorbit.goatcounter.com/count' address, and return the bare code ('' = off)."""
+    v = (value or "").strip().lower()
+    if not v:
+        return ""
+    m = re.match(r"^(?:https?://)?([a-z0-9-]+)\.goatcounter\.com(?:/count)?/?$", v)
+    code = m.group(1) if m else v
+    if not GOATCOUNTER_CODE.match(code):
+        raise SystemExit(f"goatcounter: '{value}' is not a GoatCounter site code "
+                         "(letters, digits and hyphens, e.g. brightorbit)")
+    return code
+
+
 def apply_sets(data, sets):
     by_slug = {p["slug"]: p for p in data["products"]}
     for item in sets:
+        if "=" in item[0]:          # shorthand for site settings: --set goatcounter=<code>
+            item = ["site"] + list(item)
         slug, *pairs = item
         if slug == "site":
             target = data["site"]
@@ -95,7 +130,11 @@ def apply_sets(data, sets):
             *parents, last = k.split(".")  # dotted keys reach nested fields, e.g. founding_code.active=false
             for part in parents:
                 obj = obj.setdefault(part, {})
-            obj[last] = coerce(v)
+            if slug == "site" and k == "goatcounter":
+                v = goatcounter_code(v)
+                obj[last] = v
+            else:
+                obj[last] = coerce(v)
             print(f"set {slug}.{k} = {v!r}")
 
 
@@ -103,6 +142,11 @@ def apply_sets(data, sets):
 
 def page_url(base, path):
     return base + "/" + path
+
+
+def listed(x):
+    """Products and guides are listed unless their data says "listed": false."""
+    return x.get("listed", True) is not False
 
 
 def is_available(p):
@@ -152,10 +196,15 @@ class Site:
         self.base = self.s["base_url"].rstrip("/")
         self.out = out
         self.today = today
-        self.products = data["products"]
-        self.by_slug = {p["slug"]: p for p in self.products}
-        self.guides = data["guides"]
-        self.printables = load_printables()
+        self.all_products = data["products"]
+        self.by_slug = {p["slug"]: p for p in self.all_products}
+        self.products = [p for p in self.all_products if listed(p)]           # what the site lists
+        self.all_guides = data["guides"]
+        self.guides = [g for g in self.all_guides if listed(g)]
+        self.all_printables = load_printables()
+        # a printable page is listed only when the book it comes from is listed
+        self.printables = [x for x in self.all_printables if listed(self.by_slug[x["book"]["slug"]])]
+        self.gc_code = goatcounter_code(self.s.get("goatcounter", ""))
         self.pages = []  # (path, title) for sitemap
         with open(os.path.join(HERE, "templates", "base.html"), encoding="utf-8") as f:
             self.base_tpl = Template(f.read())
@@ -191,11 +240,11 @@ class Site:
             "@type": "Organization",
             "@id": self.base + "/#organization",
             "name": s["name"],
-            "alternateName": [b["name"] for b in s["brands"] if b["name"] != s["name"]],
+            "alternateName": [b["name"] for b in s["brands"] if b["name"] != s["name"] and listed(b)],
             "url": self.base + "/",
             "logo": {"@type": "ImageObject", "url": self.base + "/images/logo.png", "width": 512, "height": 512},
             "description": s["description"],
-            "sameAs": s.get("same_as", []),
+            "sameAs": [x["url"] for x in s.get("social", [])] + s.get("same_as", []),
         }
 
     def crumbs_ld(self, items):
@@ -296,6 +345,21 @@ class Site:
         return node
 
     # -- rendering
+    def follow_html(self):
+        social = self.s.get("social") or []
+        if not social:
+            return ""
+        links = ", ".join(f'<a href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}</a>' for x in social)
+        return f"<p>Follow Bright Orbit Puzzles on {links}.</p>"
+
+    def trademarks_html(self, body):
+        names = list(TRADEMARKS) + [x["name"] for x in self.s.get("social") or []]
+        if "Claude" in body:
+            names += ["Claude", "Claude Code"]
+        names = list(dict.fromkeys(names))
+        return (", ".join(names[:-1]) + " and " + names[-1] +
+                " are trademarks of their owners. Bright Orbit is not affiliated with or endorsed by them.")
+
     def nav(self, root, current):
         items = [("Products", "products/")]
         if self.printables:
@@ -318,7 +382,8 @@ class Site:
             ver.append(f'<meta name="msvalidate.01" content="{esc(self.s["bing_msvalidate"])}">')
         if self.s.get("pinterest_domain_verify"):
             ver.append(f'<meta name="p:domain_verify" content="{esc(self.s["pinterest_domain_verify"])}">')
-        page =self.base_tpl.substitute(
+        body = self.resolve_tokens(body, root)
+        page = self.base_tpl.substitute(
             title=esc(title),
             description=esc(description),
             canonical=esc(canonical),
@@ -326,13 +391,15 @@ class Site:
             og_type=og_type,
             og_title=esc(title),
             og_image=esc(og_image or (self.base + "/images/og-default.png")),
-            og_image_alt=esc(og_image_alt or "Bright Orbit: puzzle books, a kids' science book and creator tools"),
+            og_image_alt=esc(og_image_alt or DEFAULT_OG_ALT),
             og_extra=og_extra,
             root=root,
             jsonld=jsonld_block(graph),
             nav=self.nav(root, current),
-            band="Large-print puzzle books &middot; Kids' science &middot; Tools for explainer creators",
-            body=self.resolve_tokens(body, root),
+            band=BAND,
+            body=body,
+            follow=self.follow_html(),
+            trademarks=self.trademarks_html(body),
             updated=self.today,
         )
         if noindex:
@@ -408,13 +475,13 @@ class Site:
         faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
         related = []
         if p.get("guide"):
-            g = next(g for g in self.guides if g["slug"] == p["guide"])
+            g = next(g for g in self.all_guides if g["slug"] == p["guide"])
             related.append(f'<li>Guide: <a href="{root}{self.guide_path(g["slug"])}">{esc(g["title"])}</a></li>')
         for q in self.products:
             if q["slug"] != p["slug"] and q["brand"] == p["brand"] and q["kind"] == p["kind"]:
                 related.append(f'<li><a href="{root}{self.product_path(q["slug"])}">{esc(q["short_name"])}</a> ({esc(status_label(q))})</li>')
         related_html = f'<h2>Related</h2><ul>{"".join(related)}</ul>' if related else ""
-        samples = [x for x in self.printables if x["book"]["slug"] == p["slug"]]
+        samples = [x for x in self.all_printables if x["book"]["slug"] == p["slug"]]
         if samples:
             related_html = (f'<h2>Printable pages from this book</h2><p>Real puzzles from inside {esc(p["short_name"])}, '
                             f'ready to print, each with its answer page.</p>'
@@ -446,7 +513,8 @@ class Site:
         self.write(path, body, title, desc, 2, graph,
                    og_type="book" if p["kind"] == "book" else "website",
                    og_image=(self.base + "/" + img) if img else None,
-                   og_image_alt=p.get("image_alt") or None, og_extra=og_extra, current="products/")
+                   og_image_alt=p.get("image_alt") or None, og_extra=og_extra, current="products/",
+                   noindex=not listed(p))
 
     def build_home(self):
         root = self.rel(0)
@@ -463,24 +531,26 @@ class Site:
         if self.printables:
             picks = [next(x for x in self.printables if x["category"] == cat) for cat, _ in PRINTABLE_GROUPS
                      if any(x["category"] == cat for x in self.printables)]
-            printables = ('<h2>Printable puzzles</h2><p>Try a real puzzle from our books before you buy one: '
-                          'large print word searches, a Daily Large Print Sudoku series, hard sudoku, mystery logic grid puzzles, a cryptogram and a kids\' '
-                          f'science experiment, each with its answer. <a href="{root}printables/">See all printables</a>.</p>'
-                          f'<div class="grid">{"".join(self.printable_card(x, root) for x in picks)}</div>'
-                          + self.packs_section(root, "h3"))
+            printables = ('<h2>Printable puzzle pages</h2><p>Try a real puzzle from our books before you buy one: '
+                          'large print word searches, a Daily Large Print Sudoku series, hard sudoku, mystery logic grid puzzles '
+                          f'and a cryptogram, each with its answer. <a href="{root}printables/">See all printables</a>.</p>'
+                          f'<div class="grid">{"".join(self.printable_card(x, root) for x in picks)}</div>')
         body = (
-            '<div class="intro-hero"><h1>Bright Orbit</h1>'
+            '<div class="intro-hero"><h1>Bright Orbit Puzzles: large-print puzzles for adults</h1>'
             f'<p>{esc(self.s["description"])} Every product page lists the exact specifications, '
             'how the product was made, and where to buy it.</p></div>'
-            + "".join(sections)
+            + self.packs_section(root)
             + printables
-            + f'<h2>Guides</h2><ul>{guides}</ul>'
-            + '<h2>About us</h2><p>Bright Orbit is a small independent publisher. Our products are made with AI assistance, '
+            + "".join(sections)
+            + (f'<h2>Guides</h2><ul>{guides}</ul>' if guides else "")
+            + f'<h2>For activity directors</h2><p>Running a puzzle hour? See <a href="{root}activity-directors/">Large-print puzzles '
+              'for activity directors</a> for a 15-minute session plan, the Home and Group licenses and printing tips.</p>'
+            + '<h2>About us</h2><p>Bright Orbit Puzzles is a small independent publisher. Our products are made with AI assistance, '
               f'and our puzzles are generated and checked by software. <a href="{root}about/">Read how we make them</a>.</p>'
         )
         website = {"@type": "WebSite", "@id": self.base + "/#website", "name": self.s["name"], "url": self.base + "/",
                    "description": self.s["description"], "publisher": {"@id": self.base + "/#organization"}, "inLanguage": "en"}
-        self.write("", body, "Bright Orbit | Large-print puzzle books, kids' science and creator tools",
+        self.write("", body, "Bright Orbit Puzzles | Large-print puzzles for adults: printable packs, pages and books",
                    self.s["description"], 0, [self.org(), website])
 
     def build_products_index(self):
@@ -490,15 +560,20 @@ class Site:
             f'<tr><td><a href="{root}{self.product_path(p["slug"])}">{esc(p["short_name"])}</a></td>'
             f'<td>{esc(p["brand"])}</td><td>{esc(status_label(p))}</td>'
             f'<td>{esc(self.price_text(p))}</td></tr>' for p in self.products)
-        body = (self.crumbs_html(crumbs, root) + "<h1>All Bright Orbit products</h1>"
+        body = (self.crumbs_html(crumbs, root) + "<h1>Large-print puzzle packs and books</h1>"
+                + self.packs_section(root)
+                + '<h2>Puzzle books</h2><p>'
+                + ("" if any(p.get("amazon_url") for p in self.products) else "Our paperbacks are not on Amazon yet. ")
+                + 'Each book page shows its status, and a Buy on Amazon button appears there once the book is live.</p>'
                 f'<div class="grid">{"".join(self.card(p, root) for p in self.products)}</div>'
-                '<h2>At a glance</h2><table><caption>Products, imprints, status and prices</caption>'
-                '<thead><tr><th scope="col">Product</th><th scope="col">Imprint</th><th scope="col">Status</th><th scope="col">Price</th></tr></thead>'
+                '<h2>Books at a glance</h2><table><caption>Puzzle books, status and prices</caption>'
+                '<thead><tr><th scope="col">Book</th><th scope="col">Imprint</th><th scope="col">Status</th><th scope="col">Price</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table>')
-        coll = {"@type": "CollectionPage", "name": "All Bright Orbit products", "url": page_url(self.base, "products/"),
+        coll = {"@type": "CollectionPage", "name": "Large-print puzzle packs and books", "url": page_url(self.base, "products/"),
                 "hasPart": [{"@id": page_url(self.base, self.product_path(p["slug"])) + ("#product" if p["kind"] == "digital" else "#book")} for p in self.products]}
-        self.write("products/", body, "All products | Bright Orbit",
-                   "Every Bright Orbit product with its status and price: large-print sudoku, word search and variety puzzle books, a kids' science activity book and a Claude Code skill pack.",
+        self.write("products/", body, "Large-print puzzle packs and books | Bright Orbit Puzzles",
+                   "Bright Orbit Puzzles products with status and prices: large-print printable puzzle packs on Gumroad, and large-print "
+                   "sudoku, word search, variety and logic puzzle books coming to Amazon.",
                    1, [self.org(), self.crumbs_ld(crumbs), coll], current="products/")
 
     def price_text(self, p):
@@ -512,10 +587,10 @@ class Site:
         root1 = self.rel(1)
         crumbs = [("Home", ""), ("Guides", "guides/")]
         items = "".join(f'<li><a href="{root1}{self.guide_path(g["slug"])}">{esc(g["title"])}</a><br>{esc(g["description"])}</li>' for g in self.guides)
-        self.write("guides/", self.crumbs_html(crumbs, root1) + f"<h1>Guides</h1><p>Practical, sourced guides for the people who buy our products.</p><ul>{items}</ul>",
-                   "Guides | Bright Orbit", "Sourced guides on large-print puzzle books, kids' science activity books and fact-checking explainer videos.",
+        self.write("guides/", self.crumbs_html(crumbs, root1) + f"<h1>Guides</h1><p>Practical, sourced guides for people choosing large-print puzzles.</p><ul>{items}</ul>",
+                   "Guides | Bright Orbit Puzzles", "Sourced guides on large-print puzzles: what the point sizes mean, what counts as large print, and what to check before you buy.",
                    1, [self.org(), self.crumbs_ld(crumbs)], current="guides/")
-        for g in self.guides:
+        for g in self.all_guides:
             path = self.guide_path(g["slug"])
             url = page_url(self.base, path)
             root = self.rel(2)
@@ -523,11 +598,13 @@ class Site:
                 content = f.read()
             gc = crumbs + [(g["title"], path)]
             cites = "".join(f'<li><a href="{esc(c["url"])}" rel="noopener">{esc(c["name"])}</a></li>' for c in g["citations"])
-            prods = "".join(f'<li><a href="{root}{self.product_path(s)}">{esc(self.by_slug[s]["short_name"])}</a> ({esc(status_label(self.by_slug[s]))})</li>' for s in g["products"])
+            # a listed guide links only to listed products; an unlisted guide keeps its own products
+            gprods = [s for s in g["products"] if listed(self.by_slug[s]) or not listed(g)]
+            prods = "".join(f'<li><a href="{root}{self.product_path(s)}">{esc(self.by_slug[s]["short_name"])}</a> ({esc(status_label(self.by_slug[s]))})</li>' for s in gprods)
             body = (self.crumbs_html(gc, root) + f'<article><p class="kicker">Guide &middot; published {esc(g["published"])}, updated {self.today}</p>'
                     f'<h1>{esc(g["title"])}</h1>{content}'
                     f'<h2>Sources</h2><ul class="sources">{cites}</ul>'
-                    f'<h2>Related products</h2><ul>{prods}</ul></article>')
+                    + (f'<h2>Related products</h2><ul>{prods}</ul>' if prods else "") + '</article>')
             article = {
                 "@type": "Article", "@id": url + "#article", "headline": g["title"], "description": g["description"],
                 "datePublished": g["published"], "dateModified": self.today, "inLanguage": "en",
@@ -536,7 +613,8 @@ class Site:
                 "citation": [{"@type": "CreativeWork", "name": c["name"], "url": c["url"]} for c in g["citations"]],
             }
             self.write(path, body, f'{g["title"]} | Bright Orbit', g["description"], 2,
-                       [self.org(), self.crumbs_ld(gc), article], og_type="article", current="guides/")
+                       [self.org(), self.crumbs_ld(gc), article], og_type="article", current="guides/",
+                       noindex=not listed(g))
 
     # -- redirects for renamed products (data: "former_slugs" on a product)
     def build_redirect(self, old_slug, p):
@@ -642,13 +720,13 @@ class Site:
                 + f'<h2>Printing for a group?</h2><p>Activity directors, caregivers and group leaders: see <a href="{root1}activity-directors/">Large-print puzzles for activity directors</a> '
                   'for a 15-minute puzzle hour plan, the Group license on our printable packs and step-by-step tips for printing a set of puzzles for a group.</p>')
         hub_desc = ("Large print printable puzzles for seniors and adults, with answers: bird word searches, daily and hard sudoku, "
-                    "mystery logic grid puzzles, a cryptogram and a kids' science experiment.")
+                    "mystery logic grid puzzles and a cryptogram.")
         coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "description": hub_desc,
                 "url": page_url(self.base, "printables/"),
                 "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
         self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)", hub_desc,
                    1, [self.org(), self.crumbs_ld(crumbs), coll], current="printables/")
-        for x in self.printables:
+        for x in self.all_printables:
             self.build_printable(x)
 
     def build_printable(self, x):
@@ -691,7 +769,7 @@ class Site:
                 "associatedMedia": {"@type": "MediaObject", "contentUrl": self.base + "/printables/" + x["pdf"], "encodingFormat": "application/pdf"}}
         self.write(path, body, x.get("seo_title") or f'{x["title"]} | Printable | Bright Orbit', x["description"], 2,
                    [self.org(), self.crumbs_ld(crumbs), work], og_image=self.base + "/printables/" + x["images"][0]["src"],
-                   og_image_alt=x["images"][0]["alt"], current="printables/")
+                   og_image_alt=x["images"][0]["alt"], current="printables/", noindex=x not in self.printables)
         # answer page (kept out of search results so it doesn't compete with the puzzle page)
         a = x["answer"]
         aroot = self.rel(3)
@@ -739,8 +817,8 @@ class Site:
             content = f.read()
         about = {"@type": "AboutPage", "name": "About Bright Orbit", "url": page_url(self.base, "about/"),
                  "about": {"@id": self.base + "/#organization"}}
-        self.write("about/", self.crumbs_html(crumbs, root) + content, "About Bright Orbit | How our products are made",
-                   "Bright Orbit is a small independent publisher. Our puzzle books, kids' book and skill pack are made with AI assistance; here is how, and what we check.",
+        self.write("about/", self.crumbs_html(crumbs, root) + content, "About Bright Orbit Puzzles | How our puzzles are made",
+                   "Bright Orbit Puzzles is a small independent publisher of large-print puzzles. Our puzzles are made with AI assistance and checked by software; here is how, and what we check.",
                    1, [self.org(), self.crumbs_ld(crumbs), about], current="about/")
 
     def build_404(self):
@@ -787,7 +865,7 @@ class Site:
         s = self.s
         L = [f"# {s['name']}", "", f"> {s['description']}", "",
              f"Base URL: {self.base}/", "",
-             "Imprints: Bright Orbit Puzzles (puzzle books), Bright Orbit Books (children's books) and Bright Orbit (umbrella brand; publisher of the Gumroad skill pack).",
+             "Bright Orbit Puzzles makes large-print puzzles for adults 50 and over and for activity directors: printable puzzle packs sold on Gumroad, printable puzzle pages on this site, and large-print puzzle books coming to Amazon.",
              "All products are made with AI assistance. Puzzles are generated by seeded software and checked by separate solver programs.",
              "Status words used on this site: 'Submitted to Amazon, in review' and 'Launching soon' mean the book is not yet on sale; 'Coming soon' means it is still being prepared. No product has customer reviews or ratings yet.",
              f"Last updated: {self.today}.", "", "## Products", ""]
@@ -852,6 +930,84 @@ class Site:
         key = self.s["indexnow_key"]
         self.write_text(f"{key}.txt", key)
 
+    # -- static pages (static/*.html are copied as they are, then these markers are filled in)
+    VISITS_OFF = ('<li id="visits">The site has no sign-up forms, no cookies, no visit counter, no analytics and no advertising '
+                  'trackers.</li>')
+    VISITS_ON = ('<li>The site has no sign-up forms, no cookies and no advertising trackers.</li>'
+                 '<li id="visits">We count visits with GoatCounter, a visit counter that sets no cookies. For each page view it '
+                 'records the page address, the site you came from, and your browser type, screen size and country. It also '
+                 'counts clicks on our links to Gumroad and Amazon, so we can see which pages lead to the shops. Your IP address '
+                 'is used only to tell visits apart and find the country; GoatCounter does not store it. We see totals, not '
+                 'people. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted.</li>')
+
+    def finish_static_pages(self):
+        marker = "<!--@@visit-counting@@-->"
+        for dp, _, fns in os.walk(self.out):
+            for fn in fns:
+                if not fn.endswith(".html"):
+                    continue
+                full = os.path.join(dp, fn)
+                with open(full, encoding="utf-8") as f:
+                    raw = f.read()
+                if marker in raw:
+                    raw = raw.replace(marker, self.VISITS_ON if self.gc_code else self.VISITS_OFF)
+                    with open(full, "w", encoding="utf-8", newline="\n") as f:
+                        f.write(raw)
+
+    # -- visit counter (GoatCounter). Nothing at all is added unless site.goatcounter holds a site code.
+    STORE_LINK = re.compile(r'<a\s[^>]*\bhref="(https://(?:[a-z0-9-]+\.)?(?:gumroad\.com|amazon\.com|amzn\.to)/[^"]*)"[^>]*>', re.I)
+
+    def counter_snippet(self):
+        return ('<!-- Visit counter: GoatCounter, no cookies. What it counts: privacy.html#visits -->\n'
+                '<script>window.goatcounter={no_onload:navigator.doNotTrack==="1"||window.doNotTrack==="1"'
+                '||navigator.globalPrivacyControl===true}</script>\n'
+                f'<script data-goatcounter="https://{self.gc_code}.goatcounter.com/count" async '
+                'src="https://gc.zgo.at/count.js"></script>\n')
+
+    @staticmethod
+    def click_name(url):
+        """Event name for a click on a shop link: gumroad-<product> or amazon-<ASIN>."""
+        u = re.sub(r"[?#].*$", "", url)
+        if "gumroad.com" in u:
+            m = re.search(r"/l/([A-Za-z0-9_-]+)", u)
+            return "gumroad-" + (m.group(1) if m else "store")
+        m = re.search(r"/dp/([A-Z0-9]{10})", u)
+        return "amazon-" + (m.group(1) if m else "link")
+
+    def add_visit_counter(self):
+        if not self.gc_code:
+            return 0
+        tagged = 0
+        for dp, _, fns in os.walk(self.out):
+            for fn in fns:
+                if not fn.endswith(".html"):
+                    continue
+                full = os.path.join(dp, fn)
+                rel = os.path.relpath(full, self.out).replace(os.sep, "/")
+                if rel.startswith("google") and "/" not in rel:
+                    continue        # Search Console verification file, not a page
+                with open(full, encoding="utf-8") as f:
+                    raw = f.read()
+                if 'http-equiv="refresh"' in raw or "</body>" not in raw:
+                    continue        # redirect pages for renamed products: the page they send you to is counted
+                page = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+
+                def tag(m, page=page):
+                    a = m.group(0)
+                    if "data-goatcounter-click" in a:
+                        return a
+                    name = self.click_name(m.group(1))
+                    shop = "Gumroad" if name.startswith("gumroad") else "Amazon"
+                    return (a[:-1] + f' data-goatcounter-click="{esc(name)}" data-goatcounter-title="{shop} link: '
+                            f'{esc(name.split("-", 1)[1])}" data-goatcounter-referrer="{esc(page)}">')
+                raw = self.STORE_LINK.sub(tag, raw)
+                i = raw.rfind("</body>")
+                raw = raw[:i] + self.counter_snippet() + raw[i:]
+                with open(full, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(raw)
+                tagged += 1
+        return tagged
+
     # -- main
     def build(self):
         if os.path.isdir(self.out):
@@ -867,7 +1023,7 @@ class Site:
             self.write_text("CNAME", self.s["custom_domain"] + "\n")
         self.build_home()
         self.build_products_index()
-        for p in self.products:
+        for p in self.all_products:
             self.build_product(p)
             for old in p.get("former_slugs", []):
                 self.build_redirect(old, p)
@@ -880,8 +1036,14 @@ class Site:
         self.build_robots()
         self.build_llms()
         self.build_indexnow_key()
+        self.finish_static_pages()
+        tagged = self.add_visit_counter()
         print(f"Built {len(self.pages)} indexable pages + 404 into {self.out}")
         print(f"Base URL: {self.base}")
+        if self.gc_code:
+            print(f"Visit counter ON: GoatCounter site code '{self.gc_code}', tag on {tagged} pages")
+        else:
+            print("Visit counter OFF (no GoatCounter code set): no counting script on any page")
         if "REPLACE-ME" in self.base:
             print("WARNING: base_url is still the placeholder. Run: py build.py --base-url https://<final-domain>")
 
@@ -892,6 +1054,8 @@ def main():
     ap.add_argument("--set", nargs="+", action="append", default=[], metavar=("SLUG", "KEY=VALUE"),
                     help="set fields on a product (or 'site') and save, e.g. --set <slug> asin=B0... amazon_url=https://...")
     ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--no-save", action="store_true",
+                    help="apply --set / --base-url for this build only; do not write them to data/products.json")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="date used for lastmod/updated")
     args = ap.parse_args()
 
@@ -907,7 +1071,9 @@ def main():
         data["site"]["indexnow_key"] = secrets.token_hex(16)
         changed = True
         print("Generated a new IndexNow key.")
-    if changed:
+    if changed and args.no_save:
+        print("--no-save: settings used for this build only; data/products.json not changed")
+    elif changed:
         save(data)
     Site(data, args.out, args.date).build()
 

@@ -10,11 +10,20 @@ Checks:
   4. Banned words in visible text, attributes and the .txt files: bestselling, #1, best, free, dementia,
      memory, brain, guarantee, and the owner's real name(s).
   5. No hidden-text CSS and no text addressed to AI models.
+  6. Visit counter: with a GoatCounter code set (site.goatcounter), every page carries exactly one counter tag
+     with the right address, the Do Not Track switch, and a click event on every Gumroad/Amazon link, and the
+     privacy page says what is counted. With no code set, no page has any counting or analytics script.
+  7. Listings: indexable pages never link to unlisted products, guides or printables, or to claude-code.html
+     (which must be noindex); sitemap.xml and llms*.txt leave them out; Gumroad links use the store address;
+     Amazon links are only the live amazon_url values; no TikTok or X links.
+
+  py check.py --out <folder> --goatcounter <code>    check another build folder (e.g. a test build with a dummy code)
 
 The owner's name is never stored in this (public) repo. Pass it at run time:
   $env:OWNER_NAMES = "First Last"; py check.py      (PowerShell)
 or put one name per line in .private/owner-names.txt (git-ignored).
 """
+import argparse
 import html
 import json
 import os
@@ -28,6 +37,29 @@ OUT = os.path.join(HERE, "docs")
 with open(os.path.join(HERE, "data", "products.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 BASE = DATA["site"]["base_url"].rstrip("/")
+PRINTABLES_FILE = os.path.join(HERE, "data", "printables.json")
+PRINTABLES = []
+if os.path.exists(PRINTABLES_FILE):
+    with open(PRINTABLES_FILE, encoding="utf-8") as f:
+        PRINTABLES = json.load(f)["printables"]
+
+TRACKERS = [r"goatcounter", r"gc\.zgo\.at", r"googletagmanager", r"google-analytics", r"\bgtag\(", r"plausible\.io",
+            r"umami", r"cloudflareinsights", r"static\.cloudflareinsights", r"matomo", r"clarity\.ms", r"hotjar",
+            r"simpleanalytics", r"statcounter", r"counter\.dev", r"connect\.facebook\.net", r"\bfbq\("]
+STORE = "https://brightorbitpuzzles.gumroad.com/l/"
+
+
+def listed(x):
+    return x.get("listed", True) is not False
+
+
+def unlisted_paths():
+    """Site paths (relative, ending in /) of products, guides and printables that are not listed."""
+    by_slug = {p["slug"]: p for p in DATA["products"]}
+    paths = {f"products/{p['slug']}/" for p in DATA["products"] if not listed(p)}
+    paths |= {f"guides/{g['slug']}/" for g in DATA["guides"] if not listed(g)}
+    paths |= {f"printables/{x['slug']}/" for x in PRINTABLES if not listed(by_slug[x["book"]["slug"]])}
+    return paths
 
 BANNED = [r"\bbestsell\w*", r"#1\b", r"\bbest\b", r"\bfree\b", r"\bdementia\b", r"\bmemory\b",
           r"\bbrain\w*", r"\bguarantee\w*"]
@@ -131,7 +163,54 @@ def walk_nodes(node):
             yield from walk_nodes(v)
 
 
+def goatcounter_code(value):
+    v = (value or "").strip().lower()
+    m = re.match(r"^(?:https?://)?([a-z0-9-]+)\.goatcounter\.com(?:/count)?/?$", v)
+    return m.group(1) if m else v
+
+
+def check_counter(rel, raw, code, errors):
+    """Check 6 for one HTML page. Returns 1 if the page carries the counter tag."""
+    is_redirect = 'http-equiv="refresh"' in raw
+    if not code or is_redirect:
+        for t in TRACKERS:
+            m = re.search(t, raw, re.I)
+            if m:
+                why = "redirect page" if code else "no GoatCounter code is set"
+                errors.append(f"{rel}: counting/analytics code '{m.group(0)}' found, but {why}")
+        return 0
+    tags = re.findall(r"<script\b[^>]*\bdata-goatcounter=[^>]*>", raw)
+    want = f'data-goatcounter="https://{code}.goatcounter.com/count"'
+    if len(tags) != 1:
+        errors.append(f"{rel}: expected 1 GoatCounter tag, found {len(tags)}")
+        return 0
+    t = tags[0]
+    for need in (want, 'src="https://gc.zgo.at/count.js"', " async"):
+        if need not in t:
+            errors.append(f"{rel}: GoatCounter tag lacks {need}: {t}")
+    dnt = raw.find("window.goatcounter={no_onload:navigator.doNotTrack")
+    if dnt < 0 or dnt > raw.find(t) or "globalPrivacyControl" not in raw:
+        errors.append(f"{rel}: Do Not Track / Global Privacy Control switch missing or after the counter tag")
+    if raw.find(t) > raw.rfind("</body>") or raw.find(t) < raw.find("<body"):
+        errors.append(f"{rel}: GoatCounter tag is not inside <body>")
+    for a in re.findall(r'<a\s[^>]*href="https://[^"]*(?:gumroad\.com|amazon\.com|amzn\.to)[^"]*"[^>]*>', raw):
+        if not re.search(r'data-goatcounter-click="(gumroad|amazon)-[A-Za-z0-9_-]+"', a) or "data-goatcounter-referrer=" not in a:
+            errors.append(f"{rel}: shop link without a click event: {a[:120]}")
+    return 1
+
+
 def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=OUT, help="built site folder to check (default: docs/)")
+    ap.add_argument("--goatcounter", default=None,
+                    help="GoatCounter code the build used (default: site.goatcounter in data/products.json)")
+    args = ap.parse_args()
+    OUT = os.path.abspath(args.out)
+    code = goatcounter_code(args.goatcounter if args.goatcounter is not None else DATA["site"].get("goatcounter", ""))
+    hidden = unlisted_paths()
+    amazon_ok = {p["amazon_url"] for p in DATA["products"] if p.get("amazon_url")}
+    n_counter = n_counter_pages = 0
     errors, warnings = [], []
     names = owner_names()
     if not names:
@@ -220,6 +299,36 @@ def main():
             m = r.search(visible)
             if m:
                 errors.append(f"{rel}: text addressed to AI models: {m.group(0)}")
+        # 6. visit counter
+        n_counter_pages += 1
+        n_counter += check_counter(rel, raw, code, errors)
+        # 7. listings
+        relp = rel.replace(os.sep, "/")
+        indexable = "noindex" not in p.meta.get("robots", "")
+        if relp == "claude-code.html" and indexable:
+            errors.append("claude-code.html: must be noindex (reachable by direct link only)")
+        for href in p.links:
+            h = href.split("#")[0]
+            if re.search(r"(^|//)(www\.)?(tiktok\.com|x\.com|twitter\.com)/", h):
+                errors.append(f"{rel}: link to a platform we don't use: {href}")
+            if "gumroad.com" in h and not h.startswith(STORE):
+                errors.append(f"{rel}: Gumroad link not on the store address {STORE}<slug>: {href}")
+            if re.search(r"(amazon\.com|amzn\.to)/", h) and h not in amazon_ok:
+                errors.append(f"{rel}: Amazon link that is not a live book's amazon_url: {href}")
+            target = resolve(path, href)
+            if target is None:
+                continue
+            trel = os.path.relpath(target, OUT).replace(os.sep, "/")
+            if trel == "claude-code.html" and relp != "claude-code.html":
+                errors.append(f"{rel}: links to claude-code.html (it must be reachable by direct link only)")
+            tpath = trel[:-len("index.html")] if trel.endswith("index.html") else trel
+            if indexable and any(tpath == u or tpath.startswith(u) for u in hidden) and not relp.startswith(tpath):
+                errors.append(f"{rel}: listed page links to an unlisted page: {href}")
+        if relp == "privacy.html":
+            if "@@visit-counting@@" in raw or 'id="visits"' not in raw:
+                errors.append("privacy.html: visit-counting statement missing")
+            elif bool(code) != ("GoatCounter" in raw):
+                errors.append("privacy.html: visit-counting statement does not match whether the counter is on")
 
     for path in sorted(txt_files):
         rel = os.path.relpath(path, OUT)
@@ -237,6 +346,10 @@ def main():
             m = r.search(raw)
             if m:
                 errors.append(f"{rel}: text addressed to AI models: {m.group(0)}")
+        if rel.endswith(("sitemap.xml", "llms.txt", "llms-full.txt")):
+            for u in sorted(hidden) + ["claude-code.html"]:
+                if f"{BASE}/{u}" in raw:
+                    errors.append(f"{rel}: lists an unlisted page {BASE}/{u}")
         if rel.endswith("sitemap.xml"):
             import xml.dom.minidom
             try:
@@ -251,6 +364,12 @@ def main():
 
     print(f"Pages: {len(html_files)}  internal links checked: {n_links}  JSON-LD blocks parsed: {n_ld}")
     print(f"Owner-name terms checked: {len(names)}")
+    if code:
+        print(f"Visit counter: ON (GoatCounter '{code}'): tag found on {n_counter} of {n_counter_pages} pages "
+              "(redirect pages excluded)")
+    else:
+        print(f"Visit counter: OFF: no counting or analytics script on any of {n_counter_pages} pages")
+    print(f"Unlisted pages kept out of listings: {len(hidden)} (+ claude-code.html)")
     for w in warnings:
         print("WARN ", w)
     for e in errors:

@@ -1,0 +1,1115 @@
+{
+ "generated": "2026-12-09",
+ "tool": "site/tools/check_ws_directions.py",
+ "summary": {
+  "pages_checked": 4,
+  "book_pages_checked": 1,
+  "claims_checked": 134,
+  "fails": [],
+  "result": "PASS"
+ },
+ "table": [
+  {
+   "page": "printables/winter-birds-large-print-word-search/",
+   "claimed": [
+    "Never backwards.",
+    "Words read forward: across, down, and a few diagonals."
+   ],
+   "actual": "across x4, down x7, diagonally down-right x1; backwards: no; diagonal: yes",
+   "result": "PASS"
+  },
+  {
+   "page": "printables/backyard-feeders-large-print-word-search/",
+   "claimed": [
+    "Words read forward, across or down, never backwards."
+   ],
+   "actual": "across x1, down x11; backwards: no; diagonal: no",
+   "result": "PASS"
+  },
+  {
+   "page": "printables/songbirds-large-print-word-search/",
+   "claimed": [
+    "Never backwards.",
+    "Words read forward: across, down, and a few diagonals."
+   ],
+   "actual": "across x7, down x2, diagonally down-right x3; backwards: no; diagonal: yes",
+   "result": "PASS"
+  },
+  {
+   "page": "printables/lovebirds-bird-sayings-large-print-word-search/",
+   "claimed": [
+    "Across, down, diagonal and backwards."
+   ],
+   "actual": "across x6, down x2, diagonally up-right x1, backwards (right to left) x6; backwards: yes; diagonal: yes",
+   "result": "PASS"
+  },
+  {
+   "page": "products/large-print-word-search-birds/",
+   "claimed": [
+    "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
+    "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+    "The first 20 puzzles have no backwards words."
+   ],
+   "actual": "level 1 (puzzles 1-20): 3 directions, no backwards; level 2 (puzzles 21-40): 6 directions; level 3 (puzzles 41-60): 8 directions; level 4 (puzzles 61-80): 8 directions; level 5 (puzzles 81-100): 8 directions; puzzles that use all 8 on their own: 4 of 100",
+   "result": "PASS"
+  }
+ ],
+ "pages": [
+  {
+   "page": "printables/winter-birds-large-print-word-search/",
+   "puzzle": 12,
+   "words": 12,
+   "claimed": [
+    "Never backwards.",
+    "Words read forward: across, down, and a few diagonals."
+   ],
+   "actual": "across x4, down x7, diagonally down-right x1; backwards: no; diagonal: yes",
+   "actual_dirs": [
+    "E",
+    "S",
+    "SE"
+   ],
+   "backwards": false,
+   "diagonal": true,
+   "placements_checked": 24,
+   "problems": [],
+   "claims": [
+    {
+     "source": "data/printables.json",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CHICKADEE: starts in row 1, column 1, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CROSSBILL: starts in row 3, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "FLOCK: starts in row 13, column 1, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "JUNCO: starts in row 12, column 5, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "NUTHATCH: starts in row 4, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "PINE SISKIN: starts in row 1, column 3, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "REDPOLL: starts in row 3, column 6, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SNOWFALL: starts in row 2, column 6, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SNOWY OWL: starts in row 13, column 6, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SUET CAKE: starts in row 3, column 3, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "TREE SPARROW: starts in row 3, column 9, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "WAXWING: starts in row 6, column 4, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/index.html (text)",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/index.html (text)",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "CHICKADEE: starts in row 1, column 1, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "CROSSBILL: starts in row 3, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "FLOCK: starts in row 13, column 1, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "JUNCO: starts in row 12, column 5, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "NUTHATCH: starts in row 4, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "PINE SISKIN: starts in row 1, column 3, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "REDPOLL: starts in row 3, column 6, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "SNOWFALL: starts in row 2, column 6, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "SNOWY OWL: starts in row 13, column 6, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "SUET CAKE: starts in row 3, column 3, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "TREE SPARROW: starts in row 3, column 9, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/winter-birds-large-print-word-search/answers/index.html (text)",
+     "text": "WAXWING: starts in row 6, column 4, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/winter-birds-large-print-word-search.pdf",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/winter-birds-large-print-word-search.pdf",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    }
+   ],
+   "result": "PASS"
+  },
+  {
+   "page": "printables/backyard-feeders-large-print-word-search/",
+   "puzzle": 1,
+   "words": 12,
+   "claimed": [
+    "Words read forward, across or down, never backwards."
+   ],
+   "actual": "across x1, down x11; backwards: no; diagonal: no",
+   "actual_dirs": [
+    "E",
+    "S"
+   ],
+   "backwards": false,
+   "diagonal": false,
+   "placements_checked": 24,
+   "problems": [],
+   "claims": [
+    {
+     "source": "data/printables.json",
+     "text": "Words read forward, across or down, never backwards.",
+     "tests": [
+      "no backwards words",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CARDINAL: starts in row 5, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CHICKADEE: starts in row 3, column 7, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "FEEDER: starts in row 5, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "GOLDFINCH: starts in row 4, column 8, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "HOUSE FINCH: starts in row 2, column 3, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "JUNCO: starts in row 9, column 10, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "MILLET: starts in row 6, column 5, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "NUTHATCH: starts in row 4, column 12, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SONG SPARROW: starts in row 1, column 6, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SUET: starts in row 1, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SUNFLOWER SEED: starts in row 1, column 13, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "THISTLE: starts in row 3, column 4, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/index.html (text)",
+     "text": "Words read forward, across or down, never backwards.",
+     "tests": [
+      "no backwards words",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "CARDINAL: starts in row 5, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "CHICKADEE: starts in row 3, column 7, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "FEEDER: starts in row 5, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "GOLDFINCH: starts in row 4, column 8, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "HOUSE FINCH: starts in row 2, column 3, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "JUNCO: starts in row 9, column 10, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "MILLET: starts in row 6, column 5, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "NUTHATCH: starts in row 4, column 12, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "SONG SPARROW: starts in row 1, column 6, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "SUET: starts in row 1, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "SUNFLOWER SEED: starts in row 1, column 13, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/backyard-feeders-large-print-word-search/answers/index.html (text)",
+     "text": "THISTLE: starts in row 3, column 4, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/backyard-feeders-large-print-word-search.pdf",
+     "text": "Words read forward, across or down, never backwards.",
+     "tests": [
+      "no backwards words",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    }
+   ],
+   "result": "PASS"
+  },
+  {
+   "page": "printables/songbirds-large-print-word-search/",
+   "puzzle": 2,
+   "words": 12,
+   "claimed": [
+    "Never backwards.",
+    "Words read forward: across, down, and a few diagonals."
+   ],
+   "actual": "across x7, down x2, diagonally down-right x3; backwards: no; diagonal: yes",
+   "actual_dirs": [
+    "E",
+    "S",
+    "SE"
+   ],
+   "backwards": false,
+   "diagonal": true,
+   "placements_checked": 24,
+   "problems": [],
+   "claims": [
+    {
+     "source": "data/printables.json",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "BLUEBIRD: starts in row 1, column 2, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "FINCH: starts in row 3, column 9, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "LARK: starts in row 12, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "MOCKINGBIRD: starts in row 1, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "PIPIT: starts in row 5, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "ROBIN: starts in row 10, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "TANAGER: starts in row 6, column 5, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "THRASHER: starts in row 3, column 3, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "THRUSH: starts in row 13, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "VIREO: starts in row 13, column 8, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "WARBLER: starts in row 11, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "WREN: starts in row 2, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/index.html (text)",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/index.html (text)",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "BLUEBIRD: starts in row 1, column 2, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "FINCH: starts in row 3, column 9, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "LARK: starts in row 12, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "MOCKINGBIRD: starts in row 1, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "PIPIT: starts in row 5, column 11, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "ROBIN: starts in row 10, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "TANAGER: starts in row 6, column 5, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "THRASHER: starts in row 3, column 3, and reads diagonally down to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "THRUSH: starts in row 13, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "VIREO: starts in row 13, column 8, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "WARBLER: starts in row 11, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/songbirds-large-print-word-search/answers/index.html (text)",
+     "text": "WREN: starts in row 2, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/songbirds-large-print-word-search.pdf",
+     "text": "Words read forward: across, down, and a few diagonals.",
+     "tests": [
+      "no backwards words",
+      "uses 'diagonals'",
+      "uses 'across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/songbirds-large-print-word-search.pdf",
+     "text": "Never backwards.",
+     "tests": [
+      "no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    }
+   ],
+   "result": "PASS"
+  },
+  {
+   "page": "printables/lovebirds-bird-sayings-large-print-word-search/",
+   "puzzle": 64,
+   "words": 15,
+   "claimed": [
+    "Across, down, diagonal and backwards."
+   ],
+   "actual": "across x6, down x2, diagonally up-right x1, backwards (right to left) x6; backwards: yes; diagonal: yes",
+   "actual_dirs": [
+    "E",
+    "S",
+    "NE",
+    "W"
+   ],
+   "backwards": true,
+   "diagonal": true,
+   "placements_checked": 30,
+   "problems": [],
+   "claims": [
+    {
+     "source": "data/printables.json",
+     "text": "Across, down, diagonal and backwards.",
+     "tests": [
+      "uses 'diagonal'",
+      "uses 'backwards'",
+      "uses 'Across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "BIRDBRAIN: starts in row 2, column 10, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "BIRD'S EYE: starts in row 1, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CROW'S FEET: starts in row 3, column 12, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "CUCKOO: starts in row 5, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "EARLY BIRD: starts in row 9, column 5, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "EMPTY NEST: starts in row 6, column 13, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "LAME DUCK: starts in row 6, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "LOVEBIRDS: starts in row 13, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "NEST EGG: starts in row 4, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "NIGHT OWL: starts in row 10, column 12, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "PECKING ORDER: starts in row 1, column 1, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "RULE THE ROOST: starts in row 12, column 1, and reads diagonally up to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SITTING DUCK: starts in row 8, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "SWAN SONG: starts in row 11, column 10, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/printables.json answer list",
+     "text": "WILD GOOSE: starts in row 12, column 11, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/index.html (text)",
+     "text": "Across, down, diagonal and backwards.",
+     "tests": [
+      "uses 'diagonal'",
+      "uses 'backwards'",
+      "uses 'Across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "BIRDBRAIN: starts in row 2, column 10, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "BIRD'S EYE: starts in row 1, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "CROW'S FEET: starts in row 3, column 12, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "CUCKOO: starts in row 5, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "EARLY BIRD: starts in row 9, column 5, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "EMPTY NEST: starts in row 6, column 13, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "LAME DUCK: starts in row 6, column 2, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "LOVEBIRDS: starts in row 13, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "NEST EGG: starts in row 4, column 2, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "NIGHT OWL: starts in row 10, column 12, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "PECKING ORDER: starts in row 1, column 1, and reads down.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "RULE THE ROOST: starts in row 12, column 1, and reads diagonally up to the right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "SITTING DUCK: starts in row 8, column 3, and reads across, left to right.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "SWAN SONG: starts in row 11, column 10, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/printables/lovebirds-bird-sayings-large-print-word-search/answers/index.html (text)",
+     "text": "WILD GOOSE: starts in row 12, column 11, and reads backwards, right to left.",
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "static/printables/lovebirds-bird-sayings-large-print-word-search.pdf",
+     "text": "Across, down, diagonal and backwards.",
+     "tests": [
+      "uses 'diagonal'",
+      "uses 'backwards'",
+      "uses 'Across'",
+      "uses 'down'",
+      "no other directions than listed"
+     ],
+     "result": "PASS",
+     "why": []
+    }
+   ],
+   "result": "PASS"
+  }
+ ],
+ "book": [
+  {
+   "page": "products/large-print-word-search-birds/",
+   "puzzles": 100,
+   "claimed": [
+    "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
+    "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+    "The first 20 puzzles have no backwards words."
+   ],
+   "actual": "level 1 (puzzles 1-20): 3 directions, no backwards; level 2 (puzzles 21-40): 6 directions; level 3 (puzzles 41-60): 8 directions; level 4 (puzzles 61-80): 8 directions; level 5 (puzzles 81-100): 8 directions; puzzles that use all 8 on their own: 4 of 100",
+   "problems": [],
+   "claims": [
+    {
+     "source": "data/products.json (large-print-word-search-birds)",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/products.json (large-print-word-search-birds)",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/products.json (large-print-word-search-birds)",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "data/products.json (large-print-word-search-birds)",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (text)",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (text)",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (text)",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (text)",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (json-ld)",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/products/large-print-word-search-birds/index.html (json-ld)",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/llms-full.txt",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/llms-full.txt",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/llms-full.txt",
+     "text": "The first 20 puzzles have no backwards words.",
+     "tests": [
+      "puzzles 1-20 have no backwards words"
+     ],
+     "result": "PASS",
+     "why": []
+    },
+    {
+     "source": "docs/llms-full.txt",
+     "text": "From puzzle 21 on, backwards and diagonal words turn up more often at each level, and puzzles 41 to 100 use all eight directions between them.",
+     "tests": [
+      "puzzles 41-100 together use all 8 directions",
+      "backwards/diagonal start at puzzle 21 and rise every level"
+     ],
+     "result": "PASS",
+     "why": []
+    }
+   ],
+   "result": "PASS"
+  }
+ ],
+ "other_pages_to_review": [],
+ "notes": []
+}

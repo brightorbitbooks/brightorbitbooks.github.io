@@ -78,14 +78,16 @@ html,body{{margin:0;width:512px;height:512px;overflow:hidden}} svg{{width:512px;
 </style></head><body>{BRAND_SVG}</body></html>"""
     print("logo", shoot(logo, os.path.join(OUT, "logo.png"), 512, 512))
     og = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B2545;font-family:Arial,Helvetica,sans-serif;color:#fff}}
-.band{{position:absolute;left:0;top:360px;width:1200px;height:110px;background:#FFD23F;color:#000;font-weight:900;
-font-size:46px;line-height:110px;text-align:center;letter-spacing:.04em}}
-h1{{position:absolute;left:80px;top:110px;margin:0;font-size:120px;font-weight:900;color:#FFD23F}}
-p{{position:absolute;left:84px;top:255px;margin:0;font-size:38px;font-weight:700}}
-svg{{position:absolute;right:80px;top:80px;width:200px;height:200px}}
-</style></head><body><h1>Bright Orbit</h1><p>Puzzle books, a kids' science book and creator tools</p>
-{BRAND_SVG}<div class="band">LARGE PRINT PUZZLES &bull; KIDS' SCIENCE &bull; SKILL PACK</div></body></html>"""
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B2545;font-family:Roboto,Arial,sans-serif;color:#fff}}
+.band{{position:absolute;left:0;top:380px;width:1200px;height:110px;background:#FFD23F;color:#000;font-weight:700;
+font-size:44px;line-height:110px;text-align:center;letter-spacing:.03em}}
+h1{{position:absolute;left:80px;top:96px;margin:0;font-size:104px;font-weight:700;color:#FFD23F;line-height:1.1}}
+p{{position:absolute;left:84px;top:236px;margin:0;font-size:40px;font-weight:700;width:820px;line-height:1.3}}
+.foot{{position:absolute;left:0;top:520px;width:1200px;text-align:center;font-size:32px;font-weight:400;color:#fff}}
+svg{{position:absolute;right:70px;top:80px;width:200px;height:200px}}
+</style></head><body><h1>Bright Orbit</h1><p>Large-print puzzles for adults</p>
+{BRAND_SVG}<div class="band">WORD SEARCH &bull; SUDOKU &bull; LOGIC &bull; CRYPTOGRAM</div>
+<div class="foot">Printable puzzle packs and books, with every answer</div></body></html>"""
     print("og", shoot(og, os.path.join(OUT, "og-default.png"), 1200, 630))
     with open(os.path.join(HERE, "static", "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(BRAND_SVG)
