@@ -47,8 +47,6 @@ Q: Is it suitable for someone new to sudoku?
 A: Yes. There is a how-to-play page, a plain-English guide to the levels, and the first 100 puzzles are Easy, gentlest first.
 Q: Are the solutions included?
 A: Yes. All 200 solutions are at the back, four per page in 18-point numbers, and every puzzle page shows the page its solution is on.
-Q: Was AI used to make this book?
-A: Yes. The front matter, cover copy and cover design were made with AI assistance (Claude, by Anthropic). The puzzles come from a seeded computer program and were verified by independent solver programs.
 
 ## Large Print Word Search for Adults: Garden & Backyard Birds
 
@@ -91,8 +89,6 @@ Q: Which birds are in it?
 A: Garden and backyard birds and their habitats: feeder birds such as cardinals, chickadees and bluebirds, plus owls, hummingbirds, woodpeckers, herons, shorebirds, swans, geese and cranes, with pages on nests, eggs and bird songs.
 Q: Are the answers included?
 A: Yes. Solutions are at the back, four per page, with every word circled and printed at 18-point or larger.
-Q: Was AI used to make this book?
-A: Yes. The word lists, themes and book text were written with AI assistance, the bird illustration is original artwork drawn by AI-written code, and a software generator placed and checked every word.
 
 ## Large Print Sudoku for Adults
 

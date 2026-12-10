@@ -134,10 +134,6 @@
         [
           "Are the solutions included?",
           "Yes. All 200 solutions are at the back, four per page in 18-point numbers, and every puzzle page shows the page its solution is on."
-        ],
-        [
-          "Was AI used to make this book?",
-          "Yes. The front matter, cover copy and cover design were made with AI assistance (Claude, by Anthropic). The puzzles come from a seeded computer program and were verified by independent solver programs."
         ]
       ],
       "list_price": "13.99",
@@ -237,10 +233,6 @@
         [
           "Does it work for homeschool or the classroom?",
           "Each chapter stands alone and includes a \"Big question to think about\", so it fits a single lesson or a rainy afternoon. It is a supplementary activity book, not a full curriculum."
-        ],
-        [
-          "Was AI used to make this book?",
-          "Yes. The text was drafted and the illustrations (Orbo, Bit, coloring art and puzzles) were generated with AI tools and code, then reviewed and edited. The copyright page says \"Created with AI assistance.\""
         ]
       ],
       "list_price": "9.99",
@@ -334,10 +326,6 @@
         [
           "Are the answers included?",
           "Yes. Solutions are at the back, four per page, with every word circled and printed at 18-point or larger."
-        ],
-        [
-          "Was AI used to make this book?",
-          "Yes. The word lists, themes and book text were written with AI assistance, the bird illustration is original artwork drawn by AI-written code, and a software generator placed and checked every word."
         ]
       ],
       "list_price": "13.99",
@@ -682,10 +670,6 @@
         [
           "Can I get a refund?",
           "Yes. Gumroad offers a 30-day refund on this product, for example if it doesn't install or doesn't fit your workflow."
-        ],
-        [
-          "Was it made with AI?",
-          "Yes. The skills and documentation were written with Claude (Anthropic). Bright Orbit is not affiliated with or endorsed by Anthropic."
         ]
       ],
       "offers": [
