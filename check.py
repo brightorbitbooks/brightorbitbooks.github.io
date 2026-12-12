@@ -21,6 +21,7 @@ Checks:
      word search words sit at their recorded cells and occur exactly once in the grid; each sudoku has a
      valid solution that matches its givens and is the only solution (solver); the cryptogram's key is one
      letter for one letter and turns the code into the saying; the logic answer matches the answer table.
+     The home page's embedded puzzles are checked the same way.
      Banned words are also checked in the site's .js files.
   CSS may hide things only inside @media print (controls that must not print) and with the [hidden] rule.
 
@@ -410,6 +411,7 @@ def main():
     n_links = n_ld = 0
     by_slug_p = {x["slug"]: x for x in PRINTABLES}
     n_play = 0
+    n_home = 0
     play_kinds = {}
     for path in sorted(html_files):
         rel = os.path.relpath(path, OUT)
@@ -524,6 +526,21 @@ def main():
                     errors.append(f"{rel}: no Show the answer reveal")
             elif pm:
                 errors.append(f"{rel}: puzzle data on a page that is not a playable kind")
+        # 8b. the home page's puzzles (today's pick and the other kinds) are the same data
+        if relp == "index.html":
+            hm = re.search(r'<script type="application/json" id="home-data">(.*?)</script>', raw, re.S)
+            entries = json.loads(hm.group(1).replace("<\\/", "</")) if hm else []
+            listed_playable = {x["slug"] for x in PRINTABLES if x["category"] in PLAYABLE
+                               and f"printables/{x['slug']}/" not in hidden}
+            if {e["slug"] for e in entries} != listed_playable or 'id="play"' not in raw or 'play.js"' not in raw:
+                errors.append(f"{rel}: the home page does not carry every listed playable puzzle with its mount and play.js")
+            for e in entries:
+                x = by_slug_p.get(e["slug"])
+                if x:
+                    check_play(f"{rel}#{e['slug']}", x, e["data"], errors)
+                    if x["category"] == "logic" and e.get("intro") != detail(x, "The case", "p"):
+                        errors.append(f"{rel}#{e['slug']}: case story differs from the printable")
+            n_home = len(entries)
         if 'data-size' not in raw and relp not in ("404.html",) and "</body>" in raw and 'http-equiv="refresh"' not in raw:
             errors.append(f"{rel}: text-size setting not applied in <head>")
         if relp == "privacy.html":
@@ -587,6 +604,7 @@ def main():
     want = sum(1 for x in PRINTABLES if x["category"] in PLAYABLE)
     print(f"Play on screen: {n_play} of {want} playable printables checked against data/printables.json "
           f"({', '.join(f'{k} {v}' for k, v in sorted(play_kinds.items()))})")
+    print(f"Home page puzzles checked: {n_home}")
     if n_play != want:
         errors.append(f"play on screen: checked {n_play} pages, expected {want}")
     for w in warnings:
