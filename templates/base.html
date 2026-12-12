@@ -20,8 +20,10 @@ $verification
 <meta property="og:image:alt" content="$og_image_alt">
 $og_extra
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B2545">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}fonts/bo-text.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="${root}fonts/bo-wide.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
 <!-- Text size chosen with the Text size buttons (kept in this browser only; see privacy.html#on-your-device) -->
 <script>try{var s=localStorage.getItem("bo-text-size");if(s==="1"||s==="2")document.documentElement.setAttribute("data-size",s)}catch(e){}</script>
@@ -34,7 +36,6 @@ $jsonld
   <a class="brand" href="${root}"><img src="${root}images/logo.png" width="40" height="40" alt="Bright Orbit logo: a yellow planet with a white orbit ring on navy">Bright Orbit</a>
   <nav class="nav" aria-label="Main">$nav</nav>
  </div>
- <div class="band"><div class="wrap"><span class="band-text">$band</span></div></div>
 </header>
 <main id="main">
  <div class="wrap">
@@ -44,6 +45,7 @@ $body
 <footer>
  <div class="wrap">
   <p><strong>Bright Orbit Puzzles</strong> makes large-print puzzles for adults and for activity directors. See <a href="${root}about/">About</a> for how we make and check them.</p>
+  <p><a href="${root}printables/">Puzzles</a> &middot; <a href="${root}products/">Packs and books</a> &middot; <a href="${root}activity-directors/">Activity directors</a> &middot; <a href="${root}guides/">Guides</a></p>
   $follow
   <p>$trademarks</p>
   <p>Page updated $updated. <a href="${root}privacy.html">Privacy</a> &middot; <a href="${root}llms.txt">llms.txt</a> &middot; <a href="${root}sitemap.xml">Sitemap</a></p>

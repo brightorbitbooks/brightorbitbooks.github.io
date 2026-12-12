@@ -787,37 +787,41 @@
     {
       "name": "Large Print Printable Puzzles for Adults, Pack 1",
       "url": "https://brightorbitpuzzles.gumroad.com/l/large-print-printable-puzzles-1",
-      "image": "images/printable-pack-1.png",
+      "image": "images/printable-pack-1.jpg",
       "image_alt": "Large Print Printable Puzzles for Adults, Pack 1: a yellow band reading 90 puzzles above two real large-print puzzle pages, a word search and a sudoku.",
       "summary": "90 large-print puzzles to print at home, 15 each of word search, sudoku, word scramble, maze, number search and cryptogram. Every word and number is 18 point or larger, all answers are at the back, and you get US Letter and A4 PDFs. Home and Group licenses.",
       "price": [
         "Home license: $4.99",
         "Group license: $14.99"
       ],
-      "button": "Pack 1 on Gumroad"
+      "button": "Pack 1 on Gumroad",
+      "offer_heading": "90 large-print puzzles to print at home",
+      "offer": "Pack 1 has 15 each of word search, sudoku, word scramble, maze, number search and cryptogram, with every answer, as US Letter and A4 PDFs."
     },
     {
       "name": "Large Print Winter & Holiday Printable Puzzles for Adults",
       "url": "https://brightorbitpuzzles.gumroad.com/l/winter-large-print-puzzles",
-      "image": "images/printable-pack-winter.png",
+      "image": "images/printable-pack-winter.jpg",
       "image_alt": "Large Print Winter & Holiday Puzzles: an ice-blue band reading 60 puzzles above two real large-print puzzle pages, a winter word search and a sudoku, with snowflakes.",
       "summary": "60 large-print winter and holiday puzzles to print at home, 10 each of word search, sudoku, word scramble, maze, number search and cryptogram, with themes that run from December through February. Every word and number is 18 point or larger, all answers are at the back, and you get US Letter and A4 PDFs of 82 pages each. Home and Group licenses.",
       "price": [
         "Home license: $4.99",
         "Group license: $14.99"
       ],
-      "button": "Winter pack on Gumroad"
+      "button": "Winter pack on Gumroad",
+      "also": "Winter & Holiday pack, 60 puzzles"
     },
     {
       "name": "6-puzzle sample of Pack 1",
       "url": "https://brightorbitpuzzles.gumroad.com/l/large-print-puzzles-free-sample",
-      "image": "images/printable-pack-sample.png",
+      "image": "images/printable-pack-sample.jpg",
       "image_alt": "Six-puzzle sample of Large Print Printable Puzzles for Adults: a yellow band reading 6 puzzles above two real large-print puzzle pages, a word search and a sudoku.",
       "summary": "The first 6 puzzles of Pack 1, one of each kind, with answers and how-to-play pages, as US Letter and A4 PDFs. Pay what you want on Gumroad.",
       "price": [
         "Pay what you want"
       ],
-      "button": "6-puzzle sample on Gumroad"
+      "button": "6-puzzle sample on Gumroad",
+      "also": "6-puzzle sample, pay what you want"
     }
   ]
 }

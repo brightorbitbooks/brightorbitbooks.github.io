@@ -16,18 +16,22 @@
 
   /* ---- Text size: three sizes, remembered ---- */
   function textSize() {
-    var host = document.querySelector(".band .wrap");
+    var host = document.querySelector(".top .wrap");
     if (!host) { return; }
     var sizes = [["0", "Normal"], ["1", "Large"], ["2", "Largest"]];
     var box = make("div", "textsize");
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Text size");
-    box.appendChild(make("span", "textsize-label", "Text size:"));
+    var label = make("span", "textsize-label", "Text size");
+    label.setAttribute("aria-hidden", "true");
+    box.appendChild(label);
     var cur = get(SIZE_KEY);
     if (cur !== "1" && cur !== "2") { cur = "0"; }
     var buttons = sizes.map(function (s) {
-      var b = make("button", "", s[1]);
+      var b = make("button", "", "A");
       b.type = "button";
+      b.setAttribute("aria-label", s[1] + " text");
+      b.setAttribute("title", s[1] + " text");
       b.setAttribute("aria-pressed", String(s[0] === cur));
       b.addEventListener("click", function () { setSize(s[0]); });
       box.appendChild(b);
@@ -51,7 +55,7 @@
     var kinds = [], levels = [];
     cards.forEach(function (c) {
       var k = c.getAttribute("data-kind"), l = c.getAttribute("data-level");
-      var label = c.querySelector(".badge") ? c.querySelector(".badge").textContent : k;
+      var label = c.getAttribute("data-label") || k;
       if (!kinds.some(function (x) { return x[0] === k; })) { kinds.push([k, label]); }
       if (l && levels.indexOf(l) < 0) { levels.push(l); }
     });
