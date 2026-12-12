@@ -165,6 +165,11 @@ def status_label(p):
     return STATUS_LABELS[p["status"]]
 
 
+def shelf_name(p):
+    """A book's name under its cover on a shelf that already says large print."""
+    return p["short_name"].replace("Large Print ", "").replace(" for Adults", "")
+
+
 def image_rel(p):
     if p.get("cover_source") or p.get("image_source"):
         return f"images/{p['slug']}.png"
@@ -257,7 +262,8 @@ def glyph(x):
     d = x.get("data") or {}
     kind = x["category"]
     at = (10, 24, 38)
-    parts = ['<rect class="frame" x="1" y="1" width="46" height="46" rx="4"/>']
+    parts = ['<rect class="under" x="6" y="6" width="45" height="45" rx="5"/>',
+             '<rect class="frame" x="1" y="1" width="46" height="46" rx="4"/>']
     text = lambda cx, cy, ch: f'<text x="{cx}" y="{cy + 4}">{esc(ch)}</text>'
     if kind == "wordsearch":
         n = len(d["grid"])
@@ -270,6 +276,8 @@ def glyph(x):
         parts += [text(at[c], at[r], d["grid"][r0 + r][c0 + c]) for r in range(3) for c in range(3)]
     elif kind == "sudoku":
         grid = (d["puzzles"][0] if "puzzles" in d else d)["grid"]
+        first = next(i for i in (r * 9 + c for r in range(3) for c in range(3)) if grid[i] != ".")
+        parts.append(f'<rect class="mark" x="{at[first % 9] - 7}" y="{at[first // 9] - 7}" width="14" height="14" rx="2"/>')
         parts += [f'<line class="rule" x1="{v}" y1="2" x2="{v}" y2="46"/><line class="rule" x1="2" y1="{v}" x2="46" y2="{v}"/>'
                   for v in (17, 31)]
         parts += [text(at[c], at[r], grid[r * 9 + c]) for r in range(3) for c in range(3) if grid[r * 9 + c] != "."]
@@ -281,13 +289,20 @@ def glyph(x):
             parts.append(f'<line class="rule" x1="{at[i] - 5}" y1="28" x2="{at[i] + 5}" y2="28"/>' + text(at[i], 37, ch))
     elif kind == "logic":
         # an empty solving grid with a few marks; it shows nothing about any answer
+        # initials from this case's own grid, each list in ABC order, so nothing hints at the answer
+        rows = d["table"]
+        # guests down the side; along the top, the first other list whose entries start with letters
+        down = sorted(r[0] for r in rows)[:2]
+        others = (sorted(r[i] for r in rows)[:2] for i in range(1, len(rows[0])))
+        along = next((c for c in others if all(v[0].isalpha() for v in c)), down)
         parts.append('<rect class="mark" x="3" y="3" width="13" height="13"/>')
         parts += [f'<line class="rule" x1="{v}" y1="2" x2="{v}" y2="46"/><line class="rule" x1="2" y1="{v}" x2="46" y2="{v}"/>'
                   for v in (17, 31)]
-        parts += [text(at[0], at[0], "\u2713"), text(at[1], at[0], "\u2717"), text(at[0], at[1], "\u2717")]
+        parts += [text(at[0], at[i + 1], name[0].upper()) for i, name in enumerate(down)]
+        parts += [text(at[i + 1], at[0], item[0].upper()) for i, item in enumerate(along)]
     else:
         parts += [f'<line class="rule" x1="10" y1="{v}" x2="38" y2="{v}"/>' for v in at]
-    return f'<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{"".join(parts)}</svg>'
+    return f'<svg class="glyph k-{kind}" viewBox="0 0 52 52" aria-hidden="true" focusable="false">{"".join(parts)}</svg>'
 
 
 def short_title(x):
@@ -550,7 +565,7 @@ class Site:
     def shelf(self, items, root):
         return '<ul class="shelf">' + "".join(
             f'<li><a href="{root}{self.product_path(p["slug"])}">{self.cover_html(p, root, cls="")}'
-            f'<b class="t">{esc(p["short_name"])}</b><span>{esc(status_label(p))}</span></a></li>' for p in items) + "</ul>"
+            f'<b class="t">{esc(shelf_name(p))}</b><span class="st">{esc(status_label(p))}</span></a></li>' for p in items) + "</ul>"
 
     def buy_html(self, p):
         parts = []
@@ -702,7 +717,7 @@ class Site:
             self.stage_html(root)
             + self.offer_html(root)
             + self.index_html(root)
-            + (f'<section class="section"><h2>Puzzle books</h2>{self.shelf(books, root)}</section>' if books else "")
+            + (f'<section class="section"><h2>Large-print puzzle books</h2>{self.shelf(books, root)}</section>' if books else "")
             + '<section class="section"><h2>Running a puzzle hour?</h2>'
               f'<p><a href="{root}activity-directors/">A 15-minute session plan, the Home and Group licenses and printing tips</a>.</p>'
               f'<p>Our puzzles are made by software and every answer is checked by computer. <a href="{root}about/">How we make them</a>.</p>'
@@ -823,8 +838,10 @@ class Site:
             return ""
         k = packs[0]
         also = " &middot; ".join(f'<a href="{esc(o["url"])}" rel="noopener">{esc(o["also"])}</a>' for o in packs[1:])
-        return (f'<section class="offer" id="packs" aria-labelledby="packs-h"><img src="{root}{esc(k["image"])}" width="408" height="528" '
-                f'alt="{esc(k["image_alt"])}" loading="lazy"><div><h2 id="packs-h">{esc(k["offer_heading"])}</h2><p>{esc(k["offer"])}</p>'
+        pages = "".join(f'<img src="{root}{esc(i["src"])}" width="420" height="544" alt="{esc(i["alt"])}" loading="lazy">'
+                        for i in k["pages"])
+        return (f'<section class="offer" id="packs" aria-labelledby="packs-h"><div class="fan">{pages}</div>'
+                f'<div><h2 id="packs-h">{esc(k["offer_heading"])}</h2><p>{esc(k["offer"])}</p>'
                 f'<p class="price">{" &middot; ".join(esc(t) for t in k["price"])}</p>'
                 f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p>'
                 f'<p class="also">Also: {also}</p></div></section>')

@@ -796,6 +796,11 @@
       ],
       "button": "Pack 1 on Gumroad",
       "offer_heading": "90 large-print puzzles to print at home",
+      "pages": [
+        {"src": "images/pack1-page-wordsearch.jpg", "alt": "A word search page from Pack 1, titled Cozy Evening"},
+        {"src": "images/pack1-page-sudoku.jpg", "alt": "An easy sudoku page from Pack 1"},
+        {"src": "images/pack1-page-maze.jpg", "alt": "A maze page from Pack 1"}
+      ],
       "offer": "Pack 1 has 15 each of word search, sudoku, word scramble, maze, number search and cryptogram, with every answer, as US Letter and A4 PDFs."
     },
     {

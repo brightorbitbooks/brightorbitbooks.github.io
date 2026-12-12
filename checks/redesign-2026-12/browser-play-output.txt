@@ -174,7 +174,7 @@ Home and printables hub
   PASS Largest = 25 px root text
   PASS Normal size restored
   PASS smallest body paragraph text on the puzzle page is 18.05 px (>= 18)
-  controls under 44 x 44 px on the phone sudoku page (inline text links excluded): DIV.su-cell x81 (e.g. 40x40)
+  controls under 44 x 44 px on the phone sudoku page (inline text links excluded): DIV.su-cell x81 (e.g. 39x39)
 
 JavaScript off
   PASS daily-large-print-sudoku-1: no on-screen controls without JavaScript
@@ -186,22 +186,22 @@ JavaScript off
 
 Print (Chromium print engine, US Letter; phone viewport, page not scrolled, so the lazy sheet picture has not loaded yet)
   PASS daily-large-print-sudoku-1: prints 1 page(s), only the puzzle sheet(s) (expected 1)
-  PASS daily-large-print-sudoku-1: the sheet picture is in the printout (1 image(s), PDF 139 KB), with the page not scrolled
+  PASS daily-large-print-sudoku-1: the sheet picture is in the printout (3 image(s), PDF 247 KB), with the page not scrolled
   PASS lovebirds-bird-sayings-large-print-word-search: prints 1 page(s), only the puzzle sheet(s) (expected 1)
-  PASS lovebirds-bird-sayings-large-print-word-search: the sheet picture is in the printout (1 image(s), PDF 151 KB), with the page not scrolled
+  PASS lovebirds-bird-sayings-large-print-word-search: the sheet picture is in the printout (3 image(s), PDF 258 KB), with the page not scrolled
   PASS cozy-logic-mystery-case-17: prints 2 page(s), only the puzzle sheet(s) (expected 2)
-  PASS cozy-logic-mystery-case-17: the sheet picture is in the printout (2 image(s), PDF 235 KB), with the page not scrolled
+  PASS cozy-logic-mystery-case-17: the sheet picture is in the printout (6 image(s), PDF 450 KB), with the page not scrolled
   PASS heart-cryptogram-large-print: prints 1 page(s), only the puzzle sheet(s) (expected 1)
-  PASS heart-cryptogram-large-print: the sheet picture is in the printout (1 image(s), PDF 115 KB), with the page not scrolled
+  PASS heart-cryptogram-large-print: the sheet picture is in the printout (3 image(s), PDF 223 KB), with the page not scrolled
   PASS prefers-reduced-motion: smooth scrolling off
   PASS no script errors or failed loads on any page (0)
 
 Page weight (phone, first load, uncompressed local server; GitHub Pages also gzips HTML, CSS and JS)
-  /printables/  after: first screen 125.0 KB, whole page scrolled 201.1 KB (7 files)  |  before: first screen 226.2 KB, whole page scrolled 1364.6 KB (25 files)
+  /printables/  after: first screen 132.8 KB, whole page scrolled 214.5 KB (9 files)  |  before: first screen 226.2 KB, whole page scrolled 1364.6 KB (25 files)
      requests to other hosts: gc.zgo.at (blocked in test)
-  /printables/daily-large-print-sudoku-1/  after: first screen 348.0 KB, whole page scrolled 348.0 KB (9 files)  |  before: first screen 284.9 KB, whole page scrolled 284.9 KB (7 files)
+  /printables/daily-large-print-sudoku-1/  after: first screen 356.2 KB, whole page scrolled 356.2 KB (9 files)  |  before: first screen 284.9 KB, whole page scrolled 284.9 KB (7 files)
      requests to other hosts: gc.zgo.at (blocked in test)
-  /  after: first screen 251.1 KB, whole page scrolled 630.1 KB (13 files)  |  before: first screen 164.8 KB, whole page scrolled 1236.6 KB (17 files)
+  /  after: first screen 266.6 KB, whole page scrolled 643.7 KB (15 files)  |  before: first screen 164.8 KB, whole page scrolled 1236.6 KB (17 files)
      requests to other hosts: gc.zgo.at (blocked in test)
 
 RESULT: PASS  (145 checks passed)

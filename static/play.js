@@ -92,7 +92,11 @@
       more.appendChild(link("Print this puzzle", "plink", cfg.pdf));
       parent.appendChild(more);
     }
-    function doneBox(parent, title, text) {
+    function doneBox(parent, title, text, board) {
+      // the stamp is decoration: the message below and the status line say the same in words
+      const stamp = attrs(make("div", "stamp", "Solved"), { "aria-hidden": "true" });
+      stamp.hidden = true;
+      board.appendChild(stamp);
       const d = make("div", "play-done");
       d.hidden = true;
       d.appendChild(make("h3", "", title));
@@ -102,7 +106,18 @@
       links.appendChild(link("Try another puzzle", "btn", cfg.hub));
       d.appendChild(links);
       parent.appendChild(d);
-      return { show: (msg) => { if (msg) { p.textContent = msg; } d.hidden = false; }, hide: () => { d.hidden = true; } };
+      return { show: (msg) => { if (msg) { p.textContent = msg; } d.hidden = false; stamp.hidden = false; },
+        hide: () => { d.hidden = true; stamp.hidden = true; } };
+    }
+
+    function meter(parent, total, unit) {
+      const m = make("div", "meter");
+      const t = make("span");
+      const bar = attrs(make("progress"), { max: total, "aria-label": unit });
+      m.appendChild(t);
+      m.appendChild(bar);
+      parent.appendChild(m);
+      return (n) => { bar.value = n; t.textContent = n + " of " + total + " " + unit; };
     }
 
     /* ---------- Word search ---------- */
@@ -118,8 +133,8 @@
       });
       const backwards = d.words.some((w) => ["W", "N", "NW", "SW"].indexOf(w.dir) >= 0);
       const ui = shell("wordsearch", "Find " + words.length + " words",
-        "Tap the first letter of a word, then tap its last letter. Words read across, down or on a slant" +
-        (backwards ? ", and some read backwards." : "."));
+        "Tap a word's first letter, then its last. Words run across, down or on a slant" +
+        (backwards ? ", some backwards." : "."));
       const grid = attrs(make("div", "ws-grid"), { role: "grid", "aria-label": "Word search, " + n + " rows by " + n + " columns" });
       grid.style.setProperty("--n", n);
       const cells = [];
@@ -141,7 +156,8 @@
       wrap.appendChild(ink);
       ui.board.appendChild(wrap);
       const say = statusLine(ui.side);
-      const done = doneBox(ui.side, "You found every word!", "All " + words.length + " words are found. Well done.");
+      const done = doneBox(ui.side, "You found every word!", "All " + words.length + " words are found. Well done.", ui.board);
+      const progress = meter(ui.side, words.length, "words found");
       const list = attrs(make("ul", "ws-words"), { "aria-label": "Words to find" });
       words.forEach((w) => {
         const li = make("li");
@@ -153,8 +169,7 @@
       });
       ui.side.appendChild(list);
       toolbar(ui.side, [["Show me one word", hint], ["Start again", restart]]);
-      ui.side.appendChild(make("p", "note", "With a mouse you can also drag from the first letter to the last. " +
-        "On a keyboard, move with the arrow keys and press Enter on the first and the last letter."));
+      ui.side.appendChild(make("p", "note", "You can also drag with a mouse, or use the arrow keys and Enter."));
 
       let start = null;
       let focusI = 0;
@@ -189,6 +204,7 @@
           else { w.mark.removeAttribute("role"); w.mark.removeAttribute("aria-label"); w.mark.setAttribute("aria-hidden", "true"); }
         });
         cells.forEach((_, i) => relabel(i));
+        progress(words.filter((w) => w.found).length);
         draw(fresh);
       }
       function setStart(i) {
@@ -382,10 +398,11 @@
       pad.appendChild(button("Erase", "erase", () => put(sel, "")));
       ui.side.appendChild(pad);
       const say = statusLine(ui.side);
-      const done = doneBox(ui.side, "You solved it!", "Every row, column and box is complete. Well done.");
+      const done = doneBox(ui.side, "You solved it!", "Every row, column and box is complete. Well done.", ui.board);
+      const progress = meter(ui.side, 81, "squares filled");
       toolbar(ui.side, [["Check my grid", check, "pbtn main"], ["Show one hint", hint], ["Start again", restart]]);
       ui.side.appendChild(make("p", "note", "Every row, column and 3 by 3 box needs 1 to 9 once each. " +
-        "On a keyboard, move with the arrow keys and type a number. Backspace erases."));
+        "Arrow keys and number keys work too."));
 
       let sel = vals.indexOf("");
       if (sel < 0) { sel = 0; }
@@ -409,6 +426,7 @@
           else { label += "empty"; }
           cell.setAttribute("aria-label", label);
         });
+        progress(vals.filter((x) => x).length);
         // a number that already appears nine times is shown faded on the pad (it still works)
         keys.forEach((k, v) => {
           const all = vals.filter((x) => x === String(v + 1)).length >= 9;
@@ -552,7 +570,20 @@
       });
       ui.board.appendChild(text);
       const say = statusLine(ui.board);
-      const done = doneBox(ui.side, "You decoded it!", plain);
+      const done = doneBox(ui.side, "You decoded it!", plain, ui.board);
+      const codes = Object.keys(key).length;
+      const progress = meter(ui.side, codes, "code letters filled");
+      const used = attrs(make("div", "cg-used"), { role: "img" });
+      const tiles = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch) => used.appendChild(make("b", "", ch)));
+      ui.side.appendChild(attrs(make("p", "note", "Real letters you have used:"), { style: "margin: 14px 0 0" }));
+      ui.side.appendChild(used);
+      // the meter and the A to Z strip follow the guesses
+      function tally() {
+        const got = Object.keys(guess).map((k) => guess[k]).filter(Boolean);
+        progress(got.length);
+        tiles.forEach((t) => t.classList.toggle("on", got.indexOf(t.textContent) >= 0));
+        used.setAttribute("aria-label", "Letters used so far: " + (got.length ? got.slice().sort().join(", ") : "none"));
+      }
       toolbar(ui.side, [["Check my letters", check, "pbtn main"], ["Show one letter", reveal], ["Start again", restart]]);
 
       function paint() {
@@ -563,6 +594,7 @@
           const base = b.el.getAttribute("aria-label").replace(/, (given|shown)$/, "");
           b.el.setAttribute("aria-label", base + (locked[b.c] ? ", given" : ""));
         });
+        tally();
       }
       function persist() {
         const g = {};
@@ -573,6 +605,8 @@
       function solvedNow() {
         if (Object.keys(key).every((c) => guess[c] === key[c])) {
           say("Solved! The saying is: " + plain);
+          boxes.forEach((b, i) => b.el.style.setProperty("--d", i));
+          text.classList.add("solved");
           done.show();
           count("solved");
           return true;
@@ -582,6 +616,7 @@
       function setGuess(c, v) {
         guess[c] = v;
         boxes.forEach((b) => { if (b.c === c) { b.el.value = v; b.el.classList.remove("wrong"); } });
+        tally();
         count("played");
         persist();
         if (solvedNow()) { return; }
@@ -646,6 +681,7 @@
         drop("shown");
         boxes.forEach((b) => b.el.classList.remove("wrong"));
         paint();
+        text.classList.remove("solved");
         done.hide();
         say("Started again.");
       }
@@ -771,7 +807,7 @@
       });
       ui.side.appendChild(fs);
       const say = statusLine(ui.side);
-      const done = doneBox(ui.side, "You solved the case!", d.answer);
+      const done = doneBox(ui.side, "You solved the case!", d.answer, ui.board);
       toolbar(ui.side, [["Check my answer", check, "pbtn main"], ["Start again", restart]]);
 
       function check() {
