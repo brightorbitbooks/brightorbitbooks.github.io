@@ -699,7 +699,17 @@ class Site:
                 + f'<nav class="kinds" aria-label="Choose a puzzle">{"".join(tabs)}</nav>'
                 f'<div id="play" class="play" data-home data-hub="{root}printables/"></div>'
                 f'<noscript><p>Playing on screen needs JavaScript. <a href="{root}printables/">Every puzzle also has a page you can print</a>.</p></noscript>'
+                + self.under_puzzle()
                 + json_script("home-data", entries) + '</section>')
+
+    def under_puzzle(self):
+        """Directly under today's puzzle: the bundle, then the free sample."""
+        b = self.data.get("printable_bundle")
+        if not b or not b.get("sample_url"):
+            return ""
+        return ('<p class="offer-line">Want another puzzle for tomorrow? Print one from Pack 1 or pick something seasonal from Winter &amp; Holiday.</p>'
+                f'<p><a class="btn" href="{esc(b["url"])}" rel="noopener">Get both large-print packs — 150 puzzles for {esc(b["price"])}</a></p>'
+                f'<p class="kicker"><a href="{esc(b["sample_url"])}" rel="noopener">Try 6 sample puzzles first ($0)</a></p>')
 
     def index_html(self, root):
         cols = []
