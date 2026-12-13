@@ -724,7 +724,9 @@ class Site:
             self.stage_html(root)
             + self.offer_html(root)
             + self.index_html(root)
-            + (f'<section class="section"><h2>Large-print puzzle books</h2>{self.shelf(books, root)}</section>' if books else "")
+            + (f'<section class="section"><h2>Large-print puzzle books</h2>{self.shelf(books, root)}'
+               f'<p>Gift for a grandchild: <a href="https://www.amazon.com/dp/B0HVJPT7KP" rel="noopener">What If? Science Activity Book</a>, '
+               'ages 8 to 12, $9.99 on Amazon.</p></section>' if books else "")
             + '<section class="section"><h2>Running a puzzle hour?</h2>'
               f'<p><a href="{root}activity-directors/">A 15-minute session plan, the Home and Group licenses and printing tips</a>.</p>'
               f'<p>Our puzzles are made by software and every answer is checked by computer. <a href="{root}about/">How we make them</a>.</p>'
@@ -1095,6 +1097,7 @@ class Site:
                  + self.images_html(a["images"], aroot)
                  + self.details_html(a["details"])
                  + f'<p class="actions"><a class="btn alt" href="../">Back to the puzzle</a><a class="btn" href="{aroot}printables/{esc(x["pdf"])}">Print this puzzle (PDF)</a></p>'
+                 + (self.offer_line(aroot, x) if x["category"] != "kids" else "")
                  + self.from_book_html(x, aroot) + '</article>')
         self.write(apath, abody, f'Answer: {x["title"]} | Bright Orbit', a["description"], 3,
                    [self.org(), self.crumbs_ld(acrumbs)], og_image=self.base + "/printables/" + a["images"][0]["src"],
