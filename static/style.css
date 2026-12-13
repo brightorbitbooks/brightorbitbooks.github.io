@@ -98,6 +98,7 @@ article > p, article > ul, article > ol, article > section > p { max-width: 68ch
 .stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
 .stage-head h1 { margin: 0; }
 .dateline { margin: 0; color: var(--muted); font-weight: 600; }
+.top-packs { margin: 6px 0 0; font-weight: 600; }
 .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 12px 0 16px; }
 .kind { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 6px 12px; background: var(--sheet); border: 2px solid var(--rule); border-bottom: 5px solid var(--mark); border-radius: 12px; color: var(--navy); font-weight: 800; font-size: var(--t-m); text-decoration: none; line-height: 1.2; }
 .kind .glyph { width: 46px; height: 46px; }

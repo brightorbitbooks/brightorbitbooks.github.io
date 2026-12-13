@@ -689,7 +689,8 @@ class Site:
         return ('<section class="stage" aria-labelledby="stage-h"><div class="stage-head">'
                 '<h1 id="stage-h">Today\u2019s large-print puzzle</h1>'
                 '<p class="dateline" data-today-date>A new pick each day</p></div>'
-                f'<nav class="kinds" aria-label="Choose a puzzle">{"".join(tabs)}</nav>'
+                + self.top_packs()
+                + f'<nav class="kinds" aria-label="Choose a puzzle">{"".join(tabs)}</nav>'
                 f'<div id="play" class="play" data-home data-hub="{root}printables/"></div>'
                 f'<noscript><p>Playing on screen needs JavaScript. <a href="{root}printables/">Every puzzle also has a page you can print</a>.</p></noscript>'
                 + json_script("home-data", entries) + '</section>')
@@ -845,6 +846,14 @@ class Site:
                 f'<p class="price">{" &middot; ".join(esc(t) for t in k["price"])}</p>'
                 f'<p><a class="btn" href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a></p>'
                 f'<p class="also">Also: {also}</p></div></section>')
+
+    def top_packs(self):
+        """One line above the puzzle on the home page: the paid packs, for visitors who came to buy."""
+        packs = self.data.get("printable_packs") or []
+        if len(packs) < 2:
+            return ""
+        return (f'<p class="top-packs">Print at home, $4.99: <a href="{esc(packs[0]["url"])}" rel="noopener">90-puzzle pack</a>'
+                f' &middot; <a href="{esc(packs[1]["url"])}" rel="noopener">Winter &amp; Holiday pack</a></p>')
 
     def offer_line(self, root):
         packs = self.data.get("printable_packs") or []
