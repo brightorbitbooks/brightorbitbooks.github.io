@@ -37,6 +37,8 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "products.json")
 PRINTABLES = os.path.join(HERE, "data", "printables.json")
+# holiday puzzles that come from no book: their "pack" names the printable pack they point to (tools/holiday/)
+HOLIDAY = os.path.join(HERE, "data", "printables-holiday.json")
 PRINTABLE_GROUPS = [
     ("wordsearch", "Word searches"),
     ("sudoku", "Sudoku"),
@@ -78,11 +80,14 @@ def load():
 
 def load_printables():
     """data/printables.json is written by the marketing printables generator (real puzzles from the books,
-    rendered to static/printables/). The site builds without it."""
-    if not os.path.exists(PRINTABLES):
-        return []
-    with open(PRINTABLES, encoding="utf-8") as f:
-        return json.load(f)["printables"]
+    rendered to static/printables/). data/printables-holiday.json has the same shape and is listed first
+    (holiday season). The site builds without either."""
+    items = []
+    for path in (HOLIDAY, PRINTABLES):
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                items += json.load(f)["printables"]
+    return items
 
 
 def save(data):
@@ -332,8 +337,8 @@ class Site:
         self.all_guides = data["guides"]
         self.guides = [g for g in self.all_guides if listed(g)]
         self.all_printables = load_printables()
-        # a printable page is listed only when the book it comes from is listed
-        self.printables = [x for x in self.all_printables if listed(self.by_slug[x["book"]["slug"]])]
+        # a printable page is listed only when the book it comes from is listed (pack puzzles have no book)
+        self.printables = [x for x in self.all_printables if "pack" in x or listed(self.by_slug[x["book"]["slug"]])]
         self.gc_code = goatcounter_code(self.s.get("goatcounter", ""))
         self.pages = []  # (path, title) for sitemap
         with open(os.path.join(HERE, "templates", "base.html"), encoding="utf-8") as f:
@@ -620,7 +625,7 @@ class Site:
             if q["slug"] != p["slug"] and q["brand"] == p["brand"] and q["kind"] == p["kind"]:
                 related.append(f'<li><a href="{root}{self.product_path(q["slug"])}">{esc(q["short_name"])}</a> ({esc(status_label(q))})</li>')
         related_html = f'<h2>Related</h2><ul>{"".join(related)}</ul>' if related else ""
-        samples = [x for x in self.all_printables if x["book"]["slug"] == p["slug"]]
+        samples = [x for x in self.all_printables if x.get("book", {}).get("slug") == p["slug"]]
         if samples:
             related_html = (f'<h2>Printable pages from this book</h2><p>Real puzzles from inside {esc(p["short_name"])}, '
                             f'ready to print, each with its answer page.</p>'
@@ -690,6 +695,7 @@ class Site:
                 '<h1 id="stage-h">Today\u2019s large-print puzzle</h1>'
                 '<p class="dateline" data-today-date>A new pick each day</p></div>'
                 + self.top_packs()
+                + self.holiday_line(root)
                 + f'<nav class="kinds" aria-label="Choose a puzzle">{"".join(tabs)}</nav>'
                 f'<div id="play" class="play" data-home data-hub="{root}printables/"></div>'
                 f'<noscript><p>Playing on screen needs JavaScript. <a href="{root}printables/">Every puzzle also has a page you can print</a>.</p></noscript>'
@@ -857,13 +863,43 @@ class Site:
         return (f'<p class="top-packs">Print at home: <a href="{esc(packs[0]["url"])}" rel="noopener">90-puzzle pack</a> $4.99'
                 f' &middot; <a href="{esc(packs[1]["url"])}" rel="noopener">Winter &amp; Holiday pack</a> $4.99{both}</p>')
 
-    def offer_line(self, root):
+    def pack_of(self, x):
+        """The printable pack a puzzle without a book points to (x["pack"]["slug"] ends the pack's Gumroad address)."""
+        for k in self.data.get("printable_packs") or []:
+            if k["url"].endswith("/l/" + x["pack"]["slug"]):
+                return k
+        raise SystemExit(f"{x['slug']}: unknown pack {x['pack']['slug']}")
+
+    def holiday_printables(self):
+        return [x for x in self.printables if "pack" in x]
+
+    def holiday_line(self, root):
+        links = " &middot; ".join(
+            f'<a href="{root}{self.printable_path(x["slug"])}">{esc(x["title"].split(":")[0].replace(" Large Print", ""))}</a>'
+            for x in self.holiday_printables())
+        return f'<p class="top-packs">Holiday puzzles to print: {links}</p>' if links else ""
+
+    def holiday_block(self, root):
+        """Near the top of the printables hub: the holiday puzzles and the pack they point to."""
+        items = self.holiday_printables()
+        if not items:
+            return ""
+        k = self.pack_of(items[0])
+        return ('<section aria-labelledby="holiday-h"><h2 id="holiday-h">Holiday puzzles</h2>'
+                f'<ul class="plist">{"".join(self.printable_card(x, root) for x in items)}</ul>'
+                f'<p>For more, the <a href="{esc(k["url"])}" rel="noopener">Winter &amp; Holiday printable pack</a> has 60 '
+                f'large-print winter and holiday puzzles with answers. {esc(k["price"][0])}.</p></section>')
+
+    def offer_line(self, root, x):
         packs = self.data.get("printable_packs") or []
         if not packs:
             return ""
-        k = packs[0]
-        return (f'<p class="offer-line">Want more to print? <a href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a>: '
-                f'90 large-print puzzles with answers. {esc(k["price"][0])}. <a href="{root}printables/#packs">All packs</a>.</p>')
+        if "pack" in x:
+            k, ask, what = self.pack_of(x), "Want more holiday puzzles to print?", "60 large-print winter and holiday puzzles"
+        else:
+            k, ask, what = packs[0], "Want more to print?", "90 large-print puzzles"
+        return (f'<p class="offer-line">{ask} <a href="{esc(k["url"])}" rel="noopener">{esc(k["button"])}</a>: '
+                f'{what} with answers. {esc(k["price"][0])}. <a href="{root}printables/#packs">All packs</a>.</p>')
 
     # -- printables
     def printable_path(self, slug, answers=False):
@@ -872,12 +908,15 @@ class Site:
     def printable_card(self, x, root):
         """One puzzle as a ruled list row (inside <ul class="plist">); the whole row is the link."""
         href = root + self.printable_path(x["slug"])
-        book = self.by_slug[x["book"]["slug"]]
         level = printable_level(x)
-        meta = (f"{level}. " if level else "") + f'From {book["short_name"]}.'
+        meta = (f"{level}. " if level else "") + self.source_text(x)
         return (f'<li data-card data-kind="{esc(x["category"])}" data-level="{esc(level.lower())}" '
                 f'data-label="{esc(KIND_LABELS[x["category"]])}"><a href="{href}">{glyph(x)}<span>'
                 f'<span class="t">{esc(x["title"])}</span><span class="m">{esc(meta)}</span></span></a></li>')
+
+    def source_text(self, x):
+        """Where a puzzle comes from, as the short line in lists and under the page heading."""
+        return "Holiday puzzle." if "pack" in x else f'From {self.by_slug[x["book"]["slug"]]["short_name"]}.'
 
     def today_html(self, root, heading="h2"):
         """'Today's puzzle' on the printables hub: the page shows a fixed pick; site.js swaps in the pick for
@@ -912,6 +951,15 @@ class Site:
         return "".join(out)
 
     def from_book_html(self, x, root):
+        if "pack" in x:
+            k = self.pack_of(x)
+            prices = " &middot; ".join(esc(t) for t in k["price"])
+            return (f'<aside class="frombook" aria-label="More holiday puzzles to print">'
+                    f'<img src="{root}{esc(k["image"])}" width="408" height="528" alt="{esc(k["image_alt"])}" loading="lazy"><div>'
+                    f'<p class="big"><strong>More holiday puzzles: {esc(k["name"])}, '
+                    f'<a href="{esc(k["url"])}" rel="noopener">see it on Gumroad</a>.</strong></p>'
+                    '<p>60 winter and holiday puzzles with every answer, in large print. The puzzle on this page is an extra '
+                    f'one and is not among the 60.</p><p>{prices}</p></div></aside>')
         p = self.by_slug[x["book"]["slug"]]
         href = root + self.product_path(p["slug"])
         thing = "activity" if x["category"] == "kids" else "puzzle"
@@ -945,8 +993,9 @@ class Site:
                 groups.append(f'<section class="pgroup" data-kind="{cat}" aria-label="{esc(KIND_LABELS[cat])} printables"><h2>{esc(name)}</h2>'
                               f'<ul class="plist">{"".join(self.printable_card(x, root1) for x in items)}</ul></section>')
         body = (self.crumbs_html(crumbs, root1) + "<h1>Large-print puzzles to play or print</h1>"
-                + '<p class="lede">Real puzzles from our books. Play one on screen, or print it on US Letter paper with the '
-                'answer on its own page. A solver program checked every answer.</p>'
+                + '<p class="lede">Real puzzles from our books, and new ones for the holidays. Play one on screen, or print it on '
+                'US Letter paper with the answer on its own page. Every answer was checked by computer.</p>'
+                + self.holiday_block(root1)
                 + self.today_html(root1)
                 + '<div class="filters" id="filters" data-target=".pgroup"></div>'
                 + "".join(groups)
@@ -955,8 +1004,8 @@ class Site:
                   'Print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
                 + f'<p>Printing for a group? See <a href="{root1}activity-directors/">large-print puzzles for activity directors</a> '
                   'for a 15-minute puzzle hour plan, the Group license and printing tips.</p>')
-        hub_desc = ("Large print printable puzzles for seniors and adults, with answers: bird word searches, daily and hard sudoku, "
-                    "mystery logic grid puzzles and a cryptogram.")
+        hub_desc = ("Large print printable puzzles for seniors and adults, with answers: Christmas and New Year word searches, "
+                    "bird word searches, sudoku, logic grids and cryptograms.")
         coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "description": hub_desc,
                 "url": page_url(self.base, "printables/"),
                 "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
@@ -971,25 +1020,29 @@ class Site:
         url = page_url(self.base, path)
         root = self.rel(2)
         crumbs = [("Home", ""), ("Printables", "printables/"), (x["title"], path)]
-        book = self.by_slug[x["book"]["slug"]]
         pdf_href = f'{root}printables/{esc(x["pdf"])}'
         siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
         others = list(siblings)
+        if "pack" in x:         # a holiday page links to the other holiday pages first
+            holiday = [y for y in self.holiday_printables() if y["slug"] != x["slug"]]
+            others = holiday + [y for y in siblings if y not in holiday]
         # one page of each other adult puzzle kind, so every puzzle page links across kinds (kids' pages stay separate)
         if x["category"] != "kids":
             for cat, _ in PRINTABLE_GROUPS:
                 other = next((y for y in self.printables if y["category"] == cat), None)
-                if cat not in ("kids", x["category"]) and other:
+                if cat not in ("kids", x["category"]) and other and other not in others:
                     others.append(other)
         more = "".join(self.printable_card(y, root) for y in others[:6])
         a = x["answer"]
         pd = play_data(x)
         level = printable_level(x)
-        about = (f"{level}. " if level else "") + f'From {book["short_name"]}. Answer included.'
+        about = (f"{level}. " if level else "") + f'{self.source_text(x)} Answer included.'
         intro = "".join(f"<p>{esc(t)}</p>" for t in x["intro"])
         thing = "activity" if x["category"] == "kids" else "puzzle"
         actions = (f'<p class="actions"><a href="{pdf_href}">Print this {thing} (PDF, {x["pdf_pages"]} pages, {x["pdf_kb"]} KB)</a>'
                    f'<a href="answers/">Answer page</a></p>')
+        if x["category"] != "kids":
+            actions += self.offer_line(root, x)
         play = ""
         if pd:
             # empty without JavaScript; static/play.js builds the on-screen version here from #puzzle-data
@@ -1020,14 +1073,14 @@ class Site:
                 + main
                 + f'<h2>More puzzles</h2><ul class="plist">{more}</ul><p><a href="{root}printables/">All puzzles</a></p>'
                 + ('' if x["category"] == "kids" else
-                   self.offer_line(root)
-                   + f'<p>Running puzzle time for a group? See <a href="{root}activity-directors/">Large-print puzzles for activity directors</a>.</p>')
+                   f'<p>Running puzzle time for a group? See <a href="{root}activity-directors/">Large-print puzzles for activity directors</a>.</p>')
                 + '</article>')
         work = {"@type": "CreativeWork", "@id": url + "#printable", "name": x["title"], "description": x["description"], "url": url,
                 "image": self.base + "/printables/" + x["images"][0]["src"], "inLanguage": "en",
                 "publisher": {"@id": self.base + "/#organization"},
-                "isBasedOn": {"@id": page_url(self.base, self.product_path(book["slug"])) + "#book"},
                 "associatedMedia": {"@type": "MediaObject", "contentUrl": self.base + "/printables/" + x["pdf"], "encodingFormat": "application/pdf"}}
+        if "book" in x:
+            work["isBasedOn"] = {"@id": page_url(self.base, self.product_path(x["book"]["slug"])) + "#book"}
         self.write(path, body, x.get("seo_title") or f'{x["title"]} | Printable | Bright Orbit', x["description"], 2,
                    [self.org(), self.crumbs_ld(crumbs), work], og_image=self.base + "/printables/" + x["images"][0]["src"],
                    og_image_alt=x["images"][0]["alt"], current="printables/", noindex=x not in self.printables,
@@ -1048,7 +1101,7 @@ class Site:
                    og_image_alt=a["images"][0]["alt"], current="printables/", noindex=True)
 
     AD_TITLE = "Large-Print Puzzles for Activity Directors and Group Leaders"
-    AD_DESC = ("Large-print puzzles for activity directors and group leaders: a 15-minute puzzle hour plan, "
+    AD_DESC = ("Large-print puzzles for activity directors and group leaders: a December holiday puzzle hour plan, "
                "the Home and Group licenses explained, prices, and printing tips.")
 
     def build_activity_directors(self):
@@ -1128,7 +1181,7 @@ class Site:
         L += [self.product_line(p) for p in self.products]
         if self.printables:
             L += ["", "## Printables", "",
-                  f"Real puzzles from the books as printable US Letter pages, each with an answer page and a PDF. Index: {page_url(self.base, 'printables/')}", ""]
+                  f"Real puzzles from the books, and holiday puzzles made for this site, as printable US Letter pages, each with an answer page and a PDF. Index: {page_url(self.base, 'printables/')}", ""]
             L += [f"- [{x['title']}]({page_url(self.base, self.printable_path(x['slug']))}): {x['description']}" for x in self.printables]
         for k in self.data.get("printable_packs") or []:
             if "free" in k["url"]:   # the sample's Gumroad address contains a word this site does not use; link via the page instead

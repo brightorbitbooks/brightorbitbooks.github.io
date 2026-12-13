@@ -146,7 +146,7 @@ article > p, article > ul, article > ol, article > section > p { max-width: 68ch
 .offer .price { color: #fff; }
 .offer .also { margin: 14px 0 0; font-size: .95rem; color: #dfe6f1; }
 .offer .also a { display: inline-block; padding: 8px 0; }
-.offer-line { border-top: 2px solid var(--navy); padding-top: 12px; margin-top: 36px; }
+.offer-line { border-top: 2px solid var(--navy); padding-top: 12px; margin: 14px 0 22px; }
 
 /* ---------- Rows: books, packs, content lists ---------- */
 .rows { list-style: none; padding: 0; margin: 12px 0; }
@@ -322,7 +322,7 @@ thead th { border-bottom: 2px solid var(--navy); }
 .cg-used b { display: block; text-align: center; font-family: var(--font-grid); font-size: var(--t-s); line-height: 1.9; border: 1px solid var(--rule); border-radius: 4px; color: var(--navy); }
 .cg-used b.on { background: var(--mark); border-color: var(--deep); }
 .cg-word { display: flex; gap: 4px; align-items: flex-end; }
-.cg-cell { display: flex; flex-direction: column; align-items: center; width: 2.4rem; width: min(2.4rem, calc((100vw - 74px) / 7.4)); }
+.cg-cell { display: flex; flex-direction: column; align-items: center; width: 2.4rem; width: min(2.4rem, calc((100vw - 74px) / var(--n, 7.4))); }
 .cg-cell input { width: 100%; height: 3rem; font: inherit; font-family: var(--font-grid); font-size: 1.5rem; font-weight: 800; text-align: center; text-transform: uppercase; color: var(--link); border: 0; border-bottom: 3px solid var(--navy); border-radius: 4px 4px 0 0; background: var(--tint); padding: 0; caret-color: var(--navy); }
 .cg-cell input:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; background: var(--soft); }
 .cg-cell input.same { background: var(--soft); }

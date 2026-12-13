@@ -1,0 +1,435 @@
+{
+ "printables": [
+  {
+   "slug": "christmas-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "winter-large-print-puzzles"
+   },
+   "title": "Christmas Large Print Word Search",
+   "h1": "Christmas Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Christmas Large Print Word Search Printable (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Christmas Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Reindeer, stockings, carolers and candy canes: twelve Christmas words in big, bold letters, for a quiet half hour in December or a table of puzzlers after Christmas dinner.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "christmas-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Christmas large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "ANGEL",
+      "CANDY CANE",
+      "CAROLERS",
+      "CHIMNEY",
+      "FIREPLACE",
+      "MANGER",
+      "NUTCRACKER",
+      "PRESENTS",
+      "REINDEER",
+      "SLEIGH",
+      "SNOWMAN",
+      "STOCKING"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Christmas Large Print Word Search",
+    "description": "Answer key for the Christmas Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "christmas-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Christmas word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "ANGEL: starts in row 6, column 3, and reads down.",
+       "CANDY CANE: starts in row 2, column 9, and reads down.",
+       "CAROLERS: starts in row 6, column 2, and reads down.",
+       "CHIMNEY: starts in row 4, column 12, and reads down.",
+       "FIREPLACE: starts in row 11, column 3, and reads across, left to right.",
+       "MANGER: starts in row 7, column 6, and reads down.",
+       "NUTCRACKER: starts in row 3, column 4, and reads diagonally down to the right.",
+       "PRESENTS: starts in row 1, column 1, and reads diagonally down to the right.",
+       "REINDEER: starts in row 4, column 1, and reads down.",
+       "SLEIGH: starts in row 1, column 3, and reads diagonally down to the right.",
+       "SNOWMAN: starts in row 5, column 13, and reads down.",
+       "STOCKING: starts in row 13, column 2, and reads across, left to right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "PTSRCLSCCRCEO",
+     "ORPLSRYRCEAPR",
+     "OMENERNIALCCC",
+     "RGISUIGENAGCN",
+     "EKKEETGEDMCHS",
+     "ICALENCHYLEIN",
+     "NANENMTRCAEMO",
+     "DRGCRACSAECNW",
+     "EOERENSCNCCEM",
+     "ELLOMGCAETKYA",
+     "REFIREPLACEEN",
+     "WRERRRNNENENR",
+     "DSTOCKINGAEAA"
+    ],
+    "places": [
+     {
+      "word": "ANGEL",
+      "row": 6,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "CANDY CANE",
+      "row": 2,
+      "col": 9,
+      "dir": "S"
+     },
+     {
+      "word": "CAROLERS",
+      "row": 6,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "CHIMNEY",
+      "row": 4,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "FIREPLACE",
+      "row": 11,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "MANGER",
+      "row": 7,
+      "col": 6,
+      "dir": "S"
+     },
+     {
+      "word": "NUTCRACKER",
+      "row": 3,
+      "col": 4,
+      "dir": "SE"
+     },
+     {
+      "word": "PRESENTS",
+      "row": 1,
+      "col": 1,
+      "dir": "SE"
+     },
+     {
+      "word": "REINDEER",
+      "row": 4,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "SLEIGH",
+      "row": 1,
+      "col": 3,
+      "dir": "SE"
+     },
+     {
+      "word": "SNOWMAN",
+      "row": 5,
+      "col": 13,
+      "dir": "S"
+     },
+     {
+      "word": "STOCKING",
+      "row": 13,
+      "col": 2,
+      "dir": "E"
+     }
+    ]
+   },
+   "thumb": "christmas-large-print-word-search-thumb.png",
+   "pdf": "christmas-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 157
+  },
+  {
+   "slug": "new-years-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "winter-large-print-puzzles"
+   },
+   "title": "New Year’s Large Print Word Search",
+   "h1": "New Year’s Large Print Word Search (Printable, with Answers)",
+   "seo_title": "New Year’s Large Print Word Search Printable (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "New Year’s Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Confetti, noisemakers and the countdown to midnight: twelve New Year words for New Year’s Eve, New Year’s Day or the first puzzle hour of January.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "new-years-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable New Year’s large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BALLOONS",
+      "CALENDAR",
+      "CELEBRATE",
+      "CONFETTI",
+      "COUNTDOWN",
+      "FIREWORKS",
+      "JANUARY",
+      "MIDNIGHT",
+      "NOISEMAKER",
+      "RESOLUTION",
+      "STREAMERS",
+      "TOAST"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: New Year’s Large Print Word Search",
+    "description": "Answer key for the New Year’s Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "new-years-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the New Year’s word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BALLOONS: starts in row 6, column 3, and reads down.",
+       "CALENDAR: starts in row 2, column 10, and reads down.",
+       "CELEBRATE: starts in row 1, column 3, and reads across, left to right.",
+       "CONFETTI: starts in row 2, column 8, and reads down.",
+       "COUNTDOWN: starts in row 5, column 2, and reads down.",
+       "FIREWORKS: starts in row 5, column 13, and reads down.",
+       "JANUARY: starts in row 1, column 12, and reads down.",
+       "MIDNIGHT: starts in row 6, column 5, and reads down.",
+       "NOISEMAKER: starts in row 2, column 4, and reads diagonally down to the right.",
+       "RESOLUTION: starts in row 2, column 2, and reads diagonally down to the right.",
+       "STREAMERS: starts in row 4, column 1, and reads down.",
+       "TOAST: starts in row 13, column 8, and reads across, left to right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "AKCELEBRATEJT",
+     "ERNNWMICNCAAR",
+     "ASEROEDOMANNS",
+     "SUUSEIRNELOUS",
+     "TCNCOESFDECAF",
+     "ROBWMLAERNTRI",
+     "EUAIILUTMDEYR",
+     "ANLMDNMTLACME",
+     "MTLNNECIIRKEW",
+     "EDOTIKRNKOREO",
+     "ROOAGLSAINNNR",
+     "SWNRHRMRIEAYK",
+     "WNSRTKOTOASTS"
+    ],
+    "places": [
+     {
+      "word": "BALLOONS",
+      "row": 6,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "CALENDAR",
+      "row": 2,
+      "col": 10,
+      "dir": "S"
+     },
+     {
+      "word": "CELEBRATE",
+      "row": 1,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "CONFETTI",
+      "row": 2,
+      "col": 8,
+      "dir": "S"
+     },
+     {
+      "word": "COUNTDOWN",
+      "row": 5,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "FIREWORKS",
+      "row": 5,
+      "col": 13,
+      "dir": "S"
+     },
+     {
+      "word": "JANUARY",
+      "row": 1,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "MIDNIGHT",
+      "row": 6,
+      "col": 5,
+      "dir": "S"
+     },
+     {
+      "word": "NOISEMAKER",
+      "row": 2,
+      "col": 4,
+      "dir": "SE"
+     },
+     {
+      "word": "RESOLUTION",
+      "row": 2,
+      "col": 2,
+      "dir": "SE"
+     },
+     {
+      "word": "STREAMERS",
+      "row": 4,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "TOAST",
+      "row": 13,
+      "col": 8,
+      "dir": "E"
+     }
+    ]
+   },
+   "thumb": "new-years-large-print-word-search-thumb.png",
+   "pdf": "new-years-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 160
+  },
+  {
+   "slug": "christmas-cryptogram-large-print",
+   "category": "cryptogram",
+   "pack": {
+    "slug": "winter-large-print-puzzles"
+   },
+   "title": "Christmas Cryptogram: Decode the Saying",
+   "h1": "Christmas Cryptogram Printable for Adults: Decode the Saying (with Answers)",
+   "seo_title": "Christmas Cryptogram Printable in Large Print (with Answers)",
+   "kicker": "Printable · large print cryptogram",
+   "description": "A large print Christmas cryptogram for adults: decode a traditional saying. Two hint letters, a letter key to fill in, and the answer on page 2.",
+   "intro": [
+    "A short code puzzle for the Christmas table or a December afternoon. A traditional saying you have very likely heard is written in a letter-swap code: each letter stands for a different letter, the same all the way through.",
+    "Two hint letters are filled in for you. Start with them, then look for short words and repeated letters."
+   ],
+   "images": [
+    {
+     "src": "christmas-cryptogram-large-print-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Christmas cryptogram: code words in large bold letters with a line above each letter, the hints U = E and V = S filled in, and an A to Z letter key below."
+    }
+   ],
+   "details": [
+    {
+     "h": "How to solve it",
+     "ul": [
+      "Each code letter always stands for the same real letter, and no letter stands for itself.",
+      "Fill in the hints everywhere they appear first.",
+      "A word of one letter is usually A or I.",
+      "Use the key table so you never use a real letter twice."
+     ]
+    },
+    {
+     "h": "The code",
+     "p": [
+      "ORJQVXICV OTIUV LYX TPOU C GUCJ."
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer: Christmas Cryptogram",
+    "description": "The answer to the large print Christmas cryptogram, with the decoded saying and the letter key.",
+    "images": [
+     {
+      "src": "christmas-cryptogram-large-print-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer page for the Christmas cryptogram: the decoded saying written in above the code letters, and the filled-in letter key."
+     }
+    ],
+    "lead": "CHRISTMAS COMES BUT ONCE A YEAR.",
+    "details": [
+     {
+      "h": "The letter key (code = real)",
+      "ul": [
+       "C = A",
+       "L = B",
+       "O = C",
+       "U = E",
+       "R = H",
+       "Q = I",
+       "I = M",
+       "P = N",
+       "T = O",
+       "J = R",
+       "V = S",
+       "X = T",
+       "Y = U",
+       "G = Y"
+      ]
+     }
+    ]
+   },
+   "data": {
+    "cipher": "ORJQVXICV OTIUV LYX TPOU C GUCJ.",
+    "plain": "CHRISTMAS COMES BUT ONCE A YEAR.",
+    "hints": [
+     {
+      "cipher": "U",
+      "plain": "E"
+     },
+     {
+      "cipher": "V",
+      "plain": "S"
+     }
+    ]
+   },
+   "thumb": "christmas-cryptogram-large-print-thumb.png",
+   "pdf": "christmas-cryptogram-large-print.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 120
+  }
+ ]
+}

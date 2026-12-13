@@ -45,11 +45,11 @@ OUT = os.path.join(HERE, "docs")
 with open(os.path.join(HERE, "data", "products.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 BASE = DATA["site"]["base_url"].rstrip("/")
-PRINTABLES_FILE = os.path.join(HERE, "data", "printables.json")
-PRINTABLES = []
-if os.path.exists(PRINTABLES_FILE):
-    with open(PRINTABLES_FILE, encoding="utf-8") as f:
-        PRINTABLES = json.load(f)["printables"]
+PRINTABLES = []       # the book puzzles plus the holiday puzzles that point to a pack instead of a book
+for name in ("printables.json", "printables-holiday.json"):
+    if os.path.exists(os.path.join(HERE, "data", name)):
+        with open(os.path.join(HERE, "data", name), encoding="utf-8") as f:
+            PRINTABLES += json.load(f)["printables"]
 
 TRACKERS = [r"goatcounter", r"gc\.zgo\.at", r"googletagmanager", r"google-analytics", r"\bgtag\(", r"plausible\.io",
             r"umami", r"cloudflareinsights", r"static\.cloudflareinsights", r"matomo", r"clarity\.ms", r"hotjar",
@@ -66,7 +66,7 @@ def unlisted_paths():
     by_slug = {p["slug"]: p for p in DATA["products"]}
     paths = {f"products/{p['slug']}/" for p in DATA["products"] if not listed(p)}
     paths |= {f"guides/{g['slug']}/" for g in DATA["guides"] if not listed(g)}
-    paths |= {f"printables/{x['slug']}/" for x in PRINTABLES if not listed(by_slug[x["book"]["slug"]])}
+    paths |= {f"printables/{x['slug']}/" for x in PRINTABLES if "book" in x and not listed(by_slug[x["book"]["slug"]])}
     return paths
 
 BANNED = [r"\bbestsell\w*", r"#1\b", r"\bbest\b", r"\bfree\b", r"\bdementia\b", r"\bmemory\b",
@@ -602,7 +602,7 @@ def main():
         print(f"Visit counter: OFF: no counting or analytics script on any of {n_counter_pages} pages")
     print(f"Unlisted pages kept out of listings: {len(hidden)} (+ claude-code.html)")
     want = sum(1 for x in PRINTABLES if x["category"] in PLAYABLE)
-    print(f"Play on screen: {n_play} of {want} playable printables checked against data/printables.json "
+    print(f"Play on screen: {n_play} of {want} playable printables checked against the printables data "
           f"({', '.join(f'{k} {v}' for k, v in sorted(play_kinds.items()))})")
     print(f"Home page puzzles checked: {n_home}")
     if n_play != want:

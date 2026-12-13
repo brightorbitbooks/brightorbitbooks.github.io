@@ -543,8 +543,11 @@
       });
       const ui = shell("cryptogram", "Decode the saying",
         "Each code letter stands for one real letter. Type a letter in any box and every box with the same code letter fills in too. " +
-        "The hint letter is filled in for you.");
+        (d.hints.length > 1 ? "The hint letters are filled in for you." : "The hint letter is filled in for you."));
       const text = make("div", "cg-text");
+      // boxes are sized for words of up to 7 letters; a longer word narrows them so it still fits a phone
+      const longest = Math.max.apply(null, cipher.split(" ").map((w) => w.replace(/[^A-Z]/g, "").length));
+      if (longest > 7) { text.style.setProperty("--n", longest); }
       const boxes = [];
       cipher.split(" ").forEach((word, wi) => {
         const w = make("div", "cg-word");

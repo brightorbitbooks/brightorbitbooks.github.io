@@ -373,8 +373,11 @@ def book_claims(text, puzzles, source, need_context=True):
 
 # ------------------------------------------------------------------ main
 def main():
-    with open(os.path.join(SITE, "data", "printables.json"), encoding="utf-8") as f:
-        printables = json.load(f)["printables"]
+    printables = []         # book puzzles, then the holiday puzzles (no book, so no book comparison)
+    for name in ("printables.json", "printables-holiday.json"):
+        if os.path.exists(os.path.join(SITE, "data", name)):
+            with open(os.path.join(SITE, "data", name), encoding="utf-8") as f:
+                printables += json.load(f)["printables"]
     with open(os.path.join(SITE, "data", "products.json"), encoding="utf-8") as f:
         products = {p["slug"]: p for p in json.load(f)["products"]}
     books = {slug: book_puzzles(path) for slug, path in BOOK_INTERIORS.items() if os.path.exists(path)}
@@ -400,8 +403,10 @@ def main():
             if hit != (pl["row"] - 1, pl["col"] - 1, pl["dir"]):
                 problems.append("data.places disagrees for %s" % pl["word"])
         # the grid must be the book's printed grid
-        bk = books.get(x["book"]["slug"])
-        if bk:
+        bk = books.get(x["book"]["slug"]) if "book" in x else None
+        if "book" not in x:
+            pass
+        elif bk:
             src = next((p for p in bk if p["n"] == x["data"]["puzzle"]), None)
             if not src or src["grid"] != grid or sorted(src["words"]) != sorted(words):
                 problems.append("grid or word list differs from book puzzle %s" % x["data"]["puzzle"])
@@ -438,7 +443,7 @@ def main():
         fails = [c for c in claims if c["result"] == "FAIL"]
         claimed = sorted({c["text"] for c in claims if not PLACEMENT.match(c["text"])})
         pages.append(dict(
-            page="printables/%s/" % slug, puzzle=x["data"]["puzzle"], words=len(words),
+            page="printables/%s/" % slug, puzzle=x["data"].get("puzzle"), words=len(words),
             claimed=claimed, actual=describe(prof["dirs"], prof["counts"]),
             actual_dirs=[d for d in ORDER if d in prof["dirs"]],
             backwards=bool(prof["dirs"] & BACKWARD), diagonal=bool(prof["dirs"] & DIAGONAL),
