@@ -852,8 +852,10 @@ class Site:
         packs = self.data.get("printable_packs") or []
         if len(packs) < 2:
             return ""
-        return (f'<p class="top-packs">Print at home, $4.99: <a href="{esc(packs[0]["url"])}" rel="noopener">90-puzzle pack</a>'
-                f' &middot; <a href="{esc(packs[1]["url"])}" rel="noopener">Winter &amp; Holiday pack</a></p>')
+        b = self.data.get("printable_bundle")
+        both = (f' &middot; <a href="{esc(b["url"])}" rel="noopener">Both</a> {esc(b["price"])}' if b else "")
+        return (f'<p class="top-packs">Print at home: <a href="{esc(packs[0]["url"])}" rel="noopener">90-puzzle pack</a> $4.99'
+                f' &middot; <a href="{esc(packs[1]["url"])}" rel="noopener">Winter &amp; Holiday pack</a> $4.99{both}</p>')
 
     def offer_line(self, root):
         packs = self.data.get("printable_packs") or []
