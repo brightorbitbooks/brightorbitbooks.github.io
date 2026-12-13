@@ -58,7 +58,7 @@
       "folder": "products/06-large-print-sudoku",
       "kind": "book",
       "brand": "Bright Orbit Puzzles",
-      "status": "in_review",
+      "status": "live",
       "title": "Large Print Sudoku for Adults",
       "subtitle": "200 Easy-to-Medium Puzzles, One Per Page, Extra-Large Numbers",
       "short_name": "Large Print Sudoku for Adults, Vol. 1 (Easy to Medium)",
@@ -139,8 +139,8 @@
       "list_price": "13.99",
       "currency": "USD",
       "show_price": true,
-      "amazon_url": "",
-      "asin": "",
+      "amazon_url": "https://www.amazon.com/dp/B0HVVWVTN7",
+      "asin": "B0HVVWVTN7",
       "isbn": "",
       "pages": 254,
       "book_format": "Paperback",
@@ -155,7 +155,7 @@
       "folder": "products/03-kids-whatif-activity-book",
       "kind": "book",
       "brand": "Bright Orbit Books",
-      "status": "in_review",
+      "status": "live",
       "title": "What If? Science Activity Book",
       "subtitle": "21 Wild Questions with Puzzles, Mazes, Crosswords & Easy At-Home Experiments for Kids Ages 8–12",
       "short_name": "What If? Science Activity Book (ages 8-12)",
@@ -238,8 +238,8 @@
       "list_price": "9.99",
       "currency": "USD",
       "show_price": true,
-      "amazon_url": "",
-      "asin": "",
+      "amazon_url": "https://www.amazon.com/dp/B0HVJPT7KP",
+      "asin": "B0HVJPT7KP",
       "isbn": "9798150083158",
       "pages": 100,
       "book_format": "Paperback",
@@ -257,7 +257,7 @@
       "folder": "products/04-large-print-word-search-birds",
       "kind": "book",
       "brand": "Bright Orbit Puzzles",
-      "status": "launching_soon",
+      "status": "in_review",
       "title": "Large Print Word Search for Adults: Garden & Backyard Birds",
       "subtitle": "100 Bird Puzzles in Big 24-Point Letters, One per Page, Easy to Hard, with Every Answer Circled",
       "short_name": "Large Print Word Search for Adults: Garden & Backyard Birds",
@@ -797,9 +797,18 @@
       "button": "Pack 1 on Gumroad",
       "offer_heading": "90 large-print puzzles to print at home",
       "pages": [
-        {"src": "images/pack1-page-wordsearch.jpg", "alt": "A word search page from Pack 1, titled Cozy Evening"},
-        {"src": "images/pack1-page-sudoku.jpg", "alt": "An easy sudoku page from Pack 1"},
-        {"src": "images/pack1-page-maze.jpg", "alt": "A maze page from Pack 1"}
+        {
+          "src": "images/pack1-page-wordsearch.jpg",
+          "alt": "A word search page from Pack 1, titled Cozy Evening"
+        },
+        {
+          "src": "images/pack1-page-sudoku.jpg",
+          "alt": "An easy sudoku page from Pack 1"
+        },
+        {
+          "src": "images/pack1-page-maze.jpg",
+          "alt": "A maze page from Pack 1"
+        }
       ],
       "offer": "Pack 1 has 15 each of word search, sudoku, word scramble, maze, number search and cryptogram, with every answer, as US Letter and A4 PDFs."
     },

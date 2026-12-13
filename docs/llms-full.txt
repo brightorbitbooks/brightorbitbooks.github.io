@@ -10,9 +10,9 @@ Subtitle: 200 Easy-to-Medium Puzzles, One Per Page, Extra-Large Numbers
 
 Page: https://brightorbitbooks.github.io/products/large-print-sudoku-for-adults-vol-1/
 Imprint: Bright Orbit Puzzles
-Status: Submitted to Amazon, in review
+Status: Available on Amazon
 Price: List price $13.99 (Amazon sets the final selling price)
-Buy: Coming soon to Amazon
+Buy: https://www.amazon.com/dp/B0HVVWVTN7
 
 Big, bold 42-point numbers in a 7-inch grid, one puzzle per page, so you never have to squint. 200 puzzles that really are Easy and Medium: each one graded by the solving steps it needs and computer-checked to have exactly one solution.
 
@@ -35,6 +35,7 @@ Specifications:
 - Series: Large Print Sudoku for Adults, Volume 1
 - Author (imprint): Bright Orbit Puzzles
 - Language: English
+- ASIN: B0HVVWVTN7
 
 FAQ:
 Q: How big are the numbers?
@@ -54,7 +55,7 @@ Subtitle: 100 Bird Puzzles in Big 24-Point Letters, One per Page, Easy to Hard, 
 
 Page: https://brightorbitbooks.github.io/products/large-print-word-search-birds/
 Imprint: Bright Orbit Puzzles
-Status: Launching soon
+Status: Submitted to Amazon, in review
 Price: Planned list price $13.99 (Amazon sets the final selling price)
 Buy: Coming soon to Amazon
 
