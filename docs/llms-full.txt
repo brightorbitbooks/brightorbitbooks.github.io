@@ -2,7 +2,7 @@
 
 > Bright Orbit Puzzles makes large-print puzzles for adults 50 and over and for activity directors: printable puzzle packs, printable puzzle pages with answers, and large-print puzzle books.
 
-Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-12.
+Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-13.
 
 ## Large Print Sudoku for Adults
 
@@ -55,9 +55,9 @@ Subtitle: 100 Bird Puzzles in Big 24-Point Letters, One per Page, Easy to Hard, 
 
 Page: https://brightorbitbooks.github.io/products/large-print-word-search-birds/
 Imprint: Bright Orbit Puzzles
-Status: Submitted to Amazon, in review
-Price: Planned list price $13.99 (Amazon sets the final selling price)
-Buy: Coming soon to Amazon
+Status: Available on Amazon
+Price: List price $13.99 (Amazon sets the final selling price)
+Buy: https://www.amazon.com/dp/B0HVW9LKJ8
 
 Grid letters in bold 24-point type, word lists in 20-point, and nothing smaller than 18-point anywhere, even in the answers. 100 puzzles about cardinals, chickadees, owls, hummingbirds and the other birds at your feeder, one per big 8.5 x 11 page.
 
@@ -80,6 +80,7 @@ Specifications:
 - Smallest text in the book: 18-point
 - Author (imprint): Bright Orbit Puzzles
 - Language: English
+- ASIN: B0HVW9LKJ8
 
 FAQ:
 Q: How large is the print?
