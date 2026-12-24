@@ -1021,6 +1021,11 @@ class Site:
                 + self.today_html(root1)
                 + '<div class="filters" id="filters" data-target=".pgroup"></div>'
                 + "".join(groups)
+                + '<h2>Rather have a printed book?</h2><p>Two large-print paperbacks on Amazon, $13.99 each: '
+                  '<a href="https://www.amazon.com/dp/B0HVW9LKJ8" rel="noopener">Garden &amp; Backyard Birds word search</a> '
+                  '(100 puzzles in 24-point letters) and '
+                  '<a href="https://www.amazon.com/dp/B0HVVWVTN7" rel="noopener">Large Print Sudoku for Adults</a> '
+                  '(200 easy-to-medium puzzles, one per page).</p>'
                 + self.offer_html(root1)
                 + '<h2>How to print</h2><p>Open a puzzle and choose <strong>Print this puzzle</strong> to get the PDF. '
                   'Print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
