@@ -1158,6 +1158,24 @@ class Site:
                    "Bright Orbit Puzzles is a small independent publisher of large-print puzzles. Our puzzles are generated and checked by software; here is how, and what we check.",
                    1, [self.org(), self.crumbs_ld(crumbs), about], current="about/")
 
+    def build_go(self):
+        """Short address shown at the end of the Shorts (their links can't be tapped): /go. Counted like any page; not indexed."""
+        b = self.data.get("printable_bundle")
+        if not b:
+            return
+        root = self.rel(1)
+        tag = lambda u: esc(u.split("?")[0] + "?utm_source=youtube&utm_medium=shorts&utm_campaign=shorts-go")
+        body = ('<h1>150 large-print puzzles to print at home</h1>'
+                '<p class="lede">Word search, sudoku, word scramble, mazes, number search and cryptograms: 25 of each, with answers. '
+                'US Letter and A4 PDFs, nothing shipped.</p>'
+                f'<p><a class="btn" href="{tag(b["url"])}" rel="noopener">Get all 150 puzzles, {esc(b["price"])}</a></p>'
+                f'<p class="kicker"><a href="{tag(b["sample_url"])}" rel="noopener">Try 6 sample puzzles first ($0)</a></p>'
+                f'<p><img src="{root}images/bundle-inside-word-search.png" width="1020" height="1320" '
+                'alt="A real large-print word search page from the bundle." style="max-width:420px;width:100%;height:auto"></p>'
+                f'<p>Gumroad handles payment and the download. Or <a href="{root}printables/">play a large-print puzzle on this site</a>.</p>')
+        self.write("go/", body, "150 Large-Print Puzzles to Print at Home | Bright Orbit",
+                   "150 large-print puzzles to print at home, with answers.", 1, [self.org()], noindex=True)
+
     def build_404(self):
         root = self.base + "/"
         body = f'<h1>Page not found</h1><p>Try the <a href="{root}">home page</a> or the <a href="{root}products/">list of products</a>.</p>'
@@ -1370,6 +1388,7 @@ class Site:
         self.build_guides()
         self.build_activity_directors()
         self.build_about()
+        self.build_go()
         self.build_404()
         self.build_sitemap()
         self.build_robots()
