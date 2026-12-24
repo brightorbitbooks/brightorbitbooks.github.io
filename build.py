@@ -1159,12 +1159,12 @@ class Site:
                    1, [self.org(), self.crumbs_ld(crumbs), about], current="about/")
 
     def build_go(self):
-        """Short address shown at the end of the Shorts (their links can't be tapped): /go. Counted like any page; not indexed."""
+        """Short address shown at the end of our videos on every platform: /go. Counted like any page; not indexed."""
         b = self.data.get("printable_bundle")
         if not b:
             return
         root = self.rel(1)
-        tag = lambda u: esc(u.split("?")[0] + "?utm_source=youtube&utm_medium=shorts&utm_campaign=shorts-go")
+        tag = lambda u: esc(u.split("?")[0] + "?utm_source=video&utm_medium=typed-address&utm_campaign=video-go")
         body = ('<h1>150 large-print puzzles to print at home</h1>'
                 '<p class="lede">Word search, sudoku, word scramble, mazes, number search and cryptograms: 25 of each, with answers. '
                 'US Letter and A4 PDFs, nothing shipped.</p>'
