@@ -2,7 +2,7 @@
 
 > Bright Orbit Puzzles makes large-print puzzles for adults 50 and over and for activity directors: printable puzzle packs, printable puzzle pages with answers, and large-print puzzle books.
 
-Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-13.
+Source: https://brightorbitbooks.github.io/ (each section links to its page). Last updated: 2026-12-23.
 
 ## Large Print Sudoku for Adults
 

@@ -711,6 +711,15 @@ class Site:
                 f'<p><a class="btn" href="{esc(b["url"])}" rel="noopener">Get both large-print packs — 150 puzzles for {esc(b["price"])}</a></p>'
                 f'<p class="kicker"><a href="{esc(b["sample_url"])}" rel="noopener">Try 6 sample puzzles first ($0)</a></p>')
 
+    def bundle_line(self, campaign):
+        """The bundle button with the free sample under it, tagged so Gumroad shows which page sent the visit."""
+        b = self.data.get("printable_bundle")
+        if not b or not b.get("sample_url"):
+            return ""
+        tag = lambda u: esc(u.split("?")[0] + "?utm_source=website&utm_medium=link&utm_campaign=" + campaign)
+        return (f'<p><a class="btn" href="{tag(b["url"])}" rel="noopener">Get 150 large-print puzzles to print, {esc(b["price"])}</a></p>'
+                f'<p class="kicker"><a href="{tag(b["sample_url"])}" rel="noopener">Try 6 sample puzzles first ($0)</a></p>')
+
     def index_html(self, root):
         cols = []
         for cat, name in PRINTABLE_GROUPS:
@@ -1007,6 +1016,7 @@ class Site:
         body = (self.crumbs_html(crumbs, root1) + "<h1>Large-print puzzles to play or print</h1>"
                 + '<p class="lede">Real puzzles from our books, and new ones for the holidays. Play one on screen, or print it on '
                 'US Letter paper with the answer on its own page. Every answer was checked by computer.</p>'
+                + self.bundle_line("printables-top")
                 + self.holiday_block(root1)
                 + self.today_html(root1)
                 + '<div class="filters" id="filters" data-target=".pgroup"></div>'
