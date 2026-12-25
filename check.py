@@ -46,7 +46,7 @@ with open(os.path.join(HERE, "data", "products.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 BASE = DATA["site"]["base_url"].rstrip("/")
 PRINTABLES = []       # the book puzzles plus the holiday puzzles that point to a pack instead of a book
-for name in ("printables.json", "printables-holiday.json"):
+for name in ("printables.json", "printables-holiday.json", "printables-themes.json"):
     if os.path.exists(os.path.join(HERE, "data", name)):
         with open(os.path.join(HERE, "data", name), encoding="utf-8") as f:
             PRINTABLES += json.load(f)["printables"]

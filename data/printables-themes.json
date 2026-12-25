@@ -1,0 +1,688 @@
+{
+ "printables": [
+  {
+   "slug": "game-night-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "Game Night",
+    "campaign": "ws-game-night"
+   },
+   "title": "Game Night Large Print Word Search",
+   "h1": "Game Night Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Game Night Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Game Night Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Bridge, cribbage, canasta and charades: twelve game night words in big, bold letters. Put a copy at each place while everyone arrives, or keep it for a quiet evening between card nights.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "game-night-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Game Night large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BACKGAMMON",
+      "BRIDGE",
+      "CANASTA",
+      "CHARADES",
+      "CRIBBAGE",
+      "EUCHRE",
+      "HEARTS",
+      "MAHJONG",
+      "PINOCHLE",
+      "SHUFFLE",
+      "SPADES",
+      "TRIVIA"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Game Night Large Print Word Search",
+    "description": "Answer key for the Game Night Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "game-night-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Game Night word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BACKGAMMON: starts in row 1, column 4, and reads diagonally down to the right.",
+       "BRIDGE: starts in row 2, column 6, and reads across, left to right.",
+       "CANASTA: starts in row 5, column 9, and reads down.",
+       "CHARADES: starts in row 3, column 6, and reads across, left to right.",
+       "CRIBBAGE: starts in row 5, column 2, and reads down.",
+       "EUCHRE: starts in row 12, column 8, and reads across, left to right.",
+       "HEARTS: starts in row 1, column 1, and reads down.",
+       "MAHJONG: starts in row 5, column 12, and reads down.",
+       "PINOCHLE: starts in row 7, column 1, and reads across, left to right.",
+       "SHUFFLE: starts in row 2, column 2, and reads diagonally down to the right.",
+       "SPADES: starts in row 6, column 1, and reads down.",
+       "TRIVIA: starts in row 11, column 4, and reads across, left to right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "HEABCENAAICCH",
+     "ESEEABRIDGEUN",
+     "AAHEHCHARADES",
+     "RTEUCGKVCARAA",
+     "TCJIFCEGCNIMP",
+     "SRNFAFRRAGAAH",
+     "PINOCHLENMBHH",
+     "ABACRDAEASMJH",
+     "DBEACOAASERON",
+     "EAABEPSMTASNN",
+     "SGHTRIVIAMCGU",
+     "MEAJANMEUCHRE",
+     "NMCSHMFAIEEAE"
+    ],
+    "places": [
+     {
+      "word": "BACKGAMMON",
+      "row": 1,
+      "col": 4,
+      "dir": "SE"
+     },
+     {
+      "word": "BRIDGE",
+      "row": 2,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "CANASTA",
+      "row": 5,
+      "col": 9,
+      "dir": "S"
+     },
+     {
+      "word": "CHARADES",
+      "row": 3,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "CRIBBAGE",
+      "row": 5,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "EUCHRE",
+      "row": 12,
+      "col": 8,
+      "dir": "E"
+     },
+     {
+      "word": "HEARTS",
+      "row": 1,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "MAHJONG",
+      "row": 5,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "PINOCHLE",
+      "row": 7,
+      "col": 1,
+      "dir": "E"
+     },
+     {
+      "word": "SHUFFLE",
+      "row": 2,
+      "col": 2,
+      "dir": "SE"
+     },
+     {
+      "word": "SPADES",
+      "row": 6,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "TRIVIA",
+      "row": 11,
+      "col": 4,
+      "dir": "E"
+     }
+    ]
+   },
+   "thumb": "game-night-large-print-word-search-thumb.png",
+   "pdf": "game-night-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 158
+  },
+  {
+   "slug": "soup-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "The Soup Pot",
+    "campaign": "ws-soup"
+   },
+   "title": "Soup Large Print Word Search",
+   "h1": "Soup Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Soup Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Soup Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Dumplings, split pea, a bay leaf and a handful of croutons: twelve soup words in big, bold letters, about right for the time a pot takes to simmer.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "soup-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Soup large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BAY LEAF",
+      "BISQUE",
+      "CHICKEN",
+      "CROUTONS",
+      "DUMPLINGS",
+      "GARLIC",
+      "MUSHROOM",
+      "PARSLEY",
+      "POTATO",
+      "SIMMER",
+      "SPLIT PEA",
+      "THYME"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Soup Large Print Word Search",
+    "description": "Answer key for the Soup Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "soup-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Soup word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BAY LEAF: starts in row 4, column 5, and reads across, left to right.",
+       "BISQUE: starts in row 13, column 4, and reads across, left to right.",
+       "CHICKEN: starts in row 6, column 7, and reads across, left to right.",
+       "CROUTONS: starts in row 3, column 5, and reads across, left to right.",
+       "DUMPLINGS: starts in row 3, column 1, and reads diagonally down to the right.",
+       "GARLIC: starts in row 12, column 5, and reads across, left to right.",
+       "MUSHROOM: starts in row 3, column 2, and reads down.",
+       "PARSLEY: starts in row 5, column 6, and reads across, left to right.",
+       "POTATO: starts in row 7, column 6, and reads across, left to right.",
+       "SIMMER: starts in row 8, column 1, and reads down.",
+       "SPLIT PEA: starts in row 6, column 5, and reads diagonally down to the right.",
+       "THYME: starts in row 8, column 8, and reads diagonally down to the right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "TSCISMTSROPEL",
+     "CSPTCELHHGYLA",
+     "DMUOCROUTONSL",
+     "SUULBAYLEAFGP",
+     "OSMBLPARSLEYP",
+     "SHMPSSCHICKEN",
+     "IRPHLPOTATOBO",
+     "SOCOOILTULITR",
+     "IOBNOCNIHREND",
+     "MMNLSRPGTYUUA",
+     "MUABCCPMSPMNT",
+     "EUTEGARLICEEI",
+     "RENBISQUELIAM"
+    ],
+    "places": [
+     {
+      "word": "BAY LEAF",
+      "row": 4,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "BISQUE",
+      "row": 13,
+      "col": 4,
+      "dir": "E"
+     },
+     {
+      "word": "CHICKEN",
+      "row": 6,
+      "col": 7,
+      "dir": "E"
+     },
+     {
+      "word": "CROUTONS",
+      "row": 3,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "DUMPLINGS",
+      "row": 3,
+      "col": 1,
+      "dir": "SE"
+     },
+     {
+      "word": "GARLIC",
+      "row": 12,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "MUSHROOM",
+      "row": 3,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "PARSLEY",
+      "row": 5,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "POTATO",
+      "row": 7,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "SIMMER",
+      "row": 8,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "SPLIT PEA",
+      "row": 6,
+      "col": 5,
+      "dir": "SE"
+     },
+     {
+      "word": "THYME",
+      "row": 8,
+      "col": 8,
+      "dir": "SE"
+     }
+    ]
+   },
+   "thumb": "soup-large-print-word-search-thumb.png",
+   "pdf": "soup-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 159
+  },
+  {
+   "slug": "rainy-day-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "Rainy Day",
+    "campaign": "ws-rainy-day"
+   },
+   "title": "Rainy Day Large Print Word Search",
+   "h1": "Rainy Day Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Rainy Day Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Rainy Day Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "A downpour on the windowpane, a blanket and a cup of cocoa: twelve rainy day words in big, bold letters for an afternoon indoors.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "rainy-day-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Rainy Day large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BLANKET",
+      "COCOA",
+      "DOWNPOUR",
+      "DRIZZLE",
+      "FORECAST",
+      "JIGSAW",
+      "LIGHTNING",
+      "MATINEE",
+      "PONCHO",
+      "SHOWER",
+      "THUNDER",
+      "WINDOWPANE"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Rainy Day Large Print Word Search",
+    "description": "Answer key for the Rainy Day Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "rainy-day-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Rainy Day word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BLANKET: starts in row 1, column 7, and reads across, left to right.",
+       "COCOA: starts in row 6, column 1, and reads down.",
+       "DOWNPOUR: starts in row 6, column 13, and reads down.",
+       "DRIZZLE: starts in row 7, column 6, and reads diagonally down to the right.",
+       "FORECAST: starts in row 6, column 7, and reads down.",
+       "JIGSAW: starts in row 12, column 4, and reads across, left to right.",
+       "LIGHTNING: starts in row 4, column 12, and reads down.",
+       "MATINEE: starts in row 5, column 2, and reads down.",
+       "PONCHO: starts in row 6, column 6, and reads diagonally down to the right.",
+       "SHOWER: starts in row 13, column 8, and reads across, left to right.",
+       "THUNDER: starts in row 2, column 5, and reads diagonally down to the right.",
+       "WINDOWPANE: starts in row 4, column 3, and reads down."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "EUENNNBLANKET",
+     "WNASTEPOAIODK",
+     "FWSLHHOETAANZ",
+     "OFWDADURNHNLN",
+     "OMIIININNOLIK",
+     "CANOWPFODAOGD",
+     "OTDUNDOLHENHO",
+     "CIORHRRNSORTW",
+     "ONWJNOEICEGNN",
+     "AEPZENCOZHAIP",
+     "TEADNWALDZONO",
+     "OKNJIGSAWELGU",
+     "EPEBPNTSHOWER"
+    ],
+    "places": [
+     {
+      "word": "BLANKET",
+      "row": 1,
+      "col": 7,
+      "dir": "E"
+     },
+     {
+      "word": "COCOA",
+      "row": 6,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "DOWNPOUR",
+      "row": 6,
+      "col": 13,
+      "dir": "S"
+     },
+     {
+      "word": "DRIZZLE",
+      "row": 7,
+      "col": 6,
+      "dir": "SE"
+     },
+     {
+      "word": "FORECAST",
+      "row": 6,
+      "col": 7,
+      "dir": "S"
+     },
+     {
+      "word": "JIGSAW",
+      "row": 12,
+      "col": 4,
+      "dir": "E"
+     },
+     {
+      "word": "LIGHTNING",
+      "row": 4,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "MATINEE",
+      "row": 5,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "PONCHO",
+      "row": 6,
+      "col": 6,
+      "dir": "SE"
+     },
+     {
+      "word": "SHOWER",
+      "row": 13,
+      "col": 8,
+      "dir": "E"
+     },
+     {
+      "word": "THUNDER",
+      "row": 2,
+      "col": 5,
+      "dir": "SE"
+     },
+     {
+      "word": "WINDOWPANE",
+      "row": 4,
+      "col": 3,
+      "dir": "S"
+     }
+    ]
+   },
+   "thumb": "rainy-day-large-print-word-search-thumb.png",
+   "pdf": "rainy-day-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 159
+  },
+  {
+   "slug": "knitting-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "Knitting Basket",
+    "campaign": "ws-knitting"
+   },
+   "title": "Knitting Large Print Word Search",
+   "h1": "Knitting Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Knitting Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Knitting Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Cast on, bind off, and plenty of merino in between: twelve knitting words in big, bold letters, for a knitting circle or a rest between rows.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "knitting-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Knitting large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "AFGHAN",
+      "ALPACA",
+      "BIND OFF",
+      "BOOTIES",
+      "CASHMERE",
+      "CAST ON",
+      "MERINO",
+      "MOHAIR",
+      "RIBBING",
+      "SHAWL",
+      "SLEEVES",
+      "SWEATER"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Knitting Large Print Word Search",
+    "description": "Answer key for the Knitting Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "knitting-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Knitting word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "AFGHAN: starts in row 2, column 8, and reads diagonally down to the right.",
+       "ALPACA: starts in row 6, column 12, and reads down.",
+       "BIND OFF: starts in row 7, column 2, and reads down.",
+       "BOOTIES: starts in row 8, column 3, and reads across, left to right.",
+       "CASHMERE: starts in row 6, column 1, and reads down.",
+       "CAST ON: starts in row 11, column 5, and reads across, left to right.",
+       "MERINO: starts in row 3, column 13, and reads down.",
+       "MOHAIR: starts in row 13, column 6, and reads across, left to right.",
+       "RIBBING: starts in row 6, column 10, and reads down.",
+       "SHAWL: starts in row 1, column 3, and reads down.",
+       "SLEEVES: starts in row 3, column 8, and reads down.",
+       "SWEATER: starts in row 1, column 3, and reads diagonally down to the right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "IISESBSWMFHEA",
+     "TAHWHIAAOITWH",
+     "RRAAEABSFHHBM",
+     "FIWETAILIGAAE",
+     "ARLISATEHVHFR",
+     "CRSMPHHERRDAI",
+     "ABRIRHIVRIELN",
+     "SIBOOTIESBCPO",
+     "HNMESRESABLAH",
+     "MDAEBRRLRIHCT",
+     "EODVCASTONBAL",
+     "RFBASEEESGTOS",
+     "EFHADMOHAIRSO"
+    ],
+    "places": [
+     {
+      "word": "AFGHAN",
+      "row": 2,
+      "col": 8,
+      "dir": "SE"
+     },
+     {
+      "word": "ALPACA",
+      "row": 6,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "BIND OFF",
+      "row": 7,
+      "col": 2,
+      "dir": "S"
+     },
+     {
+      "word": "BOOTIES",
+      "row": 8,
+      "col": 3,
+      "dir": "E"
+     },
+     {
+      "word": "CASHMERE",
+      "row": 6,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "CAST ON",
+      "row": 11,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "MERINO",
+      "row": 3,
+      "col": 13,
+      "dir": "S"
+     },
+     {
+      "word": "MOHAIR",
+      "row": 13,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "RIBBING",
+      "row": 6,
+      "col": 10,
+      "dir": "S"
+     },
+     {
+      "word": "SHAWL",
+      "row": 1,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "SLEEVES",
+      "row": 3,
+      "col": 8,
+      "dir": "S"
+     },
+     {
+      "word": "SWEATER",
+      "row": 1,
+      "col": 3,
+      "dir": "SE"
+     }
+    ]
+   },
+   "thumb": "knitting-large-print-word-search-thumb.png",
+   "pdf": "knitting-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 156
+  }
+ ]
+}

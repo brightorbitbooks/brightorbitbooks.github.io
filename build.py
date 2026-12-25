@@ -39,6 +39,9 @@ DATA = os.path.join(HERE, "data", "products.json")
 PRINTABLES = os.path.join(HERE, "data", "printables.json")
 # holiday puzzles that come from no book: their "pack" names the printable pack they point to (tools/holiday/)
 HOLIDAY = os.path.join(HERE, "data", "printables-holiday.json")
+# everyday-theme word searches matched to the most-watched Shorts; their "pack" is Pack 1 (tools/themes/)
+THEMES = os.path.join(HERE, "data", "printables-themes.json")
+WINTER_PACK = "winter-large-print-puzzles"
 PRINTABLE_GROUPS = [
     ("wordsearch", "Word searches"),
     ("sudoku", "Sudoku"),
@@ -81,9 +84,9 @@ def load():
 def load_printables():
     """data/printables.json is written by the marketing printables generator (real puzzles from the books,
     rendered to static/printables/). data/printables-holiday.json has the same shape and is listed first
-    (holiday season). The site builds without either."""
+    (holiday season), then data/printables-themes.json. The site builds without any of them."""
     items = []
-    for path in (HOLIDAY, PRINTABLES):
+    for path in (HOLIDAY, THEMES, PRINTABLES):
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 items += json.load(f)["printables"]
@@ -892,7 +895,21 @@ class Site:
         raise SystemExit(f"{x['slug']}: unknown pack {x['pack']['slug']}")
 
     def holiday_printables(self):
-        return [x for x in self.printables if "pack" in x]
+        return [x for x in self.printables if x.get("pack", {}).get("slug") == WINTER_PACK]
+
+    def theme_offer(self, x, root):
+        """The one shop link on a theme word search page: Pack 1, tagged with the page's own campaign."""
+        k = self.pack_of(x)
+        url = k["url"].split("?")[0] + "?utm_source=website&utm_medium=link&utm_campaign=" + x["pack"]["campaign"]
+        return (f'<aside class="frombook" aria-label="More large-print puzzles to print">'
+                f'<img src="{root}{esc(k["image"])}" width="408" height="528" alt="{esc(k["image_alt"])}" loading="lazy"><div>'
+                '<p class="big"><strong>Want more to print? Pack 1 has 90 large-print puzzles, with every answer.</strong></p>'
+                f'<p>One is a word search called {esc(x["pack"]["theme"])}, with different words from this page. There are also sudoku, mazes, '
+                'cryptograms, word scrambles and number searches.</p>'
+                f'<p><a class="btn" href="{esc(url)}" rel="noopener">Get Pack 1 on Gumroad, $4.99</a></p></div></aside>')
+
+    def is_theme(self, x):
+        return "campaign" in x.get("pack", {})
 
     def holiday_line(self, root):
         links = " &middot; ".join(
@@ -915,6 +932,8 @@ class Site:
         packs = self.data.get("printable_packs") or []
         if not packs:
             return ""
+        if self.is_theme(x):
+            return self.theme_offer(x, root)
         if "pack" in x:
             k, ask, what = self.pack_of(x), "Want more holiday puzzles to print?", "60 large-print winter and holiday puzzles"
         else:
@@ -937,6 +956,8 @@ class Site:
 
     def source_text(self, x):
         """Where a puzzle comes from, as the short line in lists and under the page heading."""
+        if self.is_theme(x):
+            return "Made for this site."
         return "Holiday puzzle." if "pack" in x else f'From {self.by_slug[x["book"]["slug"]]["short_name"]}.'
 
     def today_html(self, root, heading="h2"):
@@ -972,6 +993,8 @@ class Site:
         return "".join(out)
 
     def from_book_html(self, x, root):
+        if self.is_theme(x):        # its pack is already offered beside the print link (offer_line)
+            return ""
         if "pack" in x:
             k = self.pack_of(x)
             prices = " &middot; ".join(esc(t) for t in k["price"])
@@ -1014,7 +1037,7 @@ class Site:
                 groups.append(f'<section class="pgroup" data-kind="{cat}" aria-label="{esc(KIND_LABELS[cat])} printables"><h2>{esc(name)}</h2>'
                               f'<ul class="plist">{"".join(self.printable_card(x, root1) for x in items)}</ul></section>')
         body = (self.crumbs_html(crumbs, root1) + "<h1>Large-print puzzles to play or print</h1>"
-                + '<p class="lede">Real puzzles from our books, and new ones for the holidays. Play one on screen, or print it on '
+                + '<p class="lede">Real puzzles from our books, and new ones made for this site. Play one on screen, or print it on '
                 'US Letter paper with the answer on its own page. Every answer was checked by computer.</p>'
                 + self.bundle_line("printables-top")
                 + self.holiday_block(root1)
@@ -1031,7 +1054,7 @@ class Site:
                   'Print at 100% (actual size) on US Letter paper. The answer is on the last page.</p>'
                 + f'<p>Printing for a group? See <a href="{root1}activity-directors/">large-print puzzles for activity directors</a> '
                   'for a 15-minute puzzle hour plan, the Group license and printing tips.</p>')
-        hub_desc = ("Large print printable puzzles for seniors and adults, with answers: Christmas and New Year word searches, "
+        hub_desc = ("Large print printable puzzles for seniors and adults, with answers: game night, soup, knitting and "
                     "bird word searches, sudoku, logic grids and cryptograms.")
         coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "description": hub_desc,
                 "url": page_url(self.base, "printables/"),
@@ -1050,9 +1073,9 @@ class Site:
         pdf_href = f'{root}printables/{esc(x["pdf"])}'
         siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
         others = list(siblings)
-        if "pack" in x:         # a holiday page links to the other holiday pages first
-            holiday = [y for y in self.holiday_printables() if y["slug"] != x["slug"]]
-            others = holiday + [y for y in siblings if y not in holiday]
+        if "pack" in x:         # a holiday or theme page links to the others of its own set first
+            same = [y for y in self.printables if y.get("pack", {}).get("slug") == x["pack"]["slug"] and y is not x]
+            others = same + [y for y in siblings if y not in same]
         # one page of each other adult puzzle kind, so every puzzle page links across kinds (kids' pages stay separate)
         if x["category"] != "kids":
             for cat, _ in PRINTABLE_GROUPS:
@@ -1227,7 +1250,7 @@ class Site:
         L += [self.product_line(p) for p in self.products]
         if self.printables:
             L += ["", "## Printables", "",
-                  f"Real puzzles from the books, and holiday puzzles made for this site, as printable US Letter pages, each with an answer page and a PDF. Index: {page_url(self.base, 'printables/')}", ""]
+                  f"Real puzzles from the books, and holiday and everyday-theme puzzles made for this site, as printable US Letter pages, each with an answer page and a PDF. Index: {page_url(self.base, 'printables/')}", ""]
             L += [f"- [{x['title']}]({page_url(self.base, self.printable_path(x['slug']))}): {x['description']}" for x in self.printables]
         for k in self.data.get("printable_packs") or []:
             if "free" in k["url"]:   # the sample's Gumroad address contains a word this site does not use; link via the page instead
