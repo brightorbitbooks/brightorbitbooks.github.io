@@ -45,6 +45,9 @@ OUT = os.path.join(HERE, "docs")
 with open(os.path.join(HERE, "data", "products.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 BASE = DATA["site"]["base_url"].rstrip("/")
+# holiday puzzles that are over: pages kept, but left out of the home page and the printables page (set in build.py)
+with open(os.path.join(HERE, "build.py"), encoding="utf-8") as _f:
+    OUT_OF_SEASON = set(re.findall(r'"([a-z0-9-]+)"', re.search(r"^OUT_OF_SEASON = (.*)$", _f.read(), re.M).group(1)))
 PRINTABLES = []       # the book puzzles plus the holiday puzzles that point to a pack instead of a book
 for name in ("printables.json", "printables-holiday.json", "printables-themes.json"):
     if os.path.exists(os.path.join(HERE, "data", name)):
@@ -531,7 +534,7 @@ def main():
             hm = re.search(r'<script type="application/json" id="home-data">(.*?)</script>', raw, re.S)
             entries = json.loads(hm.group(1).replace("<\\/", "</")) if hm else []
             listed_playable = {x["slug"] for x in PRINTABLES if x["category"] in PLAYABLE
-                               and f"printables/{x['slug']}/" not in hidden}
+                               and f"printables/{x['slug']}/" not in hidden and x["slug"] not in OUT_OF_SEASON}
             if {e["slug"] for e in entries} != listed_playable or 'id="play"' not in raw or 'play.js"' not in raw:
                 errors.append(f"{rel}: the home page does not carry every listed playable puzzle with its mount and play.js")
             for e in entries:

@@ -42,6 +42,9 @@ HOLIDAY = os.path.join(HERE, "data", "printables-holiday.json")
 # everyday-theme word searches matched to the most-watched Shorts; their "pack" is Pack 1 (tools/themes/)
 THEMES = os.path.join(HERE, "data", "printables-themes.json")
 WINTER_PACK = "winter-large-print-puzzles"
+# puzzles whose holiday has passed: their pages stay live and in the sitemap, but the printables page, the home page
+# and the daily pick leave them out. Add the New Year's one after Jan 1; empty this in November.
+OUT_OF_SEASON = {"christmas-large-print-word-search", "christmas-cryptogram-large-print"}
 PRINTABLE_GROUPS = [
     ("wordsearch", "Word searches"),
     ("sudoku", "Sudoku"),
@@ -342,6 +345,7 @@ class Site:
         self.all_printables = load_printables()
         # a printable page is listed only when the book it comes from is listed (pack puzzles have no book)
         self.printables = [x for x in self.all_printables if "pack" in x or listed(self.by_slug[x["book"]["slug"]])]
+        self.in_season = [x for x in self.printables if x["slug"] not in OUT_OF_SEASON]
         self.gc_code = goatcounter_code(self.s.get("goatcounter", ""))
         self.pages = []  # (path, title) for sitemap
         with open(os.path.join(HERE, "templates", "base.html"), encoding="utf-8") as f:
@@ -666,7 +670,7 @@ class Site:
     def daily_order(self):
         """The playable puzzles with the kinds interleaved. The puzzle for a date is item (day number) modulo the
         length; site.js and play.js pick it the same way in the visitor's browser."""
-        picks = [x for x in self.printables if x["category"] in PLAYABLE]
+        picks = [x for x in self.in_season if x["category"] in PLAYABLE]
         by_kind = [[x for x in picks if x["category"] == cat] for cat, _ in PRINTABLE_GROUPS]
         order = []
         while any(by_kind):
@@ -726,7 +730,7 @@ class Site:
     def index_html(self, root):
         cols = []
         for cat, name in PRINTABLE_GROUPS:
-            items = [x for x in self.printables if x["category"] == cat]
+            items = [x for x in self.in_season if x["category"] == cat]
             if not items:
                 continue
             rows = "".join(
@@ -895,7 +899,7 @@ class Site:
         raise SystemExit(f"{x['slug']}: unknown pack {x['pack']['slug']}")
 
     def holiday_printables(self):
-        return [x for x in self.printables if x.get("pack", {}).get("slug") == WINTER_PACK]
+        return [x for x in self.in_season if x.get("pack", {}).get("slug") == WINTER_PACK]
 
     def theme_offer(self, x, root):
         """The one shop link on a theme word search page: Pack 1, tagged with the page's own campaign."""
@@ -915,7 +919,7 @@ class Site:
         links = " &middot; ".join(
             f'<a href="{root}{self.printable_path(x["slug"])}">{esc(x["title"].split(":")[0].replace(" Large Print", ""))}</a>'
             for x in self.holiday_printables())
-        return f'<p class="top-packs">Holiday puzzles to print: {links}</p>' if links else ""
+        return f'<p class="top-packs">New Year\u2019s puzzle to print: {links}</p>' if links else ""
 
     def holiday_block(self, root):
         """Near the top of the printables hub: the holiday puzzles and the pack they point to."""
@@ -923,7 +927,7 @@ class Site:
         if not items:
             return ""
         k = self.pack_of(items[0])
-        return ('<section aria-labelledby="holiday-h"><h2 id="holiday-h">Holiday puzzles</h2>'
+        return ('<section aria-labelledby="holiday-h"><h2 id="holiday-h">New Year\u2019s puzzle</h2>'
                 f'<ul class="plist">{"".join(self.printable_card(x, root) for x in items)}</ul>'
                 f'<p>For more, the <a href="{esc(k["url"])}" rel="noopener">Winter &amp; Holiday printable pack</a> has 60 '
                 f'large-print winter and holiday puzzles with answers. {esc(k["price"][0])}.</p></section>')
@@ -1032,7 +1036,7 @@ class Site:
         crumbs = [("Home", ""), ("Printables", "printables/")]
         groups = []
         for cat, name in PRINTABLE_GROUPS:
-            items = [x for x in self.printables if x["category"] == cat]
+            items = [x for x in self.in_season if x["category"] == cat]
             if items:
                 groups.append(f'<section class="pgroup" data-kind="{cat}" aria-label="{esc(KIND_LABELS[cat])} printables"><h2>{esc(name)}</h2>'
                               f'<ul class="plist">{"".join(self.printable_card(x, root1) for x in items)}</ul></section>')
@@ -1058,7 +1062,7 @@ class Site:
                     "bird word searches, sudoku, logic grids and cryptograms.")
         coll = {"@type": "CollectionPage", "name": "Large Print Printable Puzzles for Seniors and Adults", "description": hub_desc,
                 "url": page_url(self.base, "printables/"),
-                "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.printables]}
+                "hasPart": [{"@id": page_url(self.base, self.printable_path(x["slug"])) + "#printable"} for x in self.in_season]}
         self.write("printables/", body, "Large Print Printable Puzzles for Seniors (with Answers)", hub_desc,
                    1, [self.org(), self.crumbs_ld(crumbs), coll], current="printables/")
         for x in self.all_printables:
@@ -1071,15 +1075,15 @@ class Site:
         root = self.rel(2)
         crumbs = [("Home", ""), ("Printables", "printables/"), (x["title"], path)]
         pdf_href = f'{root}printables/{esc(x["pdf"])}'
-        siblings = [y for y in self.printables if y["category"] == x["category"] and y["slug"] != x["slug"]]
+        siblings = [y for y in self.in_season if y["category"] == x["category"] and y["slug"] != x["slug"]]
         others = list(siblings)
         if "pack" in x:         # a holiday or theme page links to the others of its own set first
-            same = [y for y in self.printables if y.get("pack", {}).get("slug") == x["pack"]["slug"] and y is not x]
+            same = [y for y in self.in_season if y.get("pack", {}).get("slug") == x["pack"]["slug"] and y is not x]
             others = same + [y for y in siblings if y not in same]
         # one page of each other adult puzzle kind, so every puzzle page links across kinds (kids' pages stay separate)
         if x["category"] != "kids":
             for cat, _ in PRINTABLE_GROUPS:
-                other = next((y for y in self.printables if y["category"] == cat), None)
+                other = next((y for y in self.in_season if y["category"] == cat), None)
                 if cat not in ("kids", x["category"]) and other and other not in others:
                     others.append(other)
         more = "".join(self.printable_card(y, root) for y in others[:6])

@@ -683,6 +683,348 @@
    "pdf": "knitting-large-print-word-search.pdf",
    "pdf_pages": 2,
    "pdf_kb": 156
+  },
+  {
+   "slug": "tea-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "Hot Drinks",
+    "campaign": "ws-tea"
+   },
+   "title": "Tea Large Print Word Search",
+   "h1": "Tea Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Tea Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Tea Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Earl Grey, oolong, a warm teapot and a plate of scones: twelve tea words in big, bold letters. Put the kettle on and see how many you find before it boils.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "tea-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Tea large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "BISCUIT",
+      "DARJEELING",
+      "EARL GREY",
+      "GINGER",
+      "INFUSER",
+      "JASMINE",
+      "KETTLE",
+      "LEMON",
+      "OOLONG",
+      "SCONES",
+      "STRAINER",
+      "TEAPOT"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Tea Large Print Word Search",
+    "description": "Answer key for the Tea Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "tea-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Tea word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "BISCUIT: starts in row 6, column 11, and reads down.",
+       "DARJEELING: starts in row 2, column 1, and reads down.",
+       "EARL GREY: starts in row 13, column 6, and reads across, left to right.",
+       "GINGER: starts in row 12, column 2, and reads across, left to right.",
+       "INFUSER: starts in row 5, column 5, and reads across, left to right.",
+       "JASMINE: starts in row 2, column 5, and reads across, left to right.",
+       "KETTLE: starts in row 4, column 4, and reads down.",
+       "LEMON: starts in row 3, column 2, and reads across, left to right.",
+       "OOLONG: starts in row 6, column 5, and reads diagonally down to the right.",
+       "SCONES: starts in row 6, column 3, and reads down.",
+       "STRAINER: starts in row 5, column 3, and reads diagonally down to the right.",
+       "TEAPOT: starts in row 10, column 2, and reads across, left to right."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "KERYOMICYENIN",
+     "DNONJASMINEAG",
+     "ALEMONNKDBTLP",
+     "RKSKENORODAEJ",
+     "JTSEINFUSERET",
+     "EMSTOREOTDBGA",
+     "EOCTROSNISIEE",
+     "LAOLIALLEESLU",
+     "IANEAAIOINCES",
+     "NTEAPOTNNIUEL",
+     "GESTIDNOEGITN",
+     "TGINGERNIRTNJ",
+     "OEEIJEARLGREY"
+    ],
+    "places": [
+     {
+      "word": "BISCUIT",
+      "row": 6,
+      "col": 11,
+      "dir": "S"
+     },
+     {
+      "word": "DARJEELING",
+      "row": 2,
+      "col": 1,
+      "dir": "S"
+     },
+     {
+      "word": "EARL GREY",
+      "row": 13,
+      "col": 6,
+      "dir": "E"
+     },
+     {
+      "word": "GINGER",
+      "row": 12,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "INFUSER",
+      "row": 5,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "JASMINE",
+      "row": 2,
+      "col": 5,
+      "dir": "E"
+     },
+     {
+      "word": "KETTLE",
+      "row": 4,
+      "col": 4,
+      "dir": "S"
+     },
+     {
+      "word": "LEMON",
+      "row": 3,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "OOLONG",
+      "row": 6,
+      "col": 5,
+      "dir": "SE"
+     },
+     {
+      "word": "SCONES",
+      "row": 6,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "STRAINER",
+      "row": 5,
+      "col": 3,
+      "dir": "SE"
+     },
+     {
+      "word": "TEAPOT",
+      "row": 10,
+      "col": 2,
+      "dir": "E"
+     }
+    ]
+   },
+   "thumb": "tea-large-print-word-search-thumb.png",
+   "pdf": "tea-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 158
+  },
+  {
+   "slug": "country-fair-large-print-word-search",
+   "category": "wordsearch",
+   "pack": {
+    "slug": "large-print-printable-puzzles-1",
+    "theme": "Country Fair",
+    "campaign": "ws-country-fair"
+   },
+   "title": "Country Fair Large Print Word Search",
+   "h1": "Country Fair Large Print Word Search (Printable, with Answers)",
+   "seo_title": "Country Fair Word Search Printable, Large Print (with Answers)",
+   "kicker": "Printable · large print word search",
+   "description": "Country Fair Large Print Word Search to print or play on screen: 12 words in a 13 x 13 grid with big letters, Easy level, with an answer key.",
+   "intro": [
+    "Funnel cake on the midway, a hayride and a slice of apple pie: twelve country fair words in big, bold letters.",
+    "Level: Easy. Words read forward: across, down, and a few diagonals. Never backwards. Print it, grab a pencil, and check your work on the answer page."
+   ],
+   "images": [
+    {
+     "src": "country-fair-large-print-word-search-p1.png",
+     "w": 1275,
+     "h": 1650,
+     "alt": "Printable Country Fair large print word search: a 13 by 13 grid of large bold letters with the 12 words to find listed below in three columns."
+    }
+   ],
+   "details": [
+    {
+     "h": "Words to find",
+     "ul": [
+      "APPLE PIE",
+      "AUCTION",
+      "FIDDLE",
+      "FUNNEL CAKE",
+      "HAYRIDE",
+      "JUDGES",
+      "LIVESTOCK",
+      "MIDWAY",
+      "RODEO",
+      "ROOSTER",
+      "TICKETS",
+      "TROPHY"
+     ]
+    }
+   ],
+   "answer": {
+    "h1": "Answer key: Country Fair Large Print Word Search",
+    "description": "Answer key for the Country Fair Large Print Word Search, with every word circled and its position listed.",
+    "images": [
+     {
+      "src": "country-fair-large-print-word-search-answers.png",
+      "w": 1275,
+      "h": 1650,
+      "alt": "Answer key for the Country Fair word search: the same 13 by 13 grid with all 12 words circled in yellow."
+     }
+    ],
+    "details": [
+     {
+      "h": "Where each word is",
+      "ul": [
+       "APPLE PIE: starts in row 2, column 1, and reads diagonally down to the right.",
+       "AUCTION: starts in row 6, column 3, and reads down.",
+       "FIDDLE: starts in row 10, column 2, and reads across, left to right.",
+       "FUNNEL CAKE: starts in row 4, column 9, and reads down.",
+       "HAYRIDE: starts in row 4, column 7, and reads down.",
+       "JUDGES: starts in row 5, column 11, and reads down.",
+       "LIVESTOCK: starts in row 5, column 12, and reads down.",
+       "MIDWAY: starts in row 1, column 3, and reads diagonally down to the right.",
+       "RODEO: starts in row 3, column 1, and reads diagonally down to the right.",
+       "ROOSTER: starts in row 11, column 1, and reads across, left to right.",
+       "TICKETS: starts in row 2, column 10, and reads down.",
+       "TROPHY: starts in row 4, column 1, and reads down."
+      ]
+     }
+    ]
+   },
+   "data": {
+    "grid": [
+     "KTMKETSRDRAOL",
+     "AENIDDDEOTDSE",
+     "RPPDDMDEEIOUC",
+     "TOPRTWHLFCUSI",
+     "RNDLDPARUKJLR",
+     "OEAEETYYNEUIA",
+     "PIUAOPRONTDVE",
+     "HACEUAIDESGEI",
+     "YOTTERDELHESP",
+     "NFIDDLECCNSTP",
+     "ROOSTERCAFEOA",
+     "PSNETKOEKSNCS",
+     "CGNTIPCDEOPKR"
+    ],
+    "places": [
+     {
+      "word": "APPLE PIE",
+      "row": 2,
+      "col": 1,
+      "dir": "SE"
+     },
+     {
+      "word": "AUCTION",
+      "row": 6,
+      "col": 3,
+      "dir": "S"
+     },
+     {
+      "word": "FIDDLE",
+      "row": 10,
+      "col": 2,
+      "dir": "E"
+     },
+     {
+      "word": "FUNNEL CAKE",
+      "row": 4,
+      "col": 9,
+      "dir": "S"
+     },
+     {
+      "word": "HAYRIDE",
+      "row": 4,
+      "col": 7,
+      "dir": "S"
+     },
+     {
+      "word": "JUDGES",
+      "row": 5,
+      "col": 11,
+      "dir": "S"
+     },
+     {
+      "word": "LIVESTOCK",
+      "row": 5,
+      "col": 12,
+      "dir": "S"
+     },
+     {
+      "word": "MIDWAY",
+      "row": 1,
+      "col": 3,
+      "dir": "SE"
+     },
+     {
+      "word": "RODEO",
+      "row": 3,
+      "col": 1,
+      "dir": "SE"
+     },
+     {
+      "word": "ROOSTER",
+      "row": 11,
+      "col": 1,
+      "dir": "E"
+     },
+     {
+      "word": "TICKETS",
+      "row": 2,
+      "col": 10,
+      "dir": "S"
+     },
+     {
+      "word": "TROPHY",
+      "row": 4,
+      "col": 1,
+      "dir": "S"
+     }
+    ]
+   },
+   "thumb": "country-fair-large-print-word-search-thumb.png",
+   "pdf": "country-fair-large-print-word-search.pdf",
+   "pdf_pages": 2,
+   "pdf_kb": 159
   }
  ]
 }
